@@ -1,0 +1,488 @@
+{
+ "setup": {
+  "history_tickets": 3000,
+  "test_tickets": 1200,
+  "categories": 6,
+  "policy_change_day": 150,
+  "depth_chosen_on_validation": 4,
+  "validation_exact_match_by_depth": {
+   "2": 0.8612,
+   "3": 0.8909,
+   "4": 0.9174,
+   "5": 0.9174
+  }
+ },
+ "methods": {
+  "kb_only": {
+   "label": "Knowledge base only",
+   "exact_match": 0.6658,
+   "action_f1": 0.9266,
+   "by_category": {
+    "access_request": 0.7451,
+    "account_lockout": 0.794,
+    "billing_dispute": 0.6802,
+    "data_deletion": 0.6872,
+    "plan_downgrade": 0.7872,
+    "refund": 0.3085
+   }
+  },
+  "frequent_path": {
+   "label": "Most common path (no conditions)",
+   "exact_match": 0.3283,
+   "action_f1": 0.8316,
+   "by_category": {
+    "access_request": 0.3333,
+    "account_lockout": 0.3266,
+    "billing_dispute": 0.2792,
+    "data_deletion": 0.4929,
+    "plan_downgrade": 0.5426,
+    "refund": 0.0
+   }
+  },
+  "window_120": {
+   "label": "Learned, last 120 days only",
+   "exact_match": 0.9267,
+   "action_f1": 0.9889,
+   "by_category": {
+    "access_request": 0.9069,
+    "account_lockout": 0.9497,
+    "billing_dispute": 0.9949,
+    "data_deletion": 0.8673,
+    "plan_downgrade": 1.0,
+    "refund": 0.8507
+   }
+  },
+  "all_history": {
+   "label": "Learned, all history",
+   "exact_match": 0.9783,
+   "action_f1": 0.9968,
+   "by_category": {
+    "access_request": 0.9608,
+    "account_lockout": 1.0,
+    "billing_dispute": 0.9949,
+    "data_deletion": 0.9336,
+    "plan_downgrade": 1.0,
+    "refund": 0.9851
+   }
+  },
+  "drift_aware": {
+   "label": "Learned, drift-aware (ours)",
+   "exact_match": 0.9767,
+   "action_f1": 0.9965,
+   "by_category": {
+    "access_request": 0.9608,
+    "account_lockout": 1.0,
+    "billing_dispute": 0.9949,
+    "data_deletion": 0.9336,
+    "plan_downgrade": 1.0,
+    "refund": 0.9751
+   }
+  },
+  "llm_with_evidence": {
+   "label": "LLM with the same evidence",
+   "exact_match": null,
+   "note": "not run (needs ANTHROPIC_API_KEY)"
+  },
+  "llm_kb_only": {
+   "label": "LLM with the knowledge base only",
+   "exact_match": null,
+   "note": "not run (needs ANTHROPIC_API_KEY)"
+  }
+ },
+ "automation_curve": [
+  {
+   "threshold": 0.5,
+   "coverage": 0.9858,
+   "accuracy_automated": 0.9806,
+   "escalation_precision": 0.2941,
+   "wrong_automated": 23
+  },
+  {
+   "threshold": 0.52,
+   "coverage": 0.9858,
+   "accuracy_automated": 0.9806,
+   "escalation_precision": 0.2941,
+   "wrong_automated": 23
+  },
+  {
+   "threshold": 0.54,
+   "coverage": 0.98,
+   "accuracy_automated": 0.9813,
+   "escalation_precision": 0.25,
+   "wrong_automated": 22
+  },
+  {
+   "threshold": 0.56,
+   "coverage": 0.965,
+   "accuracy_automated": 0.9819,
+   "escalation_precision": 0.1667,
+   "wrong_automated": 21
+  },
+  {
+   "threshold": 0.58,
+   "coverage": 0.965,
+   "accuracy_automated": 0.9819,
+   "escalation_precision": 0.1667,
+   "wrong_automated": 21
+  },
+  {
+   "threshold": 0.6,
+   "coverage": 0.9592,
+   "accuracy_automated": 0.9844,
+   "escalation_precision": 0.2041,
+   "wrong_automated": 18
+  },
+  {
+   "threshold": 0.62,
+   "coverage": 0.9592,
+   "accuracy_automated": 0.9844,
+   "escalation_precision": 0.2041,
+   "wrong_automated": 18
+  },
+  {
+   "threshold": 0.64,
+   "coverage": 0.9492,
+   "accuracy_automated": 0.9939,
+   "escalation_precision": 0.3443,
+   "wrong_automated": 7
+  },
+  {
+   "threshold": 0.66,
+   "coverage": 0.8667,
+   "accuracy_automated": 0.9933,
+   "escalation_precision": 0.1313,
+   "wrong_automated": 7
+  },
+  {
+   "threshold": 0.68,
+   "coverage": 0.8333,
+   "accuracy_automated": 0.994,
+   "escalation_precision": 0.11,
+   "wrong_automated": 6
+  },
+  {
+   "threshold": 0.7,
+   "coverage": 0.79,
+   "accuracy_automated": 0.9937,
+   "escalation_precision": 0.0873,
+   "wrong_automated": 6
+  },
+  {
+   "threshold": 0.72,
+   "coverage": 0.7792,
+   "accuracy_automated": 0.9936,
+   "escalation_precision": 0.083,
+   "wrong_automated": 6
+  },
+  {
+   "threshold": 0.74,
+   "coverage": 0.7708,
+   "accuracy_automated": 0.9935,
+   "escalation_precision": 0.08,
+   "wrong_automated": 6
+  },
+  {
+   "threshold": 0.76,
+   "coverage": 0.7675,
+   "accuracy_automated": 0.9935,
+   "escalation_precision": 0.0789,
+   "wrong_automated": 6
+  },
+  {
+   "threshold": 0.78,
+   "coverage": 0.7283,
+   "accuracy_automated": 0.9954,
+   "escalation_precision": 0.0736,
+   "wrong_automated": 4
+  },
+  {
+   "threshold": 0.8,
+   "coverage": 0.7142,
+   "accuracy_automated": 0.9953,
+   "escalation_precision": 0.07,
+   "wrong_automated": 4
+  },
+  {
+   "threshold": 0.82,
+   "coverage": 0.6783,
+   "accuracy_automated": 1.0,
+   "escalation_precision": 0.0725,
+   "wrong_automated": 0
+  },
+  {
+   "threshold": 0.84,
+   "coverage": 0.6425,
+   "accuracy_automated": 1.0,
+   "escalation_precision": 0.0653,
+   "wrong_automated": 0
+  },
+  {
+   "threshold": 0.86,
+   "coverage": 0.6167,
+   "accuracy_automated": 1.0,
+   "escalation_precision": 0.0609,
+   "wrong_automated": 0
+  },
+  {
+   "threshold": 0.88,
+   "coverage": 0.4942,
+   "accuracy_automated": 1.0,
+   "escalation_precision": 0.0461,
+   "wrong_automated": 0
+  },
+  {
+   "threshold": 0.9,
+   "coverage": 0.4267,
+   "accuracy_automated": 1.0,
+   "escalation_precision": 0.0407,
+   "wrong_automated": 0
+  },
+  {
+   "threshold": 0.92,
+   "coverage": 0.3233,
+   "accuracy_automated": 1.0,
+   "escalation_precision": 0.0345,
+   "wrong_automated": 0
+  },
+  {
+   "threshold": 0.94,
+   "coverage": 0.1767,
+   "accuracy_automated": 1.0,
+   "escalation_precision": 0.0283,
+   "wrong_automated": 0
+  },
+  {
+   "threshold": 0.96,
+   "coverage": 0.0342,
+   "accuracy_automated": 1.0,
+   "escalation_precision": 0.0242,
+   "wrong_automated": 0
+  },
+  {
+   "threshold": 0.98,
+   "coverage": 0.01,
+   "accuracy_automated": 1.0,
+   "escalation_precision": 0.0236,
+   "wrong_automated": 0
+  }
+ ],
+ "operating_point": {
+  "threshold": 0.64,
+  "coverage": 0.9492,
+  "accuracy_automated": 0.9939,
+  "escalation_precision": 0.3443,
+  "wrong_automated": 7
+ },
+ "calibration": {
+  "raw_ece": 0.1415,
+  "calibrated_ece": 0.0388,
+  "note": "isotonic regression fit on the last 20% of history; automate/escalate uses the raw ranking"
+ },
+ "drift": {
+  "true_change_day": 150,
+  "flags": {
+   "refund": [
+    {
+     "category": "refund",
+     "action": "issue_prorated_refund",
+     "old_rule": "days since purchase 32 to 90 and plan is not monthly and prior refunds 90d <= 1",
+     "new_rule": "days since purchase 47 to 89 and plan is not monthly and prior refunds 90d <= 1",
+     "recent_error_of_old_rule": 0.072,
+     "early_error_of_old_rule": 0.008,
+     "estimated_change_day": 265,
+     "evidence": [
+      "T02955",
+      "T01394",
+      "T01921",
+      "T00548",
+      "T02009"
+     ]
+    },
+    {
+     "category": "refund",
+     "action": "issue_full_refund",
+     "old_rule": "days since purchase <= 28 and prior refunds 90d <= 1",
+     "new_rule": "days since purchase <= 45 and prior refunds 90d <= 1",
+     "recent_error_of_old_rule": 0.108,
+     "early_error_of_old_rule": 0.008,
+     "estimated_change_day": 150,
+     "evidence": [
+      "T02996",
+      "T00881",
+      "T01545",
+      "T00308",
+      "T01375"
+     ]
+    },
+    {
+     "category": "refund",
+     "action": "deny_refund",
+     "old_rule": "(days since purchase > 92 and prior refunds 90d <= 1) OR (days since purchase 28 to 92 and plan is monthly)",
+     "new_rule": "(days since purchase 46 to 89 and plan is monthly) OR (days since purchase > 89 and prior refunds 90d <= 1)",
+     "recent_error_of_old_rule": 0.1,
+     "early_error_of_old_rule": 0.036,
+     "estimated_change_day": 160,
+     "evidence": [
+      "T01343",
+      "T01744",
+      "T01375",
+      "T02587",
+      "T02214"
+     ]
+    }
+   ]
+  }
+ },
+ "kb_findings": [
+  {
+   "category": "access_request",
+   "action": "get_security_approval",
+   "status": "contradicts",
+   "learned_rule": "system is prod_db OR (manager approved and system is finance or prod_db)",
+   "note": "The knowledge base and practice disagree on 74 of 489 tickets; practice: system is prod_db OR (manager approved and system is finance or prod_db)."
+  },
+  {
+   "category": "access_request",
+   "action": "cap_duration_7_days",
+   "status": "undocumented",
+   "learned_rule": "duration days > 10 and employee type is contractor and manager approved",
+   "note": "Not in the knowledge base; agents did it on 71 of 489 tickets."
+  },
+  {
+   "category": "account_lockout",
+   "action": "flag_security_team",
+   "status": "undocumented",
+   "learned_rule": "resets 30d > 2 and not sso",
+   "note": "Not in the knowledge base; agents did it on 117 of 533 tickets."
+  },
+  {
+   "category": "billing_dispute",
+   "action": "escalate_to_finance",
+   "status": "contradicts",
+   "learned_rule": "chargeback filed OR amount > 2470",
+   "note": "The knowledge base and practice disagree on 174 of 479 tickets; practice: chargeback filed OR amount > 2470."
+  },
+  {
+   "category": "data_deletion",
+   "action": "start_30_day_deletion",
+   "status": "contradicts",
+   "learned_rule": "identity verified and not legal hold and region is not us",
+   "note": "The knowledge base and practice disagree on 84 of 494 tickets; practice: identity verified and not legal hold and region is not us."
+  },
+  {
+   "category": "data_deletion",
+   "action": "start_standard_deletion",
+   "status": "contradicts",
+   "learned_rule": "identity verified and region is us",
+   "note": "The knowledge base and practice disagree on 84 of 494 tickets; practice: identity verified and region is us."
+  },
+  {
+   "category": "data_deletion",
+   "action": "settle_invoices_first",
+   "status": "undocumented",
+   "learned_rule": "has open invoices and identity verified",
+   "note": "Not in the knowledge base; agents did it on 67 of 494 tickets."
+  },
+  {
+   "category": "plan_downgrade",
+   "action": "apply_downgrade_now",
+   "status": "contradicts",
+   "learned_rule": "plan is monthly and seats <= 85",
+   "note": "The knowledge base and practice disagree on 57 of 505 tickets; practice: plan is monthly and seats <= 85."
+  },
+  {
+   "category": "plan_downgrade",
+   "action": "route_to_account_manager",
+   "status": "contradicts",
+   "learned_rule": "plan is enterprise OR seats > 85",
+   "note": "The knowledge base and practice disagree on 110 of 505 tickets; practice: plan is enterprise OR seats > 85."
+  },
+  {
+   "category": "plan_downgrade",
+   "action": "schedule_downgrade_at_renewal",
+   "status": "contradicts",
+   "learned_rule": "plan is annual and seats <= 85",
+   "note": "The knowledge base and practice disagree on 66 of 505 tickets; practice: plan is annual and seats <= 85."
+  },
+  {
+   "category": "refund",
+   "action": "issue_prorated_refund",
+   "status": "contradicts",
+   "learned_rule": "days since purchase 45 to 90 and plan is not monthly and prior refunds 90d <= 1",
+   "note": "The knowledge base and practice disagree on 117 of 500 tickets; practice: days since purchase 45 to 90 and plan is not monthly and prior refunds 90d <= 1. Practice changed around day 150."
+  },
+  {
+   "category": "refund",
+   "action": "issue_full_refund",
+   "status": "contradicts",
+   "learned_rule": "(after change and days since purchase 38 to 45) OR (days since purchase <= 37 and prior refunds 90d <= 1)",
+   "note": "The knowledge base and practice disagree on 87 of 500 tickets; practice: (after change and days since purchase 38 to 45) OR (days since purchase <= 37 and prior refunds 90d <= 1). Practice changed around day 150."
+  },
+  {
+   "category": "refund",
+   "action": "deny_refund",
+   "status": "contradicts",
+   "learned_rule": "(days since purchase 42 to 90 and plan is monthly and prior refunds 90d <= 1) OR (days since purchase > 90 and prior refunds 90d <= 1)",
+   "note": "The knowledge base and practice disagree on 174 of 500 tickets; practice: (days since purchase 42 to 90 and plan is monthly and prior refunds 90d <= 1) OR (days since purchase > 90 and prior refunds 90d <= 1). Practice changed around day 150."
+  },
+  {
+   "category": "refund",
+   "action": "escalate_fraud_review",
+   "status": "undocumented",
+   "learned_rule": "prior refunds 90d > 1",
+   "note": "Not in the knowledge base; agents did it on 162 of 500 tickets."
+  },
+  {
+   "category": "refund",
+   "action": "get_manager_approval",
+   "status": "contradicts",
+   "learned_rule": "amount > 1071 and days since purchase <= 90 and prior refunds 90d <= 1",
+   "note": "The knowledge base and practice disagree on 144 of 500 tickets; practice: amount > 1071 and days since purchase <= 90 and prior refunds 90d <= 1."
+  }
+ ],
+ "review_rounds": [
+  {
+   "round": 0,
+   "reviewed_so_far": 0,
+   "exact_match": 0.9783,
+   "coverage_at_threshold": 0.9508,
+   "accuracy_automated": 0.9939
+  },
+  {
+   "round": 1,
+   "reviewed_so_far": 11,
+   "exact_match": 0.9783,
+   "coverage_at_threshold": 0.9525,
+   "accuracy_automated": 0.9939
+  },
+  {
+   "round": 2,
+   "reviewed_so_far": 27,
+   "exact_match": 0.9767,
+   "coverage_at_threshold": 0.9583,
+   "accuracy_automated": 0.9939
+  },
+  {
+   "round": 3,
+   "reviewed_so_far": 36,
+   "exact_match": 0.9775,
+   "coverage_at_threshold": 0.9667,
+   "accuracy_automated": 0.9836
+  },
+  {
+   "round": 4,
+   "reviewed_so_far": 45,
+   "exact_match": 0.985,
+   "coverage_at_threshold": 0.9817,
+   "accuracy_automated": 0.9898
+  },
+  {
+   "round": 5,
+   "reviewed_so_far": 51,
+   "exact_match": 0.9833,
+   "coverage_at_threshold": 0.9775,
+   "accuracy_automated": 0.9898
+  }
+ ],
+ "runtime_s": 4.8
+}

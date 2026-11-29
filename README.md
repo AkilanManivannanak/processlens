@@ -1,0 +1,71 @@
+# ProcessLens
+
+**Learn how a company actually runs its processes from the evidence it already has, show the procedure with
+citations and confidence, and automate only the tickets the system is sure about.**
+
+Support and IT teams write their procedures down once, then practice moves on. The knowledge base says refunds
+are allowed for 14 days; agents have been giving them for 45. ProcessLens reads resolved tickets (fields, chat,
+action logs) next to the knowledge base, learns the procedure agents really follow, flags every place the two
+disagree, notices when practice changes, and decides per ticket whether to automate or send it to a person.
+
+```
+python scripts/run_benchmark.py      # about 5 seconds, no API keys, every number below
+streamlit run app/streamlit_app.py   # the review desk
+pytest -q                            # 14 tests
+```
+
+## Results (1,200 new tickets, six processes)
+
+| Method | Exactly right | Action F1 |
+|---|---|---|
+| Knowledge base only | 66.6% | 0.927 |
+| Most common path, no conditions | 32.8% | 0.832 |
+| Learned, last 120 days only | 92.7% | 0.989 |
+| Learned, all history | **97.8%** | 0.997 |
+| Learned, drift-aware (ours, default) | 97.7% | 0.997 |
+| LLM with the knowledge base / with the evidence | not run yet (`scripts/run_llm.py`) | |
+
+- **Automate or escalate:** 94.9% of tickets handled without a person at **99.4% accuracy** (7 wrong of 1,139 automated).
+- **Knowledge base audit:** 15 steps where practice differs from or is missing from the written procedure, each with the tickets that show it.
+- **Drift:** the refund window change on day 150 is detected and dated to day 150 (full refund) and day 160 (deny).
+- **Calibration:** expected calibration error 0.142 raw, 0.039 after isotonic calibration.
+- **People in the loop:** 51 escalated tickets handled by people and fed back raise automation from 95.1% to 97.8%.
+
+![methods](reports/figures/methods.png)
+
+What each step looks like to a reviewer (from `reports/instructions.md`):
+
+> **flag security team** when *resets 30d > 2 and not sso*. Confidence 0.93. **(not in the knowledge base)**
+> Not in the knowledge base; agents did it on 117 of 533 tickets. Evidence: T01635, T01024, T01505, T00656
+
+## How it works
+
+1. **Evidence** (`evidence.py`): 3,000 historical tickets over 300 days with the fields the agent saw, the chat,
+   and the action log. Agents make mistakes (3% skipped steps, 2% extra steps). The knowledge base is outdated
+   (wrong thresholds) and incomplete (missing steps). Policy changes on day 150.
+2. **Learn** (`learn.py`, `rules.py`): one shallow decision tree per action. Leaves become plain-English
+   conditions, simplified (merged, absorbed, subsumed) so a support lead can read them. Confidence is the Wilson
+   lower bound of how often agents agreed in that leaf; a ticket's confidence is its weakest step.
+3. **Compare** with the knowledge base: matches, contradicts (with how many tickets disagree), or undocumented.
+4. **Drift** (`drift.py`): rules learned on older tickets predict newer ones; where error jumps, the step is
+   flagged and the change day estimated. The learner then marks tickets before/after the change so rules can
+   differ by period only where practice did.
+5. **Decide** (`evaluate.py`): automate when confidence clears a threshold set for 99% accuracy; else escalate.
+6. **Review** (`app/`): a person approves each step, edits a condition (checked by a sandboxed rule language,
+   with how many past tickets it agrees with), or keeps it with a person.
+7. **Export** (`adapters.py`): Zendesk macro, Jira issue, ServiceNow knowledge article (request bodies only).
+
+Tree depth is chosen on the last 20% of history (agent labels), never on the test set.
+
+## Limits, stated plainly
+
+- The company is simulated. That is what makes exact scoring possible (the true procedure is known), but real
+  ticket data is messier: free-text fields, missing logs, actions not recorded. See `docs/REPORT.md`.
+- Drift-aware learning does not beat all-history learning on accuracy here (97.7% vs 97.8%). Its value is that
+  it says *what changed and when*; accuracy alone would not justify it.
+- One change-day estimate is wrong: prorated refunds are dated to day 265 (true 150), because few tickets fall
+  in the affected range.
+- Escalation is cautious: only 34% of escalated tickets would actually have been handled wrong.
+- The LLM comparison is built and tested with a stand-in model but has not been run.
+
+Docs: [technical report](docs/REPORT.md) · [deployment playbook, scoping and ROI](docs/STRATEGY.md)

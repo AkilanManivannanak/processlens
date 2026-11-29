@@ -1,0 +1,16 @@
+[project]
+name = "processlens"
+version = "0.1.0"
+description = "Learn operating procedures from ticket evidence, with citations, confidence, drift detection and automate-or-escalate."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Akilan Manivannan" }]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
