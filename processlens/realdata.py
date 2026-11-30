@@ -36,6 +36,7 @@ class Incident:
     first_team: str = ""
     resolving_team: str = ""        # team on the Closed activity (else the last activity)
     steps: list[str] = field(default_factory=list)
+    events: list[tuple[str, str, str]] = field(default_factory=list)   # (yyyymmddHH:MM:SS, activity, team), if kept
 
 
 def _rows(path: Path):
@@ -54,7 +55,8 @@ def _int(v: str) -> int | None:
         return None
 
 
-def load(folder: str | Path = "data/bpi2014") -> list[Incident]:
+def load(folder: str | Path = "data/bpi2014", events_since: datetime | None = None) -> list[Incident]:
+    """events_since: keep the full activity log for incidents opened on or after this time (for display)."""
     folder = Path(folder)
     acts: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
     for a in _rows(folder / "Detail_Incident_Activity.csv"):
@@ -83,6 +85,8 @@ def load(folder: str | Path = "data/bpi2014") -> list[Incident]:
                "impact": _int(r["Impact"]), "urgency": _int(r["Urgency"]), "priority": _int(r["Priority"])}
         inc = Incident(iid, opened, (r["Category"] or "unknown").strip(), raw, first, resolving,
                        [s for s, names in STEPS.items() if types & names])
+        if events_since is not None and opened >= events_since:
+            inc.events = [(ts, t, g) for ts, _, t, g in seq]
         out.append(inc)
     return sorted(out, key=lambda i: i.opened)
 

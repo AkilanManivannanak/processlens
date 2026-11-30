@@ -10,24 +10,32 @@ disagree, notices when practice changes, and decides per ticket whether to autom
 
 ## Try it
 
-**Live demo:** *(link after deploy)* · run locally with `streamlit run app/streamlit_app.py` (downloads the public
-data on first start, about 30 seconds).
+**Live:** https://processlens.streamlit.app · locally: `streamlit run app/streamlit_app.py` (downloads the public data on
+first start, about 30 seconds).
 
-Work through **9,322 real Rabobank service desk tickets the system never saw**, in three roles:
+An operations product on **46,606 real incidents from Rabobank's IT service desk**, learned from the 37,284 opened before
+18 Feb 2014 and run on the 9,322 that came after:
 
-| Role | What you do |
+| Module | What you can do |
 |---|---|
-| **Dispatcher** | Route incoming tickets. See three suggested teams, the rule behind them, how often it held, and past tickets as evidence. Choose, then see what the service desk actually did. |
-| **Process owner** | Read the rules learned for a team, see how each did on later tickets it never saw, and approve, limit or reject it. Review changes in practice. |
-| **Ops lead** | Set how accurate automatic routing must be and watch coverage, errors and the value (with your own cost inputs) change live. |
+| **Overview** | Weekly volume and handoffs, where handoffs happen, the latest decisions, what still needs a person |
+| **Inbox** | Search, filter and sort 3,152 real tickets. Open one to watch its playbook run, see the rule and the past tickets behind it, route it, then see its **real activity log** |
+| **Live replay** | Replay a real day: tickets arrive at the minute they were opened and are routed live, with running accuracy |
+| **Playbooks** | One per team: every rule as WHEN / THEN with how it held before and after training. Approve, limit or reject |
+| **Process map** | First team to resolving team for every incident; click a flow to see its tickets |
+| **Automation** | Choose the accuracy; coverage, errors, per-team results and the monthly value recalculate instantly |
+| **Changes** | Practice that moved, and what relearning recovers |
+| **Integrations** | Approved rules as ServiceNow assignment rules, Zendesk triggers or plain JSON, each with its evidence |
+| **Benchmark** | Every number against the baselines, real and simulated |
 
-Plus the **simulated company**, where the true procedures are known and every answer is scored exactly.
+The screen runs on numbers computed by `processlens/product.py`; tests check that the screen's automation figures equal
+the study's to the ticket, and that every exported rule holds on the tickets it covers.
 
 ```
 python scripts/run_benchmark.py      # simulated company: about 5 seconds, no API keys
 python scripts/run_real.py           # real service desk data (download first, see docs/REAL_DATA.md)
 streamlit run app/streamlit_app.py   # the review desk
-pytest -q                            # 20 tests (5 click through the app on the real data)
+pytest -q                            # 19 tests (4 check the product against the real data)
 ```
 
 Tested two ways: on a **simulated company** where the true procedures are known, so every answer can be scored
