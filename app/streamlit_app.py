@@ -10,7 +10,14 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app.common import page, payload  # noqa: E402
+import importlib  # noqa: E402
+
+import app.common  # noqa: E402
+
+# Streamlit Cloud reruns this file after a push but keeps already-imported modules in memory;
+# reload our own helper so a push never runs new page code against an old app/common.py.
+importlib.reload(app.common)
+page, payload = app.common.page, app.common.payload
 
 st.set_page_config(page_title="ProcessLens", page_icon="◐", layout="wide", initial_sidebar_state="collapsed")
 st.html("""<style>
