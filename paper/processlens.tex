@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,hyperref,caption}
+\usepackage[numbers]{natbib}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\captionsetup{font=small}
+\graphicspath{{../reports/figures/}}
+\title{ProcessLens: Learning Operating Procedures from Ticket Evidence,\\with Confidence, Drift Detection and Selective Automation}
+\author{Akilan Manivannan\\Long Island University, Brooklyn\\\texttt{ak.akilan.smart22@gmail.com}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Service organizations document their procedures once and then practice moves on. We study whether a system can
+recover the procedure people actually follow from resolved tickets, state its confidence per step, cite the
+tickets behind each rule, notice when practice changes, and decide per ticket whether to act or defer to a person.
+ProcessLens learns one shallow decision tree per action, rewrites tree paths as simplified plain-language rules,
+scores each rule with the Wilson lower bound of agent agreement, and automates a ticket only when its weakest step
+clears a threshold chosen for a target accuracy. On a simulated software company with known procedures, an
+outdated knowledge base, agent noise and a mid-history policy change, ProcessLens handles 97.7\% of new tickets
+exactly right (knowledge base: 66.6\%), automates 94.9\% of them at 99.4\% accuracy, finds 15 undocumented or
+contradicted steps, and dates the policy change. On 46,606 real incidents from Rabobank's IT service desk (BPI
+Challenge 2014), the same learner picks the resolving team for 43.9\% of later tickets (gradient boosting: 44.8\%;
+knowledge article lookup: 38.5\%) and includes it in its top three for 71.7\%, but can route only 5.9\% of tickets
+alone at 95\% accuracy. The gap between the two settings is the main finding: simulated benchmarks with
+deterministic procedures overstate automation, readable rules cost little accuracy but much confidence ranking, and
+suggestion rather than automation is the realistic first deployment.
+\end{abstract}
+
+\section{Introduction}
+A refund policy says 14 days; agents have been granting refunds for 45. A runbook says production database access
+needs security approval; in practice finance systems need it too. Automating from the written procedure automates
+the wrong thing, and automating from raw history copies people's mistakes. We ask four questions:
+(1) Can the procedure people follow be recovered from ticket evidence, in a form a process owner can read and
+correct? (2) Can the system say how sure it is about each step, and show why? (3) Can it notice when practice
+changes? (4) Can it decide, ticket by ticket, when to act and when to send the ticket to a person, at an accuracy
+the business chooses?
+
+We contribute (i) a simulated benchmark in which these questions can be scored exactly, (ii) a learner that answers
+them with readable, cited, confidence-scored rules, and (iii) an evaluation on a public real-world service desk log
+that shows where the simulated picture breaks. All code and both result files are public; every number in this
+paper is produced by two scripts.
+
+\section{Related work}
+\textbf{Process and decision mining} discovers process models from event logs \citep{vanderaalst2016} and learns
+the conditions at decision points with decision trees \citep{rozinat2006}; we use the same building block but
+target per-ticket action sets, state confidence per rule, and compare learned rules with a written procedure.
+\textbf{Ticket routing} has been learned from resolution sequences \citep{shao2008}; we treat routing as one of
+several handling decisions and emphasize when not to route. \textbf{Selective prediction} lets a model abstain to
+reach a target risk \citep{chow1970,geifman2017}; our automate-or-escalate threshold is a selective classifier
+whose confidence is a rule-level lower bound. \textbf{Concept drift} \citep{gama2014} motivates our per-step
+drift test and relearning. \textbf{Calibration} \citep{zadrozny2002,guo2017} and the case for interpretable
+models in high-stakes decisions \citep{rudin2019} shape our choice of readable rules with calibrated display
+confidence.
+
+\section{Method}
+\textbf{Learner.} For each action seen in at least 2\% of a category's tickets, we fit a decision tree
+predicting whether the agent took it from the fields known at opening. Actions taken 97\%+ of the time are
+``always'' steps. Each root-to-leaf path becomes a conjunction over fields (category sets, intervals, booleans);
+conjunctions leading to the same outcome are merged when they differ in one field, absorbed, and removed when
+subsumed. Category sets are written from the shorter side (``is not one of A, B'').
+
+\textbf{Confidence and evidence.} A leaf with $n$ tickets of which $k$ agree with its majority gets confidence
+$\mathrm{LB}(k,n)$, the Wilson 95\% lower bound \citep{wilson1927}, so small unanimous leaves are not trusted. A
+ticket's confidence is its weakest step. Each step cites tickets that show it.
+
+\textbf{Knowledge base comparison.} The written procedure is run on the same history; each learned step is labeled
+\emph{matches}, \emph{contradicts} (with the count of disagreeing tickets) or \emph{undocumented}.
+
+\textbf{Drift.} Rules learned on the older half of history predict the newer half; a step whose error rises by at
+least a set margin is flagged, and the change day is estimated as the split that best separates low from high
+error. When drift is found, tickets are marked before/after the earliest flagged day and the trees may split on
+that mark.
+
+\textbf{Selective automation.} A ticket is automated if its confidence clears a threshold chosen as the lowest
+that keeps accuracy on automated tickets at or above a target; otherwise it goes to a person, whose handling is
+added back as evidence.
+
+\textbf{Calibration.} Isotonic regression on a held-out slice of history maps raw confidence to the probability of
+being exactly right, for display; the threshold uses the raw ranking.
+
+\section{Simulated benchmark}
+A software company runs six processes (refund, account lockout, access request, plan downgrade, data deletion,
+billing dispute). History: 3,000 tickets over 300 days with fields, chat and an action log; agents skip 3\% of
+steps and add 2\% extra. The knowledge base has wrong thresholds and missing steps. On day 150 the full-refund
+window moves from 30 to 45 days. Test: 1,200 later tickets labeled with the true procedure. Tree depth is chosen on
+the last 20\% of history (depth 2: 86.1\%, 3: 89.1\%, 4: 91.7\%, 5: 91.7\%; the smaller tie wins).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcc}\toprule
+Method & Exact match & Action F1\\\midrule
+Knowledge base only & 66.6\% & 0.927\\
+Most common path, no conditions & 32.8\% & 0.832\\
+Learned, last 120 days only & 92.7\% & 0.989\\
+Learned, all history & 97.8\% & 0.997\\
+Learned, drift-aware (ours) & 97.7\% & 0.997\\\bottomrule
+\end{tabular}
+\caption{Simulated company, 1,200 new tickets.}\label{tab:sim}
+\end{table}
+
+Learning beats the written procedure by 31 points; the recent-window baseline loses because it discards evidence
+for steps that never changed. Drift-aware learning ties all-history learning on accuracy (it adds an explanation:
+the refund steps are flagged and dated to days 150 and 160 against a true 150; one estimate, day 265 for prorated
+refunds, is wrong because few tickets fall in the affected range). At the threshold for 99\% accuracy, 94.9\% of
+tickets are automated at 99.4\% accuracy (7 errors in 1,139); escalation precision is 34\%. Expected calibration
+error falls from 0.142 to 0.039 after isotonic calibration. Feeding 51 escalated, person-handled tickets back over
+five rounds raises automation from 95.1\% to 97.8\%.
+
+\begin{figure}[h]\centering
+\includegraphics[width=.48\linewidth]{automation_curve.png}\hfill
+\includegraphics[width=.48\linewidth]{review_rounds.png}
+\caption{Simulated company. Left: coverage against accuracy of automated tickets. Right: escalated tickets handled
+by people and fed back.}
+\end{figure}
+
+\section{Real data: Rabobank's IT service desk}
+\textbf{Data.} BPI Challenge 2014 \citep{bpic2014}: incident records and activity logs from Rabobank Group ICT's
+ITIL service management tool; 46,606 incidents with both, 198 teams. Inputs are what is on the ticket at opening:
+configuration item (name, type, subtype), service component, impact, urgency, priority, category and knowledge
+article. We split by time: 37,284 incidents opened up to 18 Feb 2014 for training, 9,322 opened from 18 Feb to 31
+Mar 2014 for testing. Teams outside the 30 most common form an ``other'' class (27\% of test tickets by resolving
+team). Before modeling: 40.0\% of incidents are reassigned at least once, and the first team resolves only 65.2\%.
+
+\textbf{Tasks.} First team; resolving team (the team on the last Closed activity); and five handling steps
+(reassignment, vendor involvement, customer contact, reopening, priority change).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lccccc}\toprule
+& & & \multicolumn{3}{c}{Routed alone at accuracy}\\\cmidrule(lr){4-6}
+Method & Top-1 & Top-3 & 95\% & 90\% & 80\%\\\midrule
+Most common team & 27.0\% & 39.8\% & 0\% & 0\% & 0\%\\
+Service component lookup & 33.3\% & & 1.9\% & 5.4\% & 12.0\%\\
+Knowledge article lookup & 38.5\% & & 10.5\% & 14.5\% & 16.3\%\\
+Readable rules (ours, depth 18) & 43.9\% & 71.7\% & 5.9\% & 12.3\% & 25.0\%\\
+Gradient boosting & 44.8\% & 80.9\% & 16.1\% & 25.8\% & 34.6\%\\\bottomrule
+\end{tabular}
+\caption{Resolving team, 9,322 later incidents. First team: rules 40.1\% (top 3: 80.2\%), gradient boosting
+41.4\% (81.8\%), knowledge article lookup 35.7\%, most common team 23.4\%.}\label{tab:real}
+\end{table}
+
+\textbf{Handling steps.} Exact match on the five steps: learned 53.9\%, knowledge article lookup 52.4\%, most common
+steps 44.6\%. Vendor involvement is predicted with 81\% precision (46\% recall) and reassignment with 76\% (34\%);
+customer contact, reopening and priority changes are nearly unpredictable at opening (recall 2\%, 0\%, 6\%).
+
+\textbf{Relearning.} A model trained once loses accuracy in the last test month; relearning on everything seen
+before the month recovers it (first team 38.7\%$\to$43.2\%, resolving team 43.2\%$\to$46.8\%, March 2014, 6,332
+tickets). The drift test flags customer contact on incidents and reassignment of requests for information; with
+no record of what changed at Rabobank, these are leads for a process owner, not findings.
+
+\begin{figure}[h]\centering
+\includegraphics[width=.48\linewidth]{real_coverage.png}\hfill
+\includegraphics[width=.48\linewidth]{real_monthly.png}
+\caption{Rabobank service desk. Left: coverage against accuracy when routing alone (first team). Right: learned
+once vs relearned before each test month.}
+\end{figure}
+
+\section{Discussion}
+\textbf{Simulation overstates automation.} 95\% automation at 99\% accuracy in simulation becomes 6--16\% at 95\% on
+real tickets. Simulated procedures are deterministic functions of the fields; real handling depends on information
+not on the ticket at opening, and labels are people's choices. We report both and recommend planning with the
+real one.
+
+\textbf{Readability costs ranking, not accuracy.} Rules come within one point of gradient boosting on top-1
+accuracy but route half as many tickets alone at 90\% accuracy: a leaf's agreement rate is a coarse confidence
+signal. A natural hybrid lets the black box decide \emph{when} to act and the rules explain \emph{what} is done.
+
+\textbf{Suggestion is the realistic first step.} Three suggestions contain the resolving team for 72--81\% of
+tickets, against 40\% for the three most common teams, and require no trust in automation.
+
+\textbf{Limits.} The test period is six weeks. ``Resolving team'' may record an administrative close. The LLM
+baseline is implemented with a sandboxed rule language and citation checks but not yet run. Rules over hundreds of
+configuration items remain long even after simplification.
+
+\section{Reproducibility}
+\texttt{python scripts/run\_benchmark.py} (simulated, about 5 s) and \texttt{python scripts/run\_real.py} (real,
+about 2.5 min after downloading two files) write every number above to \texttt{reports/results.json} and
+\texttt{reports/real\_results.json}. Code: \url{https://github.com/AkilanManivannanak/processlens}.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{11}
+\bibitem[van~der Aalst(2016)]{vanderaalst2016} W.~M.~P. van~der Aalst. \emph{Process Mining: Data Science in Action}. Springer, 2nd edition, 2016.
+\bibitem[Rozinat and van~der Aalst(2006)]{rozinat2006} A.~Rozinat and W.~M.~P. van~der Aalst. Decision mining in ProM. In \emph{Business Process Management (BPM)}, 2006.
+\bibitem[Shao et~al.(2008)]{shao2008} Q.~Shao, Y.~Chen, S.~Tao, X.~Yan, N.~Anerousis, and L.~Shwartz. Efficient ticket routing by resolution sequence mining. In \emph{KDD}, 2008.
+\bibitem[Chow(1970)]{chow1970} C.~K. Chow. On optimum recognition error and reject tradeoff. \emph{IEEE Transactions on Information Theory}, 16(1), 1970.
+\bibitem[Geifman and El-Yaniv(2017)]{geifman2017} Y.~Geifman and R.~El-Yaniv. Selective classification for deep neural networks. In \emph{NeurIPS}, 2017.
+\bibitem[Gama et~al.(2014)]{gama2014} J.~Gama, I.~\v{Z}liobait\.{e}, A.~Bifet, M.~Pechenizkiy, and A.~Bouchachia. A survey on concept drift adaptation. \emph{ACM Computing Surveys}, 46(4), 2014.
+\bibitem[Zadrozny and Elkan(2002)]{zadrozny2002} B.~Zadrozny and C.~Elkan. Transforming classifier scores into accurate multiclass probability estimates. In \emph{KDD}, 2002.
+\bibitem[Guo et~al.(2017)]{guo2017} C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q. Weinberger. On calibration of modern neural networks. In \emph{ICML}, 2017.
+\bibitem[Rudin(2019)]{rudin2019} C.~Rudin. Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. \emph{Nature Machine Intelligence}, 1, 2019.
+\bibitem[Wilson(1927)]{wilson1927} E.~B. Wilson. Probable inference, the law of succession, and statistical inference. \emph{Journal of the American Statistical Association}, 22(158), 1927.
+\bibitem[van~Dongen(2014)]{bpic2014} B.~F. van~Dongen. BPI Challenge 2014. 4TU.ResearchData, 2014. doi:10.4121/uuid:c3e5d162-0cfd-4bb0-bd82-af5268819c35.
+\end{thebibliography}
+\end{document}

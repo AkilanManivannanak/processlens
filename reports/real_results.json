@@ -1,0 +1,701 @@
+{
+ "data": {
+  "incidents": 46606,
+  "train": 37284,
+  "test": 9322,
+  "train_period": [
+   "2012-02-05",
+   "2014-02-18"
+  ],
+  "test_period": [
+   "2014-02-18",
+   "2014-03-31"
+  ],
+  "teams": 198,
+  "categories": {
+   "incident": 37748,
+   "request for information": 8846,
+   "complaint": 11,
+   "request for change": 1
+  },
+  "step_rates": {
+   "reassign": 0.4002,
+   "involve_vendor": 0.1208,
+   "contact_customer": 0.1651,
+   "reopen": 0.0455,
+   "change_priority": 0.0263
+  },
+  "first_team_is_resolving_team": 0.6523,
+  "reassigned_tickets_first_ne_resolving": 0.5505
+ },
+ "routing": {
+  "target": "first_team",
+  "classes": 31,
+  "test_share_in_top30": 0.7659,
+  "depth_validation": {
+   "6": 0.3109829690223951,
+   "10": 0.34169236958562427,
+   "14": 0.3508113182244871,
+   "18": 0.34947029636583077,
+   "24": 0.36261231058066246
+  },
+  "depth": 24,
+  "methods": [
+   {
+    "method": "Most common team",
+    "accuracy": 0.2341,
+    "top3_accuracy": 0.4366,
+    "coverage_at_95": 0.0001,
+    "coverage_at_90": 0.0001,
+    "coverage_at_80": 0.0001
+   },
+   {
+    "method": "Knowledge article lookup",
+    "accuracy": 0.357,
+    "coverage_at_95": 0.0587,
+    "coverage_at_90": 0.0953,
+    "coverage_at_80": 0.1424
+   },
+   {
+    "method": "Service component lookup",
+    "accuracy": 0.2977,
+    "coverage_at_95": 0.016,
+    "coverage_at_90": 0.0323,
+    "coverage_at_80": 0.0593
+   },
+   {
+    "method": "Readable rules (ours, depth 24)",
+    "accuracy": 0.4012,
+    "top3_accuracy": 0.8018,
+    "coverage_at_95": 0.0475,
+    "coverage_at_90": 0.0687,
+    "coverage_at_80": 0.1498
+   },
+   {
+    "method": "Gradient boosting (black box)",
+    "accuracy": 0.414,
+    "top3_accuracy": 0.8176,
+    "coverage_at_95": 0.0737,
+    "coverage_at_90": 0.1111,
+    "coverage_at_80": 0.2331
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2014-02",
+    "tickets": 2990,
+    "frozen": 0.4321,
+    "relearned": 0.4321
+   },
+   {
+    "month": "2014-03",
+    "tickets": 6332,
+    "frozen": 0.3866,
+    "relearned": 0.4319
+   }
+  ],
+  "rules": [
+   {
+    "team": "OTHER",
+    "when": "ci name is not one of DCE000077, SBA000010, SBA000029, SBA000101, SBA000393, SBA000423 (+6 more) and ci subtype is not one of Desktop Application, SAP, no subtype and ci type is not one of computer, database, networkcomponents and km is not KM0001141 and service is other",
+    "tickets": 3832,
+    "agree": 2666,
+    "confidence": 0.681
+   },
+   {
+    "team": "TEAM0031",
+    "when": "ci name is SUB000456 and km is other and priority <= 4 and service is WBS000073 and urgency > 3",
+    "tickets": 1264,
+    "agree": 397,
+    "confidence": 0.289
+   },
+   {
+    "team": "TEAM0075",
+    "when": "ci name is not one of DTA000056, SUB000113 and ci subtype is not one of SAP, Server Based Application, Web Based Application and ci type is not computer and km is other and service is not one of WBS000072, WBS000073, WBS000089, WBS000094, WBS000096, WBS000110 (+7 more)",
+    "tickets": 1120,
+    "agree": 379,
+    "confidence": 0.311
+   },
+   {
+    "team": "TEAM0031",
+    "when": "ci name is not one of CBA000014, SBA000451, SBA000458, SBA000459, SBA000464, SUB000455 (+2 more) and ci subtype is Server Based Application and km is other and priority <= 4 and service is WBS000073",
+    "tickets": 1048,
+    "agree": 327,
+    "confidence": 0.285
+   },
+   {
+    "team": "TEAM0008",
+    "when": "ci name is not one of SBA000142, SUB000113 and ci subtype is Server Based Application and ci type is application and impact <= 4 and km is not one of KM0000480, KM0000611, KM0000656, KM0001350 and service is not one of WBS000016, WBS000043, WBS000072, WBS000073, WBS000094, WBS000128 (+7 more)",
+    "tickets": 1041,
+    "agree": 471,
+    "confidence": 0.422
+   },
+   {
+    "team": "TEAM0016",
+    "when": "ci subtype is not SAP and ci type is not computer and km is KM0001106 and service is WBS000263 and urgency <= 4",
+    "tickets": 760,
+    "agree": 433,
+    "confidence": 0.534
+   },
+   {
+    "team": "TEAM0018",
+    "when": "km is other and priority > 4 and service is WBS000072",
+    "tickets": 741,
+    "agree": 358,
+    "confidence": 0.447
+   },
+   {
+    "team": "TEAM0039",
+    "when": "ci name is not SUB000455 and km is KM0002043 and priority <= 4 and service is WBS000073",
+    "tickets": 634,
+    "agree": 258,
+    "confidence": 0.369
+   },
+   {
+    "team": "TEAM0023",
+    "when": "ci name is WBA000133 and ci subtype is not Server Based Application and impact > 3 and km is other and priority <= 4 and service is WBS000073",
+    "tickets": 511,
+    "agree": 121,
+    "confidence": 0.202
+   },
+   {
+    "team": "OTHER",
+    "when": "ci subtype is not SAP and ci type is not computer and km is KM0000656 and service is not one of WBS000072, WBS000073, WBS000152, WBS000223, WBS000263, other",
+    "tickets": 472,
+    "agree": 471,
+    "confidence": 0.988
+   },
+   {
+    "team": "TEAM0049",
+    "when": "ci name is SUB000113 and ci subtype is not SAP and ci type is not computer and km is not one of KM0000225, KM0000480, KM0000611, KM0000656, other and service is not one of WBS000072, WBS000073, WBS000094, WBS000128, WBS000152, WBS000223 (+3 more)",
+    "tickets": 466,
+    "agree": 170,
+    "confidence": 0.322
+   },
+   {
+    "team": "TEAM0018",
+    "when": "km is KM0001113 and priority > 4 and service is WBS000072",
+    "tickets": 439,
+    "agree": 230,
+    "confidence": 0.477
+   },
+   {
+    "team": "TEAM0023",
+    "when": "ci name is WBA000058 and ci subtype is not Server Based Application and ci type is application and km is other and priority <= 4 and service is WBS000073",
+    "tickets": 435,
+    "agree": 102,
+    "confidence": 0.197
+   },
+   {
+    "team": "TEAM0086",
+    "when": "ci name is other and ci subtype is not Desktop and ci type is computer and km is KM0001444 and priority > 4 and service is not one of WBS000072, WBS000073",
+    "tickets": 428,
+    "agree": 212,
+    "confidence": 0.448
+   },
+   {
+    "team": "TEAM0044",
+    "when": "ci name is not SUB000113 and ci subtype is Server Based Application and ci type is not computer and km is not one of KM0000480, KM0000611, KM0000656 and service is WBS000219",
+    "tickets": 413,
+    "agree": 178,
+    "confidence": 0.384
+   },
+   {
+    "team": "TEAM0044",
+    "when": "ci name is DTA000057 and ci subtype is not SAP and ci type is not computer and impact > 3 and km is not one of KM0000480, KM0000611, KM0000656, KM0001655 and service is WBS000094",
+    "tickets": 413,
+    "agree": 153,
+    "confidence": 0.325
+   },
+   {
+    "team": "TEAM0069",
+    "when": "ci name is not one of SBA000074, SBA000076 and ci subtype is not SAP and ci type is not computer and km is not other and service is WBS000152",
+    "tickets": 398,
+    "agree": 224,
+    "confidence": 0.514
+   },
+   {
+    "team": "TEAM0018",
+    "when": "km is KM0001114 and service is WBS000072",
+    "tickets": 383,
+    "agree": 298,
+    "confidence": 0.734
+   },
+   {
+    "team": "TEAM0008",
+    "when": "ci name is not SUB000113 and ci subtype is Server Based Application and ci type is not computer and km is not one of KM0000480, KM0000611, KM0000656 and service is WBS000016",
+    "tickets": 373,
+    "agree": 266,
+    "confidence": 0.665
+   },
+   {
+    "team": "OTHER",
+    "when": "ci name is not SBA000607 and ci subtype is not SAP and ci type is not computer and km is KM0001825 and service is WBS000263",
+    "tickets": 354,
+    "agree": 228,
+    "confidence": 0.593
+   },
+   {
+    "team": "TEAM0105",
+    "when": "ci subtype is not SAP and ci type is not computer and km is KM0000480 and service is not one of WBS000072, WBS000073, WBS000152, WBS000263, other",
+    "tickets": 347,
+    "agree": 317,
+    "confidence": 0.879
+   },
+   {
+    "team": "TEAM0003",
+    "when": "ci subtype is not SAP and ci type is not computer and impact > 2 and km is KM0000611 and service is not one of WBS000072, WBS000073, WBS000152, WBS000223, WBS000263, WBS000296 (+1 more) and urgency > 3",
+    "tickets": 346,
+    "agree": 258,
+    "confidence": 0.697
+   },
+   {
+    "team": "TEAM0069",
+    "when": "ci name is not one of SBA000074, SBA000076 and ci subtype is not SAP and ci type is not computer and km is other and service is WBS000152",
+    "tickets": 336,
+    "agree": 195,
+    "confidence": 0.527
+   },
+   {
+    "team": "TEAM0023",
+    "when": "ci name is SUB000456 and km is KM0000741 and priority <= 4 and service is WBS000073",
+    "tickets": 336,
+    "agree": 91,
+    "confidence": 0.226
+   },
+   {
+    "team": "TEAM0031",
+    "when": "ci name is SUB000456 and km is KM0001736 and priority <= 4 and service is WBS000073",
+    "tickets": 327,
+    "agree": 121,
+    "confidence": 0.319
+   }
+  ]
+ },
+ "resolving": {
+  "target": "resolving_team",
+  "classes": 31,
+  "test_share_in_top30": 0.7299,
+  "depth_validation": {
+   "6": 0.32774574225559877,
+   "10": 0.36086898216440927,
+   "14": 0.35939385811988733,
+   "18": 0.3707925439184659,
+   "24": 0.36971972643154083
+  },
+  "depth": 18,
+  "methods": [
+   {
+    "method": "Most common team",
+    "accuracy": 0.2701,
+    "top3_accuracy": 0.3983,
+    "coverage_at_95": 0.0,
+    "coverage_at_90": 0.0,
+    "coverage_at_80": 0.0
+   },
+   {
+    "method": "Knowledge article lookup",
+    "accuracy": 0.385,
+    "coverage_at_95": 0.1054,
+    "coverage_at_90": 0.145,
+    "coverage_at_80": 0.1632
+   },
+   {
+    "method": "Service component lookup",
+    "accuracy": 0.3334,
+    "coverage_at_95": 0.0194,
+    "coverage_at_90": 0.054,
+    "coverage_at_80": 0.1201
+   },
+   {
+    "method": "Readable rules (ours, depth 18)",
+    "accuracy": 0.4392,
+    "top3_accuracy": 0.7173,
+    "coverage_at_95": 0.0587,
+    "coverage_at_90": 0.1234,
+    "coverage_at_80": 0.2495
+   },
+   {
+    "method": "Gradient boosting (black box)",
+    "accuracy": 0.4483,
+    "top3_accuracy": 0.8092,
+    "coverage_at_95": 0.1614,
+    "coverage_at_90": 0.2578,
+    "coverage_at_80": 0.3463
+   }
+  ],
+  "monthly": [
+   {
+    "month": "2014-02",
+    "tickets": 2990,
+    "frozen": 0.4538,
+    "relearned": 0.4538
+   },
+   {
+    "month": "2014-03",
+    "tickets": 6332,
+    "frozen": 0.4322,
+    "relearned": 0.4679
+   }
+  ],
+  "rules": [
+   {
+    "team": "OTHER",
+    "when": "ci name is not one of DCE000077, SBA000029, SBA000173, SBA000393, SBA000423, SBA000747 (+4 more) and ci subtype is not Desktop Application and ci type is not one of networkcomponents, no type and km is not one of KM0001106, KM0001141 and service is other",
+    "tickets": 4295,
+    "agree": 3248,
+    "confidence": 0.743
+   },
+   {
+    "team": "OTHER",
+    "when": "ci name is not one of SBA000659, SUB000113 and ci subtype is Server Based Application and ci type is not computer and km is not one of KM0000940, KM0001106, KM0001825 and service is not one of WBS000016, WBS000072, WBS000073, WBS000094, WBS000152, WBS000219 (+3 more)",
+    "tickets": 3286,
+    "agree": 2079,
+    "confidence": 0.616
+   },
+   {
+    "team": "OTHER",
+    "when": "ci name is not one of SBA000659, SUB000113 and ci subtype is not one of Desktop Application, SAP, Server Based Application and ci type is not computer and km is not one of KM0000940, KM0001106, KM0001825 and service is not one of WBS000016, WBS000072, WBS000073, WBS000094, WBS000152, WBS000219 (+3 more)",
+    "tickets": 3085,
+    "agree": 1189,
+    "confidence": 0.368
+   },
+   {
+    "team": "TEAM0007",
+    "when": "ci name is not one of CBA000014, SBA000458, SBA000459, SBA000462, SUB000455, SUB000456 (+6 more) and km is other and service is WBS000073 and urgency 4 to 4",
+    "tickets": 1758,
+    "agree": 302,
+    "confidence": 0.155
+   },
+   {
+    "team": "TEAM0031",
+    "when": "ci name is SUB000456 and km is other and service is WBS000073 and urgency 4 to 4",
+    "tickets": 1264,
+    "agree": 400,
+    "confidence": 0.291
+   },
+   {
+    "team": "TEAM0031",
+    "when": "ci name is SBA000462 and km is other and service is WBS000073 and urgency <= 4",
+    "tickets": 1044,
+    "agree": 290,
+    "confidence": 0.251
+   },
+   {
+    "team": "TEAM0075",
+    "when": "ci name is not one of DTA000016, DTA000019, SUB000113 and ci subtype is Desktop Application and ci type is not computer and km is other and service is not one of WBS000072, WBS000073, WBS000089, WBS000094, WBS000110, WBS000152 (+3 more)",
+    "tickets": 924,
+    "agree": 353,
+    "confidence": 0.351
+   },
+   {
+    "team": "TEAM0016",
+    "when": "km is KM0001106 and service is not one of WBS000072, WBS000073 and urgency <= 4",
+    "tickets": 760,
+    "agree": 728,
+    "confidence": 0.941
+   },
+   {
+    "team": "TEAM0018",
+    "when": "km is other and service is WBS000072 and urgency > 4",
+    "tickets": 741,
+    "agree": 438,
+    "confidence": 0.555
+   },
+   {
+    "team": "TEAM0039",
+    "when": "km is KM0002043 and service is WBS000073 and urgency <= 4",
+    "tickets": 634,
+    "agree": 252,
+    "confidence": 0.36
+   },
+   {
+    "team": "TEAM0049",
+    "when": "ci name is SUB000113 and ci subtype is not SAP and ci type is not computer and km is not one of KM0000225, KM0001106, other and service is not one of WBS000072, WBS000073, WBS000152, WBS000318, other",
+    "tickets": 466,
+    "agree": 248,
+    "confidence": 0.487
+   },
+   {
+    "team": "TEAM0018",
+    "when": "km is KM0001113 and service is WBS000072",
+    "tickets": 439,
+    "agree": 373,
+    "confidence": 0.813
+   },
+   {
+    "team": "TEAM0023",
+    "when": "ci name is WBA000058 and km is other and service is WBS000073 and urgency 4 to 4",
+    "tickets": 433,
+    "agree": 99,
+    "confidence": 0.192
+   },
+   {
+    "team": "TEAM0008",
+    "when": "ci name is other and ci subtype is not SAP and ci type is computer and impact > 4 and km is KM0001444 and service is not one of WBS000072, WBS000073, WBS000102, WBS000146, other",
+    "tickets": 430,
+    "agree": 234,
+    "confidence": 0.497
+   },
+   {
+    "team": "TEAM0044",
+    "when": "ci name is not one of SBA000659, SUB000113 and ci subtype is not one of Desktop Application, SAP and ci type is not computer and km is not one of KM0000940, KM0001106 and service is WBS000219",
+    "tickets": 413,
+    "agree": 203,
+    "confidence": 0.444
+   },
+   {
+    "team": "TEAM0069",
+    "when": "ci name is not one of SBA000074, SBA000076 and ci subtype is not SAP and ci type is not computer and km is KM0000075 and service is WBS000152",
+    "tickets": 398,
+    "agree": 250,
+    "confidence": 0.58
+   },
+   {
+    "team": "TEAM0044",
+    "when": "ci name is DTA000057 and ci subtype is not one of Exchange, SAP and ci type is not computer and km is other and service is WBS000094 and urgency > 4",
+    "tickets": 394,
+    "agree": 190,
+    "confidence": 0.433
+   },
+   {
+    "team": "TEAM0018",
+    "when": "km is KM0001114 and service is WBS000072",
+    "tickets": 383,
+    "agree": 382,
+    "confidence": 0.985
+   },
+   {
+    "team": "TEAM0008",
+    "when": "ci name is not one of SBA000659, SUB000113 and ci subtype is not one of Desktop Application, SAP and ci type is not computer and km is not one of KM0000940, KM0001106 and service is WBS000016",
+    "tickets": 376,
+    "agree": 281,
+    "confidence": 0.701
+   },
+   {
+    "team": "TEAM0102",
+    "when": "ci name is not one of SBA000607, SBA000659, SUB000113 and ci subtype is not one of Desktop Application, SAP and ci type is not computer and km is KM0001825 and service is not one of WBS000016, WBS000072, WBS000073, WBS000094, WBS000152, WBS000219 (+3 more)",
+    "tickets": 354,
+    "agree": 173,
+    "confidence": 0.437
+   },
+   {
+    "team": "TEAM0069",
+    "when": "ci name is not one of SBA000074, SBA000076 and ci subtype is not SAP and ci type is not computer and km is not one of KM0000075, KM0001106 and service is WBS000152",
+    "tickets": 336,
+    "agree": 208,
+    "confidence": 0.566
+   },
+   {
+    "team": "TEAM0023",
+    "when": "ci name is SUB000456 and km is KM0000741 and service is WBS000073 and urgency <= 4",
+    "tickets": 336,
+    "agree": 88,
+    "confidence": 0.218
+   },
+   {
+    "team": "TEAM0031",
+    "when": "ci name is SUB000456 and km is KM0001736 and service is WBS000073 and urgency <= 4",
+    "tickets": 327,
+    "agree": 116,
+    "confidence": 0.305
+   },
+   {
+    "team": "TEAM0007",
+    "when": "ci name is WBA000133 and ci type is not subapplication and impact > 4 and km is other and service is WBS000073 and urgency > 4",
+    "tickets": 324,
+    "agree": 227,
+    "confidence": 0.649
+   },
+   {
+    "team": "TEAM0023",
+    "when": "ci name is SBA000462 and km is not one of KM0002043, KM0002285, other and service is WBS000073 and urgency <= 4",
+    "tickets": 306,
+    "agree": 83,
+    "confidence": 0.224
+   }
+  ]
+ },
+ "handling": {
+  "categories": [
+   "incident",
+   "request for information"
+  ],
+  "methods": [
+   {
+    "method": "Most common steps, no conditions",
+    "accuracy": 0.4464,
+    "coverage_at_95": 0.0,
+    "coverage_at_90": 0.0,
+    "coverage_at_80": 0.0
+   },
+   {
+    "method": "Knowledge article lookup",
+    "accuracy": 0.5236,
+    "coverage_at_95": 0.0263,
+    "coverage_at_90": 0.0762,
+    "coverage_at_80": 0.1797
+   },
+   {
+    "method": "Learned steps (ours)",
+    "accuracy": 0.5393,
+    "coverage_at_95": 0.0109,
+    "coverage_at_90": 0.0283,
+    "coverage_at_80": 0.0548
+   }
+  ],
+  "per_step": {
+   "reassign": {
+    "rate": 0.3509,
+    "precision": 0.762,
+    "recall": 0.3388
+   },
+   "involve_vendor": {
+    "rate": 0.1068,
+    "precision": 0.8106,
+    "recall": 0.4603
+   },
+   "contact_customer": {
+    "rate": 0.1865,
+    "precision": 0.4286,
+    "recall": 0.0207
+   },
+   "reopen": {
+    "rate": 0.0355,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   "change_priority": {
+    "rate": 0.0234,
+    "precision": 0.3333,
+    "recall": 0.0596
+   }
+  },
+  "drift": {
+   "incident": [
+    {
+     "action": "contact_customer",
+     "old_rule": "(ci name is SBA000088 and impact <= 4 and service is not WBS000073) OR (ci name is SBA000317 and service is not WBS000073 and urgency <= 3) OR (ci name is SBA000317 and service is not WBS000073 and urgency > 4)",
+     "new_rule": "(ci name is SBA000088 or SBA000317 and service is not one of WBS000073, WBS000223) OR (ci name is SBA000026 or SBA000811 and service is WBS000223) OR (km is KM0001736 or KM0002043 and service is WBS000073)",
+     "estimated_change_day": 265
+    }
+   ],
+   "request for information": [
+    {
+     "action": "reassign",
+     "old_rule": "(ci subtype is not SAP and km is not one of KM0000656, KM0001032 and service is WBS000263) OR (ci subtype is not SAP and km is KM0001032) OR (ci subtype is SAP and km is not one of KM0000656, KM0001270)",
+     "new_rule": "(ci subtype is not one of Encryption, Server Based Application and ci type is not application and urgency <= 4) OR (ci subtype is not Server Based Application and ci type is subapplication and urgency > 4) OR (ci name is not SBA000689 and ci type is application)",
+     "estimated_change_day": 577
+    }
+   ]
+  },
+  "procedures": {
+   "incident": [
+    {
+     "step": "reassign",
+     "when": "(ci name is not SUB000456 and km is KM0001444) OR service is WBS000088 or WBS000263",
+     "confidence": 0.654,
+     "evidence": [
+      "IM0000004",
+      "IM0000005",
+      "IM0000011"
+     ]
+    },
+    {
+     "step": "contact_customer",
+     "when": "(ci name is DTA000019 and km is other and service is not WBS000073) OR (ci name is SBA000088 and service is not WBS000073) OR (ci name is SBA000317 and impact <= 4 and service is not WBS000073 and urgency <= 3) OR (ci name is SBA000317 and impact > 4 and service is not WBS000073)",
+     "confidence": 0.805,
+     "evidence": [
+      "IM0000028",
+      "IM0000038",
+      "IM0000042"
+     ]
+    },
+    {
+     "step": "involve_vendor",
+     "when": "(ci name is not one of DTA000031, SAN000182 and ci type is not computer and km is KM0000316 and service is not WBS000016) OR (ci type is not computer and service is WBS000016) OR (ci name is not other and ci type is computer and km is KM0001447 and urgency > 4) OR (ci name is other and ci type is computer and km is not one of KM0000274, KM0000315 and urgency > 4) OR (ci name is DTA000031 or SAN000182 and ci type is not computer and service is not WBS000016) OR (ci subtype is Banking Device and ci type is computer and km is not KM0000274 and urgency <= 4) OR (ci type is computer and km is KM0000274)",
+     "confidence": 0.901,
+     "evidence": [
+      "IM0000028",
+      "IM0000035",
+      "IM0000038"
+     ]
+    },
+    {
+     "step": "reopen",
+     "when": "never",
+     "confidence": 0.951,
+     "evidence": [
+      "IM0000021",
+      "IM0000034",
+      "IM0000059"
+     ]
+    },
+    {
+     "step": "change_priority",
+     "when": "(ci name is not SBA000782 and impact > 4 and km is KM0001106) OR (ci name is SBA000782 and impact > 4)",
+     "confidence": 0.967,
+     "evidence": [
+      "IM0000064",
+      "IM0000067",
+      "IM0000074"
+     ]
+    }
+   ],
+   "request for information": [
+    {
+     "step": "reassign",
+     "when": "(ci subtype is not Web Based Application and ci type is not application and km is not KM0000226 and service is not WBS000228 and urgency <= 4) OR (ci name is other and ci subtype is Web Based Application and ci type is not application and km is not KM0000226 and service is not WBS000228) OR (ci subtype is not Web Based Application and ci type is application and service is not one of WBS000094, WBS000219, WBS000228) OR (ci subtype is Web Based Application and ci type is application and km is not other and service is not one of WBS000219, WBS000228)",
+     "confidence": 0.632,
+     "evidence": [
+      "IM0000049",
+      "IM0000053",
+      "IM0000061"
+     ]
+    },
+    {
+     "step": "involve_vendor",
+     "when": "never",
+     "confidence": 0.95,
+     "evidence": [
+      "IM0000048",
+      "IM0000049",
+      "IM0000092"
+     ]
+    },
+    {
+     "step": "contact_customer",
+     "when": "never",
+     "confidence": 0.928,
+     "evidence": [
+      "IM0000073",
+      "IM0000088",
+      "IM0000129"
+     ]
+    },
+    {
+     "step": "reopen",
+     "when": "never",
+     "confidence": 0.906,
+     "evidence": [
+      "IM0000048",
+      "IM0000053",
+      "IM0000061"
+     ]
+    },
+    {
+     "step": "change_priority",
+     "when": "km is KM0001106",
+     "confidence": 0.971,
+     "evidence": [
+      "IM0000129",
+      "IM0000160",
+      "IM0000276"
+     ]
+    }
+   ]
+  },
+  "day0": "2012-02-05"
+ },
+ "runtime_s": 151.9
+}

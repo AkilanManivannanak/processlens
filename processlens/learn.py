@@ -210,7 +210,10 @@ def learn(tickets: list[Ticket], category: str, window: int | None = 120, extra:
 
 
 def compare_with_kb(ins: Instructions, rows: list[Ticket]) -> None:
-    """Where the knowledge base and practice disagree, on the same tickets."""
+    """Where the knowledge base and practice disagree, on the same tickets (simulated processes only)."""
+    from processlens.evidence import KB_PROCESSES
+    if ins.category not in KB_PROCESSES:
+        return
     for s in ins.steps:
         kb = [s.action in kb_actions(ins.category, t.fields) for t in rows]
         did = [s.action in t.actions for t in rows]

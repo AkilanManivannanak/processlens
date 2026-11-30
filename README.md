@@ -9,12 +9,33 @@ action logs) next to the knowledge base, learns the procedure agents really foll
 disagree, notices when practice changes, and decides per ticket whether to automate or send it to a person.
 
 ```
-python scripts/run_benchmark.py      # about 5 seconds, no API keys, every number below
+python scripts/run_benchmark.py      # simulated company: about 5 seconds, no API keys
+python scripts/run_real.py           # real service desk data (download first, see docs/REAL_DATA.md)
 streamlit run app/streamlit_app.py   # the review desk
-pytest -q                            # 14 tests
+pytest -q                            # 15 tests
 ```
 
-## Results (1,200 new tickets, six processes)
+Tested two ways: on a **simulated company** where the true procedures are known, so every answer can be scored
+exactly, and on **46,606 real incidents from Rabobank's IT service desk** (BPI Challenge 2014), where the only
+labels are what people did.
+
+## Real data: Rabobank IT service desk (9,322 later tickets)
+
+| Which team should resolve this ticket? | Right team | In top 3 | Routed automatically at 90% accuracy |
+|---|---|---|---|
+| Most common team | 27.0% | 39.8% | 0% |
+| Knowledge article lookup | 38.5% | | 14.5% |
+| **Readable rules (ours)** | **43.9%** | **71.7%** | 12.3% |
+| Gradient boosting (black box) | 44.8% | 80.9% | 25.8% |
+
+- 40% of incidents are reassigned; for 35% the first team is not the one that resolves it.
+- The readable rules are within one point of the black box on accuracy, but the black box knows better when it is
+  right. The realistic product is **suggesting three teams** (right team among them 72 to 81% of the time), not
+  full automation.
+- Relearning before the last test month recovers four points that a model trained once had lost.
+- Full study: [docs/REAL_DATA.md](docs/REAL_DATA.md). Written for a COO: [docs/CASE_STUDY.md](docs/CASE_STUDY.md).
+
+## Simulated company (1,200 new tickets, six processes)
 
 | Method | Exactly right | Action F1 |
 |---|---|---|
@@ -59,8 +80,8 @@ Tree depth is chosen on the last 20% of history (agent labels), never on the tes
 
 ## Limits, stated plainly
 
-- The company is simulated. That is what makes exact scoring possible (the true procedure is known), but real
-  ticket data is messier: free-text fields, missing logs, actions not recorded. See `docs/REPORT.md`.
+- The simulated company overstates what is possible: 95% automated at 99% accuracy there, 6 to 16% at 95% on
+  real tickets. Both numbers are reported; the real one is the one to plan with.
 - Drift-aware learning does not beat all-history learning on accuracy here (97.7% vs 97.8%). Its value is that
   it says *what changed and when*; accuracy alone would not justify it.
 - One change-day estimate is wrong: prorated refunds are dated to day 265 (true 150), because few tickets fall
@@ -68,4 +89,6 @@ Tree depth is chosen on the last 20% of history (agent labels), never on the tes
 - Escalation is cautious: only 34% of escalated tickets would actually have been handled wrong.
 - The LLM comparison is built and tested with a stand-in model but has not been run.
 
-Docs: [technical report](docs/REPORT.md) · [deployment playbook, scoping and ROI](docs/STRATEGY.md)
+Paper: [ProcessLens (PDF, 5 pages)](paper/processlens.pdf)
+
+Docs: [technical report](docs/REPORT.md) · [real data study](docs/REAL_DATA.md) · [case study for a COO](docs/CASE_STUDY.md) · [deployment playbook, scoping and ROI](docs/STRATEGY.md)

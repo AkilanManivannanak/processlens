@@ -141,6 +141,13 @@ def simplify(terms: list[dict], enc) -> list[dict]:
     return terms
 
 
+def _list(vals: list[str], joiner: str = "or", most: int = 6) -> str:
+    """Name up to `most` values; beyond that, say how many more (the full set is in the step's data)."""
+    if len(vals) <= most:
+        return f" {joiner} ".join(vals) if joiner == "or" else ", ".join(vals)
+    return ", ".join(vals[:most]) + f" (+{len(vals) - most} more)"
+
+
 def _say(k, kind, val, enc) -> str:
     name = k.replace("_", " ")
     if kind == "bool":
@@ -152,7 +159,9 @@ def _say(k, kind, val, enc) -> str:
         rest = dom - val
         if len(rest) == 1:
             return f"{name} is not {next(iter(rest))}"
-        return f"{name} is " + " or ".join(sorted(val))
+        if len(rest) < len(val):            # say the shorter side: "is not A, B" beats a list of 200 others
+            return f"{name} is not one of " + _list(sorted(rest), ",")
+        return f"{name} is " + (_list(sorted(val), "or") if len(val) <= 6 else "one of " + _list(sorted(val), ","))
     lo, hi = val
     if lo == -INF:
         return f"{name} <= {hi}"

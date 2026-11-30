@@ -135,3 +135,20 @@ def test_llm_path_checks_rules_and_citations(data):
     assert bad["fn"] is None and "not allowed" in bad["error"]
     acts, conf = apply_llm(L, {"sso": True, "identity_factors": 1, "resets_30d": 0, "plan": "monthly"})
     assert acts == ["verify_identity", "route_to_customer_it"] and conf == 0.0
+
+
+def test_real_data_loader_on_fixture():
+    """Same column layout as the BPI Challenge 2014 files (rows made up for the test)."""
+    from pathlib import Path
+
+    from processlens.realdata import Vocab, load, split
+    incs = load(Path(__file__).parent / "fixtures" / "bpi_mini")
+    assert [i.id for i in incs] == ["IM0000004", "IM0000005"]          # unparseable open time is dropped
+    a, b = incs
+    assert a.first_team == "TEAM0003"                                   # first Assignment, not the Open row
+    assert a.steps == ["reassign", "involve_vendor", "contact_customer"]
+    assert b.first_team == "TEAM0007" and b.steps == ["reopen"]           # no Assignment: first activity's team
+    assert a.raw["priority"] == 4 and b.category == "request for information"
+    train, test = split(incs, 0.5)
+    v = Vocab(train, {"km": 1})
+    assert v.fields(test[0])["km"] == "other"

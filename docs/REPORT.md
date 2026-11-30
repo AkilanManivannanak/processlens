@@ -102,7 +102,15 @@ access requests to finance need security approval (written: production database 
 capped at 7 days (undocumented), repeated lockouts are flagged to security (undocumented), and the refund
 thresholds.
 
-## 5. What would change with real data
+## 5. Real data
+
+The same learner on 46,606 real incidents from Rabobank's IT service desk is in [REAL_DATA.md](REAL_DATA.md).
+In short: the readable rules pick the resolving team 43.9% of the time (black box 44.8%, knowledge article lookup
+38.5%), suggest the right team in their top three 71.7% of the time, but can route only 6% of tickets on their own
+at 95% accuracy, against 95% in the simulation. The sections below were written before that study; it confirmed
+the first and third points.
+
+## 6. What would change with real data
 
 - **Fields are not given.** Real tickets need extraction from chat and forms; extraction errors become a new
   noise source and should be measured separately from procedure learning.
@@ -113,7 +121,7 @@ thresholds.
 - **Thresholds need owners.** The 99% target is a business decision per process (a wrong refund is cheaper than
   a wrong data deletion). The playbook sets it per process.
 
-## 6. Reproduce
+## 7. Reproduce
 
 ```
 pip install -r requirements.txt
