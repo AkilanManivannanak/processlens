@@ -56,12 +56,12 @@ def _int(v: str) -> int | None:
 
 def load(folder: str | Path = "data/bpi2014") -> list[Incident]:
     folder = Path(folder)
-    acts: dict[str, list[tuple[datetime, str, str, str]]] = defaultdict(list)
+    acts: dict[str, list[tuple[str, str, str, str]]] = defaultdict(list)
     for a in _rows(folder / "Detail_Incident_Activity.csv"):
-        try:
-            ts = datetime.strptime(a["DateStamp"], "%d-%m-%Y %H:%M:%S")
-        except ValueError:
+        d = a["DateStamp"]               # dd-mm-yyyy HH:MM:SS -> sortable yyyymmddHH:MM:SS (no datetime objects)
+        if len(d) != 19 or d[2] != "-" or d[5] != "-":
             continue
+        ts = d[6:10] + d[3:5] + d[0:2] + d[11:]
         acts[a["Incident ID"]].append((ts, a["IncidentActivity_Number"], a["IncidentActivity_Type"], a["Assignment Group"]))
     out = []
     for r in _rows(folder / "Detail_Incident.csv"):

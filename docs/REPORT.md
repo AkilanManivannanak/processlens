@@ -106,7 +106,7 @@ thresholds.
 
 The same learner on 46,606 real incidents from Rabobank's IT service desk is in [REAL_DATA.md](REAL_DATA.md).
 In short: the readable rules pick the resolving team 43.9% of the time (black box 44.8%, knowledge article lookup
-38.5%), suggest the right team in their top three 71.7% of the time, but can route only 6% of tickets on their own
+38.5%), suggest the right team in their top three 71.7% of the time, but can route only 5% of tickets on their own
 at 95% accuracy, against 95% in the simulation. The sections below were written before that study; it confirmed
 the first and third points.
 

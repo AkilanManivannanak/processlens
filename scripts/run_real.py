@@ -30,11 +30,16 @@ TARGETS = (0.95, 0.90, 0.80)
 
 
 def coverage_at(conf, correct, target):
-    order = np.argsort(-np.asarray(conf), kind="stable")
-    ok = np.asarray(correct, dtype=float)[order]
-    acc = np.cumsum(ok) / np.arange(1, len(ok) + 1)
-    good = np.where(acc >= target)[0]
-    return round(float((good.max() + 1) / len(ok)), 4) if len(good) else 0.0
+    """Share of tickets handled automatically at the lowest confidence threshold whose automated tickets are still
+    right at least `target` of the time. Tickets with equal confidence are kept together (a threshold cannot
+    split them in production)."""
+    conf, ok = np.asarray(conf, dtype=float), np.asarray(correct, dtype=float)
+    best = 0.0
+    for v in np.unique(conf)[::-1]:
+        sel = conf >= v
+        if ok[sel].mean() >= target:
+            best = float(sel.mean())
+    return round(best, 4)
 
 
 def curve(conf, correct):

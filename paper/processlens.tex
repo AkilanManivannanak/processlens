@@ -23,7 +23,7 @@ outdated knowledge base, agent noise and a mid-history policy change, ProcessLen
 exactly right (knowledge base: 66.6\%), automates 94.9\% of them at 99.4\% accuracy, finds 15 undocumented or
 contradicted steps, and dates the policy change. On 46,606 real incidents from Rabobank's IT service desk (BPI
 Challenge 2014), the same learner picks the resolving team for 43.9\% of later tickets (gradient boosting: 44.8\%;
-knowledge article lookup: 38.5\%) and includes it in its top three for 71.7\%, but can route only 5.9\% of tickets
+knowledge article lookup: 38.5\%) and includes it in its top three for 71.7\%, but can route only 5.3\% of tickets
 alone at 95\% accuracy. The gap between the two settings is the main finding: simulated benchmarks with
 deterministic procedures overstate automation, readable rules cost little accuracy but much confidence ranking, and
 suggestion rather than automation is the realistic first deployment.
@@ -75,7 +75,8 @@ error. When drift is found, tickets are marked before/after the earliest flagged
 that mark.
 
 \textbf{Selective automation.} A ticket is automated if its confidence clears a threshold chosen as the lowest
-that keeps accuracy on automated tickets at or above a target; otherwise it goes to a person, whose handling is
+that keeps accuracy on automated tickets at or above a target (tickets with equal confidence are never split);
+otherwise it goes to a person, whose handling is
 added back as evidence.
 
 \textbf{Calibration.} Isotonic regression on a held-out slice of history maps raw confidence to the probability of
@@ -131,10 +132,10 @@ team). Before modeling: 40.0\% of incidents are reassigned at least once, and th
 & & & \multicolumn{3}{c}{Routed alone at accuracy}\\\cmidrule(lr){4-6}
 Method & Top-1 & Top-3 & 95\% & 90\% & 80\%\\\midrule
 Most common team & 27.0\% & 39.8\% & 0\% & 0\% & 0\%\\
-Service component lookup & 33.3\% & & 1.9\% & 5.4\% & 12.0\%\\
-Knowledge article lookup & 38.5\% & & 10.5\% & 14.5\% & 16.3\%\\
-Readable rules (ours, depth 18) & 43.9\% & 71.7\% & 5.9\% & 12.3\% & 25.0\%\\
-Gradient boosting & 44.8\% & 80.9\% & 16.1\% & 25.8\% & 34.6\%\\\bottomrule
+Service component lookup & 33.3\% & & 1.0\% & 4.4\% & 11.8\%\\
+Knowledge article lookup & 38.5\% & & 10.5\% & 14.4\% & 16.1\%\\
+Readable rules (ours, depth 18) & 43.9\% & 71.7\% & 5.3\% & 8.7\% & 24.8\%\\
+Gradient boosting & 44.8\% & 80.9\% & 16.0\% & 25.5\% & 34.6\%\\\bottomrule
 \end{tabular}
 \caption{Resolving team, 9,322 later incidents. First team: rules 40.1\% (top 3: 80.2\%), gradient boosting
 41.4\% (81.8\%), knowledge article lookup 35.7\%, most common team 23.4\%.}\label{tab:real}
@@ -157,13 +158,13 @@ once vs relearned before each test month.}
 \end{figure}
 
 \section{Discussion}
-\textbf{Simulation overstates automation.} 95\% automation at 99\% accuracy in simulation becomes 6--16\% at 95\% on
+\textbf{Simulation overstates automation.} 95\% automation at 99\% accuracy in simulation becomes 5--16\% at 95\% on
 real tickets. Simulated procedures are deterministic functions of the fields; real handling depends on information
 not on the ticket at opening, and labels are people's choices. We report both and recommend planning with the
 real one.
 
 \textbf{Readability costs ranking, not accuracy.} Rules come within one point of gradient boosting on top-1
-accuracy but route half as many tickets alone at 90\% accuracy: a leaf's agreement rate is a coarse confidence
+accuracy but route about a third as many tickets alone at 90\% accuracy (8.7\% vs 25.5\%): a leaf's agreement rate is a coarse confidence
 signal. A natural hybrid lets the black box decide \emph{when} to act and the rules explain \emph{what} is done.
 
 \textbf{Suggestion is the realistic first step.} Three suggestions contain the resolving team for 72--81\% of

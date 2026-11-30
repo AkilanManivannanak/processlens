@@ -37,10 +37,13 @@ such a team.
 | Method | Right team | Right team in top 3 | Routed automatically at 95% accuracy | at 90% | at 80% |
 |---|---|---|---|---|---|
 | Most common team | 27.0% | 39.8% | 0% | 0% | 0% |
-| Service component lookup | 33.3% | | 1.9% | 5.4% | 12.0% |
-| Knowledge article lookup | 38.5% | | 10.5% | 14.5% | 16.3% |
-| **Readable rules (ours)** | **43.9%** | **71.7%** | 5.9% | 12.3% | 25.0% |
-| Gradient boosting (black box) | 44.8% | 80.9% | 16.1% | 25.8% | 34.6% |
+| Service component lookup | 33.3% | | 1.0% | 4.4% | 11.8% |
+| Knowledge article lookup | 38.5% | | 10.5% | 14.4% | 16.1% |
+| **Readable rules (ours)** | **43.9%** | **71.7%** | 5.3% | 8.7% | 24.8% |
+| Gradient boosting (black box) | 44.8% | 80.9% | 16.0% | 25.5% | 34.6% |
+
+"Routed automatically" uses one confidence threshold, the lowest at which the tickets above it are still right
+at the stated rate; tickets with equal confidence stay together, as they would in production.
 
 **First team:** readable rules 40.1% (top 3: 80.2%), black box 41.4% (81.8%), knowledge article lookup 35.7%,
 most common team 23.4%.
@@ -72,12 +75,12 @@ changed at Rabobank, these are leads for a process owner to confirm, not finding
 ## What this means
 
 1. **The simulated benchmark overstates what is possible.** There, 95% of tickets could be automated at 99%
-   accuracy. Here, at 95% accuracy, 6% (readable rules) to 16% (black box) of tickets can be routed without a
+   accuracy. Here, at 95% accuracy, 5% (readable rules) to 16% (black box) of tickets can be routed without a
    person. Real tickets carry less of the information that decides their handling, and the labels are people's
    choices, mistakes included.
 2. **Readability costs little accuracy but a lot of confidence ranking.** The readable rules come within one
    point of the black box on the right team (43.9% vs 44.8%), but the black box knows better when it is right:
-   at 90% accuracy it routes 25.8% of tickets automatically against 12.3%. A leaf's agreement rate is a coarser
+   at 90% accuracy it routes 25.5% of tickets automatically against 8.7%. A leaf's agreement rate is a coarser
    confidence signal than a boosted model's probability. Closing that gap (calibrated confidence for the rules,
    or the black box deciding when and the rules explaining what) is the clearest next step.
 3. **The realistic product is assistance, not automation.** Suggesting three teams contains the right one for

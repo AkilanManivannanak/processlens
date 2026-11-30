@@ -8,11 +8,26 @@ are allowed for 14 days; agents have been giving them for 45. ProcessLens reads 
 action logs) next to the knowledge base, learns the procedure agents really follow, flags every place the two
 disagree, notices when practice changes, and decides per ticket whether to automate or send it to a person.
 
+## Try it
+
+**Live demo:** *(link after deploy)* · run locally with `streamlit run app/streamlit_app.py` (downloads the public
+data on first start, about 30 seconds).
+
+Work through **9,322 real Rabobank service desk tickets the system never saw**, in three roles:
+
+| Role | What you do |
+|---|---|
+| **Dispatcher** | Route incoming tickets. See three suggested teams, the rule behind them, how often it held, and past tickets as evidence. Choose, then see what the service desk actually did. |
+| **Process owner** | Read the rules learned for a team, see how each did on later tickets it never saw, and approve, limit or reject it. Review changes in practice. |
+| **Ops lead** | Set how accurate automatic routing must be and watch coverage, errors and the value (with your own cost inputs) change live. |
+
+Plus the **simulated company**, where the true procedures are known and every answer is scored exactly.
+
 ```
 python scripts/run_benchmark.py      # simulated company: about 5 seconds, no API keys
 python scripts/run_real.py           # real service desk data (download first, see docs/REAL_DATA.md)
 streamlit run app/streamlit_app.py   # the review desk
-pytest -q                            # 15 tests
+pytest -q                            # 20 tests (5 click through the app on the real data)
 ```
 
 Tested two ways: on a **simulated company** where the true procedures are known, so every answer can be scored
@@ -24,9 +39,9 @@ labels are what people did.
 | Which team should resolve this ticket? | Right team | In top 3 | Routed automatically at 90% accuracy |
 |---|---|---|---|
 | Most common team | 27.0% | 39.8% | 0% |
-| Knowledge article lookup | 38.5% | | 14.5% |
-| **Readable rules (ours)** | **43.9%** | **71.7%** | 12.3% |
-| Gradient boosting (black box) | 44.8% | 80.9% | 25.8% |
+| Knowledge article lookup | 38.5% | | 14.4% |
+| **Readable rules (ours)** | **43.9%** | **71.7%** | 8.7% |
+| Gradient boosting (black box) | 44.8% | 80.9% | 25.5% |
 
 - 40% of incidents are reassigned; for 35% the first team is not the one that resolves it.
 - The readable rules are within one point of the black box on accuracy, but the black box knows better when it is
@@ -80,7 +95,7 @@ Tree depth is chosen on the last 20% of history (agent labels), never on the tes
 
 ## Limits, stated plainly
 
-- The simulated company overstates what is possible: 95% automated at 99% accuracy there, 6 to 16% at 95% on
+- The simulated company overstates what is possible: 95% automated at 99% accuracy there, 5 to 16% at 95% on
   real tickets. Both numbers are reported; the real one is the one to plan with.
 - Drift-aware learning does not beat all-history learning on accuracy here (97.7% vs 97.8%). Its value is that
   it says *what changed and when*; accuracy alone would not justify it.

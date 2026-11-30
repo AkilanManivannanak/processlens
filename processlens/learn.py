@@ -67,7 +67,23 @@ class Encoder:
         return out
 
     def matrix(self, rows: list[dict]) -> np.ndarray:
-        return np.array([self.row(r) for r in rows], dtype=float)
+        """Same values as stacking row(r), filled in place (fast, no per-cell Python lists)."""
+        onehot = {(k, v): j for j, (k, v) in enumerate(self.columns) if v is not None}
+        numeric = {k: j for j, (k, v) in enumerate(self.columns) if v is None}
+        M = np.zeros((len(rows), len(self.columns)), dtype=float)
+        if numeric:
+            M[:, list(numeric.values())] = np.nan
+        for i, r in enumerate(rows):
+            for k, x in r.items():
+                j = numeric.get(k)
+                if j is not None:
+                    if x is not None:
+                        M[i, j] = float(x)
+                else:
+                    j = onehot.get((k, x))
+                    if j is not None:
+                        M[i, j] = 1.0
+        return M
 
     def describe(self, j: int, thr: float, left: bool) -> str:
         k, v = self.columns[j]

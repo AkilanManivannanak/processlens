@@ -18,7 +18,7 @@ Mar 2014), using only what is on the ticket when it is opened.
 
 | Option | What it does | Result on the test period |
 |---|---|---|
-| A. Route automatically | system assigns the ticket, no person | safe for only 6% to 16% of tickets at 95% accuracy |
+| A. Route automatically | system assigns the ticket, no person | safe for only 5% to 16% of tickets at 95% accuracy |
 | B. Suggest three teams | dispatcher picks from three | the right team is among them for 72% to 81% of tickets |
 | C. Keep as is, use the knowledge article | the team linked to the article | right 38.5% of the time |
 

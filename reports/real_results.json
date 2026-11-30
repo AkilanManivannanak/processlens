@@ -45,39 +45,39 @@
     "method": "Most common team",
     "accuracy": 0.2341,
     "top3_accuracy": 0.4366,
-    "coverage_at_95": 0.0001,
-    "coverage_at_90": 0.0001,
-    "coverage_at_80": 0.0001
+    "coverage_at_95": 0.0,
+    "coverage_at_90": 0.0,
+    "coverage_at_80": 0.0
    },
    {
     "method": "Knowledge article lookup",
     "accuracy": 0.357,
-    "coverage_at_95": 0.0587,
-    "coverage_at_90": 0.0953,
-    "coverage_at_80": 0.1424
+    "coverage_at_95": 0.0579,
+    "coverage_at_90": 0.0939,
+    "coverage_at_80": 0.1407
    },
    {
     "method": "Service component lookup",
     "accuracy": 0.2977,
-    "coverage_at_95": 0.016,
-    "coverage_at_90": 0.0323,
-    "coverage_at_80": 0.0593
+    "coverage_at_95": 0.0,
+    "coverage_at_90": 0.0205,
+    "coverage_at_80": 0.0466
    },
    {
     "method": "Readable rules (ours, depth 24)",
     "accuracy": 0.4012,
     "top3_accuracy": 0.8018,
-    "coverage_at_95": 0.0475,
-    "coverage_at_90": 0.0687,
-    "coverage_at_80": 0.1498
+    "coverage_at_95": 0.0454,
+    "coverage_at_90": 0.0662,
+    "coverage_at_80": 0.1197
    },
    {
     "method": "Gradient boosting (black box)",
     "accuracy": 0.414,
     "top3_accuracy": 0.8176,
-    "coverage_at_95": 0.0737,
-    "coverage_at_90": 0.1111,
-    "coverage_at_80": 0.2331
+    "coverage_at_95": 0.0727,
+    "coverage_at_90": 0.1058,
+    "coverage_at_80": 0.2272
    }
   ],
   "monthly": [
@@ -296,32 +296,32 @@
    {
     "method": "Knowledge article lookup",
     "accuracy": 0.385,
-    "coverage_at_95": 0.1054,
-    "coverage_at_90": 0.145,
-    "coverage_at_80": 0.1632
+    "coverage_at_95": 0.1053,
+    "coverage_at_90": 0.1444,
+    "coverage_at_80": 0.1612
    },
    {
     "method": "Service component lookup",
     "accuracy": 0.3334,
-    "coverage_at_95": 0.0194,
-    "coverage_at_90": 0.054,
-    "coverage_at_80": 0.1201
+    "coverage_at_95": 0.0104,
+    "coverage_at_90": 0.0442,
+    "coverage_at_80": 0.1181
    },
    {
     "method": "Readable rules (ours, depth 18)",
     "accuracy": 0.4392,
     "top3_accuracy": 0.7173,
-    "coverage_at_95": 0.0587,
-    "coverage_at_90": 0.1234,
-    "coverage_at_80": 0.2495
+    "coverage_at_95": 0.0527,
+    "coverage_at_90": 0.0871,
+    "coverage_at_80": 0.2475
    },
    {
     "method": "Gradient boosting (black box)",
     "accuracy": 0.4483,
     "top3_accuracy": 0.8092,
-    "coverage_at_95": 0.1614,
-    "coverage_at_90": 0.2578,
-    "coverage_at_80": 0.3463
+    "coverage_at_95": 0.1596,
+    "coverage_at_90": 0.2551,
+    "coverage_at_80": 0.3458
    }
   ],
   "monthly": [
@@ -532,16 +532,16 @@
    {
     "method": "Knowledge article lookup",
     "accuracy": 0.5236,
-    "coverage_at_95": 0.0263,
-    "coverage_at_90": 0.0762,
-    "coverage_at_80": 0.1797
+    "coverage_at_95": 0.0249,
+    "coverage_at_90": 0.0588,
+    "coverage_at_80": 0.1709
    },
    {
     "method": "Learned steps (ours)",
     "accuracy": 0.5393,
-    "coverage_at_95": 0.0109,
-    "coverage_at_90": 0.0283,
-    "coverage_at_80": 0.0548
+    "coverage_at_95": 0.0091,
+    "coverage_at_90": 0.0265,
+    "coverage_at_80": 0.0453
    }
   ],
   "per_step": {
@@ -697,5 +697,5 @@
   },
   "day0": "2012-02-05"
  },
- "runtime_s": 151.9
+ "runtime_s": 252.6
 }
