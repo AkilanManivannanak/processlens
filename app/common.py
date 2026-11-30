@@ -54,3 +54,29 @@ def leaf_step_rates(d: Desk, leaf: int) -> dict[str, float]:
 
 def target() -> float:
     return st.session_state.get("target", 0.90)
+
+
+@st.cache_data(show_spinner=False)
+def constellation_points(th: float, n: int = 1400) -> list[dict]:
+    """Later tickets as dots: each team is a cluster on a sphere; dots start scattered and gather into their team."""
+    import math
+    import random
+    d = desk()
+    rng = random.Random(4)
+    idx = rng.sample(range(len(d.test)), min(n, len(d.test)))
+    teams = sorted({d._gold[k] for k in idx})
+    golden = math.pi * (3 - math.sqrt(5))
+    centers = {}
+    for j, t in enumerate(teams):
+        y = 1 - 2 * (j + 0.5) / len(teams)
+        r = math.sqrt(1 - y * y)
+        centers[t] = (math.cos(golden * j) * r * 0.85, y * 0.85, math.sin(golden * j) * r * 0.85)
+    out = []
+    for k in idx:
+        cx, cy, cz = centers[d._gold[k]]
+        spread = 0.16 if d._gold[k] == "OTHER" else 0.09
+        out.append({"x": round(cx + rng.gauss(0, spread), 3), "y": round(cy + rng.gauss(0, spread), 3),
+                    "z": round(cz + rng.gauss(0, spread), 3), "sx": round(rng.uniform(-1.3, 1.3), 3),
+                    "sy": round(rng.uniform(-1.3, 1.3), 3), "sz": round(rng.uniform(-1.3, 1.3), 3),
+                    "auto": bool(d._conf[k] >= th)})
+    return out

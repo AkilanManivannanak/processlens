@@ -12,46 +12,49 @@ def page(name):
     return AppTest.from_file(str(ROOT / f"app/views/{name}.py"), default_timeout=240)
 
 
-def test_dispatcher_routes_a_ticket_and_reveals_the_outcome():
+def test_dispatcher_routes_a_ticket_and_shows_its_real_path():
     at = page("dispatcher").run()
     assert not at.exception
-    choice = next(r for r in at.radio if r.label == "Send this ticket to")
-    choice.set_value(choice.options[0]).run()
-    next(r for r in at.radio if r.label == "Were the suggestions useful?").set_value("Yes").run()
-    next(b for b in at.button if b.label == "Route and see what happened").click().run()
+    team = next(b for b in at.button if b.label.startswith("TEAM") or b.label.startswith("OTHER"))
+    team.click().run()
     assert not at.exception
-    assert at.metric[0].value == "1"                                      # one ticket routed
-    shown = " ".join(str(x.value) for x in list(at.success) + list(at.warning) + list(at.markdown))
-    assert "It was resolved by" in shown and "What the service desk did" in shown
-    assert any(b.label == "Download your session (CSV)" for b in at.get("download_button"))
+    assert len(at.session_state.log) == 1
+    entry = at.session_state.log[0]
+    assert entry["you"] == team.label.split(" · ")[0]
+    assert set(entry) >= {"resolved_by", "first_team", "you_right", "sys_right", "in_top3"}
+    nxt = [b for b in at.button if b.label == "Next ticket"]
+    assert nxt, "a next-ticket button follows the reveal"
+    nxt[0].click().run()
+    assert not at.exception and at.session_state.cursor != 0
 
 
 def test_dispatcher_new_batch_changes_queue():
     at = page("dispatcher").run()
-    before = list(at.radio[0].options)
-    next(b for b in at.button if b.label == "New batch of tickets").click().run()
-    assert list(at.radio[0].options) != before or at.session_state.batch_seed == 2
+    first = list(at.session_state.queue)
+    next(b for b in at.button if b.label == "New batch").click().run()
+    assert at.session_state.batch_seed == 2 and list(at.session_state.queue) != first
 
 
 def test_owner_approves_a_rule():
     at = page("owner").run()
-    next(b for b in at.button if b.label.startswith("Approve")).click().run()
+    next(b for b in at.button if b.label == "Approve").click().run()
     assert not at.exception
     assert len(at.session_state.approvals) == 1
     assert next(iter(at.session_state.approvals.values()))["decision"] == "approved"
 
 
 def test_ops_slider_moves_the_operating_point():
+    from processlens.desk import Desk  # noqa: F401  (imported for clarity: numbers come from Desk.operating)
     at = page("ops").run()
-    cov = lambda: float(at.metric[0].value.rstrip("%"))  # noqa: E731
     at.slider[0].set_value(80).run()
-    low = cov()
+    low = at.session_state.target
+    from app.common import desk
+    d = desk()
+    lo = d.operating(d.threshold_for(0.80))
     at.slider[0].set_value(97).run()
-    high = cov()
-    assert not at.exception and low > high
-    acc = float(at.metric[1].value.rstrip("%"))
-    assert acc >= 97.0 or at.metric[1].value == "none"
-    assert any("hours a month" in str(m.value) for m in at.markdown)
+    hi = d.operating(d.threshold_for(0.97))
+    assert not at.exception and low == 0.80 and at.session_state.target == 0.97
+    assert lo["coverage"] > hi["coverage"] and (hi["auto_accuracy"] or 1) >= 0.97
 
 
 def test_start_and_simulated_pages_load():

@@ -16,6 +16,9 @@ from processlens.evidence import history, kb_article, make_ticket  # noqa: E402
 from processlens.learn import learn_drift_aware  # noqa: E402
 from processlens.llm import safe_rule  # noqa: E402
 from processlens.world import PROCESSES  # noqa: E402
+from app import theme as T  # noqa: E402
+
+T.setup()
 
 THRESHOLD = 0.64
 
@@ -31,7 +34,8 @@ h, by_id, learned = load_sim()
 results = json.loads((ROOT / "reports/results.json").read_text()) if (ROOT / "reports/results.json").exists() else None
 st.session_state.setdefault("decisions", {})
 
-st.title("Simulated company")
+T.label("Simulated company · the truth is known, so every answer is scored", on=True)
+st.markdown("# A company whose rules we wrote")
 st.caption("A software company whose true procedures are known, so every answer can be scored exactly. Procedures "
            "learned from 3,000 resolved tickets and an out-of-date knowledge base. Nothing is automated until a "
            "person approves the step.")

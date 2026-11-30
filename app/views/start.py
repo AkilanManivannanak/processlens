@@ -4,53 +4,44 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from app.common import CITATION, desk, real_results, target  # noqa: E402
+from app import theme as T  # noqa: E402
+from app.common import CITATION, constellation_points, desk, real_results, target  # noqa: E402
 
-st.title("ProcessLens")
-st.markdown(
-    "**Learn how work really gets done from the tickets a team already closed, show the evidence, and automate "
-    "only what has earned it.**\n\n"
-    "This demo runs on **46,606 real incidents from Rabobank's IT service desk**. The system learned from the "
-    "37,284 opened before 18 Feb 2014 and has never seen the 9,322 opened after. You work through those later "
-    "tickets as they arrived, and after each decision you see what the service desk actually did.")
-
+T.setup()
 d = desk()
-op = d.operating(d.threshold_for(target()))
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Later tickets", f"{op['tickets']:,}")
-c2.metric("Right team, first suggestion", f"{op['top1']:.1%}")
-c3.metric("Right team in top three", f"{op['top3']:.1%}")
-c4.metric(f"Routed with no person at {target():.0%} accuracy", f"{op['coverage']:.1%}")
+th = d.threshold_for(target())
+op = d.operating(th)
 
-st.subheader("Pick a role")
-a, b, c = st.columns(3)
-with a:
-    st.markdown("**Dispatcher**  \nRoute incoming tickets. See three suggested teams, the rule behind them and past "
-                "tickets as evidence, choose, then see what really happened.")
-    if st.button("Start routing", type="primary", width="stretch"):
-        st.switch_page("views/dispatcher.py")
-with b:
-    st.markdown("**Process owner**  \nRead the rules learned for a team, check them against tickets they never saw, "
-                "and decide which may route on their own.")
-    if st.button("Review rules", width="stretch"):
-        st.switch_page("views/owner.py")
-with c:
-    st.markdown("**Ops lead**  \nSet how accurate automatic routing must be, see how much it then covers, and what "
-                "that is worth with your own numbers.")
-    if st.button("Set the risk", width="stretch"):
-        st.switch_page("views/ops.py")
+T.label("ProcessLens · Rabobank IT service desk", on=True)
+st.markdown("# Real tickets in.<br>Readable routing rules out.", unsafe_allow_html=True)
+st.html("<div class='pl-lede'>Learned from 37,284 resolved incidents. Tested on the 9,322 that came after.</div>")
+
+T.constellation(constellation_points(th))
+n_teams = len({i.resolving_team for i in d.train})
+T.stats([(f"{len(d.train) + len(d.test):,}", "real incidents"), (f"{n_teams}", "teams that resolve tickets"),
+         (f"{op['top3']:.0%}", "right team in the top three"),
+         (f"{op['coverage']:.1%}", f"routed with no person at {target():.0%} accuracy")])
+
+st.write("")
+cards = [("01", "Route", "Work the live queue. See the rule, choose a team, watch where the ticket really went.",
+          "views/dispatcher.py", "Start routing"),
+         ("02", "Discover", "Read every rule as a playbook. Approve what has earned it.", "views/owner.py", "Review rules"),
+         ("03", "Learn", "Set the risk. Watch coverage, errors and value move.", "views/ops.py", "Set the risk")]
+for col, (n, title, text, page, cta) in zip(st.columns(3), cards):
+    with col:
+        st.html(f"<div class='pl-card' style='min-height:170px'><div class='pl-label on'>{n}</div>"
+                f"<div class='pl-serif' style='font-size:1.6rem;margin:2px 0 6px'>{title}</div>"
+                f"<div style='color:#6E705F;font-size:.95rem;line-height:1.5'>{text}</div></div>")
+        if st.button(cta, key=f"go{n}", type="primary" if n == "01" else "secondary", width="stretch"):
+            st.switch_page(page)
 
 r = real_results()
-with st.expander("What the data says, and the honest limits"):
+with st.expander("The honest part"):
     if r:
         dd = r["data"]
-        st.markdown(
-            f"- {dd['step_rates']['reassign']:.0%} of incidents are reassigned at least once; the first team resolves "
-            f"only {dd['first_team_is_resolving_team']:.0%} of them.\n"
-            "- Readable rules come within one point of a black-box model on accuracy, but the black box is better at "
-            "knowing when it is right, so it can route more tickets alone.\n"
-            "- At high accuracy, only a small share of tickets can be routed with no person. Suggesting three teams "
-            "is the realistic first step.\n"
-            "- On a simulated company with fixed procedures the same method automates 95% of tickets at 99% accuracy. "
-            "Real tickets carry less of the information that decides them.")
-    st.caption(CITATION)
+        T.bars([("Reassigned", dd["step_rates"]["reassign"], f"{dd['step_rates']['reassign']:.0%}"),
+                ("First team resolves", dd["first_team_is_resolving_team"], f"{dd['first_team_is_resolving_team']:.0%}")])
+    st.markdown("- Readable rules are as accurate as a black-box model, but less sure of when they are right.\n"
+                "- At high accuracy only a few tickets can be routed with no person; three suggestions is the realistic start.\n"
+                "- On a simulated company the same method automates 95%. Real tickets carry less of what decides them.")
+st.caption(CITATION)
