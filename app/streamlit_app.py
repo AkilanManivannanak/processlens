@@ -9,15 +9,17 @@ from pathlib import Path
 
 import streamlit as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import importlib  # noqa: E402
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-import app.common  # noqa: E402
+# Streamlit Cloud reruns this file after a push but keeps already-imported modules in memory.
+# Forget every module from this repository so a push always runs entirely new code.
+for _name, _mod in list(sys.modules.items()):
+    _file = getattr(_mod, "__file__", None) or ""
+    if _name != "__main__" and _file.startswith(str(ROOT)) and "/site-packages/" not in _file:
+        del sys.modules[_name]
 
-# Streamlit Cloud reruns this file after a push but keeps already-imported modules in memory;
-# reload our own helper so a push never runs new page code against an old app/common.py.
-importlib.reload(app.common)
-page, payload = app.common.page, app.common.payload
+from app.common import page, payload  # noqa: E402
 
 st.set_page_config(page_title="ProcessLens", page_icon="◐", layout="wide", initial_sidebar_state="collapsed")
 st.html("""<style>

@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}input,select{font:inherit}
 .btn.d{background:var(--olive);color:#F3F3EA;border-color:var(--olive)}.btn.sm{padding:5px 10px;font-size:10.5px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .view{flex:1;overflow:auto;padding:20px 24px 40px}
-.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g5{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .card h3{margin:0 0 2px;font:400 18px Newsreader,serif}.sub{color:var(--mute);font-size:12.5px}
 .lbl{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:7px}
@@ -75,6 +75,12 @@ pre.code{background:#2C2E22;color:#E8E9DA;border-radius:12px;padding:14px;font:1
 .rule .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 input[type=range]{width:100%;accent-color:var(--olive)}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.info{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--paper2);color:var(--mute);font:italic 600 10.5px Newsreader,serif;vertical-align:2px;margin-left:6px;cursor:help}
+.info:hover{background:var(--olive);color:#F3F3EA}
+@media (max-width:1120px){.app{grid-template-columns:64px 1fr}.side{padding:14px 8px;align-items:center}.brand b,.ws,.sec,.sidefoot,.nav .nl,.nav .ct{display:none}
+ .nav{justify-content:center;padding:10px;width:44px}.brand{padding:4px 0 14px}.grid[style*="grid-template-columns"]{grid-template-columns:1fr !important}.g2,.g3{grid-template-columns:1fr}
+ .search{width:190px}.top{padding:0 14px;gap:8px}.view{padding:16px}}
+@media (max-width:760px){.g5,.g4{grid-template-columns:1fr 1fr}.search{display:none}.drawer{width:100vw}.fields{grid-template-columns:1fr 1fr}}
 </style></head>
 <body>
 <div class="app">
@@ -96,7 +102,7 @@ input[type=range]{width:100%;accent-color:var(--olive)}
     <div class="sidefoot" id="sidefoot"></div>
   </aside>
   <main class="main">
-    <div class="top"><div><h1 id="title">Overview</h1><div class="crumb" id="crumb"></div></div>
+    <div class="top"><div><h1 id="title">Overview</h1><div class="crumb" id="crumb" hidden></div></div>
       <div class="search"><span class="muted">⌕</span><input id="q" placeholder="Find a ticket, team or item…"></div>
       <button class="btn" id="tgt" title="Automatic routing accuracy target"></button>
     </div>
@@ -142,7 +148,8 @@ const ICONS = { home:'<path d="M3 8l5-4 5 4v5H3z"/>', inbox:'<path d="M2 9h3l1 2
   book:'<path d="M3 3h4a2 2 0 012 2v8a2 2 0 00-2-2H3zM13 3H9a2 2 0 00-2 2"/><path d="M13 3v8H9a2 2 0 00-2 2"/>', flow:'<path d="M2 4h4c3 0 3 8 6 8h2M2 12h4c3 0 3-8 6-8h2"/>',
   spark:'<path d="M2 12l3-4 3 2 3-6 3 3"/>', dial:'<circle cx="8" cy="9" r="5"/><path d="M8 9l3-3"/>', plug:'<path d="M6 2v4M10 2v4M4 6h8v2a4 4 0 01-8 0zM8 12v2"/>',
   chart:'<path d="M3 13V8M7 13V4M11 13V9M2 13h12"/>' };
-document.querySelectorAll('.nav').forEach(n => n.innerHTML = n.innerHTML.replace(/ICON_(\w+)/, (m, k) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`));
+document.querySelectorAll('.nav').forEach(n => n.innerHTML = n.innerHTML.replace(/ICON_(\w+) ([^<]+)/, (m, k, label) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg><span class="nl">${label.trim()}</span>`));
+document.querySelectorAll('.nav').forEach(n => n.title = n.querySelector('.nl')?.textContent || '');
 
 // ------------------------------------------------------------------ shell
 const TITLES = { overview:['Overview','What the playbooks learned, and what they would change'], inbox:['Inbox','Tickets from ' + D.totals.inbox_period.join(' to ') + ' · never seen in training'],
@@ -165,7 +172,7 @@ function chrome() {
   $('#sidefoot').innerHTML = `Learned from <b style="color:#F3F3EA">${num(D.totals.train)}</b> resolved incidents<br>${D.totals.train_period.join(' – ')}<br>Checked on ${num(D.totals.test)} later ones
     <div style="margin-top:8px;font-size:10.5px;opacity:.75">Data: BPI Challenge 2014, Rabobank Group ICT (van Dongen, 2014), <a style="color:inherit" target="_blank" href="https://doi.org/10.4121/uuid:c3e5d162-0cfd-4bb0-bd82-af5268819c35">4TU.ResearchData</a>. Public, anonymised; not redistributed.</div>`;
 }
-function render() { OP = operating(S.target); chrome(); const v = $('#view'); v.scrollTop = 0; v.innerHTML = VIEWS[S.view](); (AFTER[S.view] || (() => {}))(); }
+function render() { OP = operating(S.target); chrome(); const v = $('#view'); v.scrollTop = 0; v.innerHTML = VIEWS[S.view](); (AFTER[S.view] || (() => {}))(); tips(); }
 
 // ------------------------------------------------------------------ small charts
 function spark(vals, w = 120, h = 34, color = '#3A3D2D') {
@@ -184,26 +191,26 @@ VIEWS.overview = () => {
   const flows = D.flow.links.filter(l => l[0] !== l[1] && l[0] !== 'Other teams' && l[1] !== 'Other teams').sort((a, b) => b[2] - a[2]).slice(0, 5);
   const latest = D.inbox.slice(-7).reverse();
   return `<div class="grid g5">
-    ${[['Incidents analysed', num(T.incidents), spark(wk.map(w => w[1])), 'weekly volume, Oct to Mar'],
-       ['Start in the wrong team', pct(handoff), spark(wk.map(w => w[2] / w[1]), 120, 34, '#A8622F'), 'first team did not resolve it'],
-       ['Right team, first suggestion', pct(OP.top1, 1), '', 'readable rules, later tickets'],
-       ['Right team in top three', pct(OP.top3, 1), '', 'what a dispatcher picks from'],
-       ['Routed with no person', pct(OP.cov, 1), '', `at ${pct(S.target)} accuracy · ${OP.wrong} wrong of ${num(OP.auto)}`]]
+    ${[['Incidents', num(T.incidents), spark(wk.map(w => w[1])), 'weekly volume'],
+       ['Wrong first team', pct(handoff), spark(wk.map(w => w[2] / w[1]), 120, 34, '#A8622F'), 'first team didn\'t resolve it'],
+       ['Right team', pct(OP.top1, 1), '', 'first suggestion'],
+       ['In top three', pct(OP.top3, 1), '', 'for a dispatcher'],
+       ['Routed with no person', pct(OP.cov, 1), '', `at ${pct(S.target)} accuracy`]]
        .map(([a, b, c, d]) => `<div class="card kpi"><div class="lbl">${a}</div><div class="v">${b}</div>${c}<div class="d">${d}</div></div>`).join('')}
   </div>
   <div class="grid" style="grid-template-columns:1.55fr 1fr;margin-top:14px">
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><h3>Tickets and handoffs, week by week</h3><div class="sub">Every incident opened, and those whose first team did not resolve them</div></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><h3>Tickets and handoffs, week by week <i class="info" data-tip="Every incident opened, and those whose first team did not resolve them">i</i></h3></div>
       <div class="legend"><span><i style="background:#C9CBB6"></i>tickets</span><span><i style="background:#A8622F"></i>started in the wrong team</span></div></div>
       <div id="wkchart" style="margin-top:10px"></div></div>
-    <div class="card"><h3>Where handoffs happen</h3><div class="sub">Most common first team → resolving team, when they differ</div>
+    <div class="card"><h3>Where handoffs happen <i class="info" data-tip="Most common first team → resolving team, when they differ">i</i></h3>
       ${flows.map(([a, b, n]) => `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #EDEDE4"><span class="chip">${a}</span>→<span class="chip">${b}</span><span class="serif" style="margin-left:auto;font-size:17px">${num(n)}</span></div>`).join('')}
       <button class="btn sm" style="margin-top:12px" onclick="go('map')">Open the process map</button></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><div style="display:flex;justify-content:space-between"><div><h3>Latest decisions</h3><div class="sub">The newest tickets in the inbox, as ProcessLens would handle them</div></div><button class="btn sm" onclick="go('inbox')">Inbox</button></div>
+    <div class="card"><div style="display:flex;justify-content:space-between"><div><h3>Latest decisions <i class="info" data-tip="The newest tickets in the inbox, as ProcessLens would handle them">i</i></h3></div><button class="btn sm" onclick="go('inbox')">Inbox</button></div>
       ${latest.map(t => { const L = LEAF[t.leaf], a = isAuto(t); return `<div class="row" style="display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EDEDE4;cursor:pointer" onclick="openTicket('${t.id}')">
         <span class="mono" style="font-size:12px">${t.id}</span><span>${esc(t.ci_subtype)} <span class="muted">· ${esc(t.service)}</span></span>${a ? `<span class="pill auto">auto → ${L.top[0][0]}</span>` : `<span class="pill">suggest ${L.top.length}</span>`}</div>` }).join('')}</div>
-    <div class="card"><h3>Playbook health</h3><div class="sub">What still needs a person's decision</div>
+    <div class="card"><h3>Playbook health <i class="info" data-tip="What still needs a person's decision">i</i></h3>
       <div class="grid g3" style="margin-top:10px">
         <div><div class="big">${D.playbooks.length}</div><div class="sub">team playbooks</div></div>
         <div><div class="big">${D.playbooks.reduce((s, p) => s + p.rules.length, 0)}</div><div class="sub">rules to review</div></div>
@@ -287,7 +294,7 @@ function renderAct(t) {
   if (!d) { $('#act').innerHTML = `<div class="lbl">${a ? 'ProcessLens would route this alone. Check it:' : 'Route it'}</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${L.top.map(([tm, n], i) => `<button class="btn ${i ? '' : 'y'}" onclick="decide('${t.id}','${tm}')">${tm} · ${pct(n / L.n)}</button>`).join('')}
       <select class="in" onchange="if(this.value)decide('${t.id}',this.value)"><option value="">Another team…</option>${TEAMS.filter(x => !L.top.some(y => y[0] === x)).map(x => `<option>${x}</option>`).join('')}</select></div>
-      <div class="sub" style="margin-top:6px">What really happened stays hidden until you decide.</div>`; return; }
+      <div class="sub" style="margin-top:6px">Outcome hidden until you decide</div>`; return; }
   const ev = t.events, key = new Set(['Assignment', 'Reassignment', 'Closed', 'External Vendor Assignment', 'Reopen']);
   $('#act').innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill ${d.you_right ? 'ok' : 'bad'}">you: ${d.you}</span><span class="pill ${d.sys_right ? 'ok' : 'bad'}">ProcessLens: ${L.top[0][0]}</span>
       <span class="pill ${d.in3 ? 'ok' : 'bad'}">${d.in3 ? 'right team in top three' : 'not in top three'}</span>${t.first !== t.resolved ? `<span class="pill bad">real desk: ${t.first} → ${t.resolved}</span>` : `<span class="pill ok">real desk: first team resolved it</span>`}</div>
@@ -311,7 +318,7 @@ function downloadCSV() {
 let RP = null;
 const DAYS = [...new Set(D.inbox.map(t => t.opened.slice(0, 10)))].filter(d => D.inbox.filter(t => t.opened.startsWith(d)).length > 60);
 VIEWS.replay = () => `<div class="grid" style="grid-template-columns:320px 1fr">
-  <div class="card"><h3>Replay a real day</h3><div class="sub">Tickets arrive in the order and at the time they were opened. Each is routed by the current playbooks, then compared with what the desk did.</div>
+  <div class="card"><h3>Replay a real day <i class="info" data-tip="Tickets arrive in the order and at the time they were opened. Each is routed by the current playbooks, then compared with what the desk did.">i</i></h3>
     <div class="lbl" style="margin-top:14px">Day</div><select class="in" id="rday" style="width:100%;margin-top:4px">${DAYS.map(d => `<option>${d}</option>`).join('')}</select>
     <div class="lbl" style="margin-top:12px">Speed</div><div class="seg" id="rspeed" style="margin-top:4px">${[[5, '5 min/s'], [15, '15 min/s'], [45, '45 min/s']].map(([v, l], i) => `<b data-v="${v}" class="${i === 1 ? 'on' : ''}">${l}</b>`).join('')}</div>
     <div style="display:flex;gap:8px;margin-top:14px"><button class="btn y" id="rgo">Start</button><button class="btn" id="rstop">Stop</button></div>
@@ -359,7 +366,7 @@ VIEWS.playbooks = () => {
       return `<div class="t ${x.team === S.team ? 'on' : ''}" data-t="${x.team}" onclick="S.team='${x.team}';render()"><span class="mono">${x.team}</span><span class="mono" style="font-size:11px;opacity:.75">${num(x.resolved)}${ap ? ' · ' + ap + '✓' : ''}</span></div>` }).join('')}</div></div>
   <div>
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="lbl">Playbook</div><div class="serif" style="font-size:30px;line-height:1.1">${p.team}</div>
-      <div class="sub" style="margin-top:4px">Learned from ${num(p.resolved)} tickets it resolved · ${D.totals.train_period.join(' – ')} · version v2014.02 · checked on ${num(D.totals.test)} later tickets</div></div>
+      <div class="sub" style="margin-top:4px">${num(p.resolved)} tickets · v2014.02</div></div>
       <div class="right"><div class="big">${pct(p.direct)}</div><div class="sub">of its tickets reached it first</div></div></div>
       <div class="grid g2" style="margin-top:12px"><div><div class="lbl">Knowledge articles it uses most</div><div style="margin-top:4px">${p.kb.map(k => `<span class="chip">${k}</span>`).join('')}</div></div>
       <div><div class="lbl">Items it handles most</div><div style="margin-top:4px">${p.items.map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div></div></div></div>
@@ -376,8 +383,7 @@ VIEWS.playbooks = () => {
 function approve(leaf, team, status) { S.approvals[leaf] = { leaf, team, status }; save(); const sc = $('#view').scrollTop; render(); $('#view').scrollTop = sc; toast(`Rule ${status === 'approved' ? 'approved to route alone' : status === 'limited' ? 'kept as a suggestion' : 'rejected'}`); }
 
 // ---- process map (sankey)
-VIEWS.map = () => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><h3>First team → resolving team, ${num(D.totals.incidents)} incidents</h3>
-  <div class="sub">Grey: the first team resolved it. Amber: the ticket was handed on. Hover for counts; click a band for its tickets.</div></div>
+VIEWS.map = () => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><h3>First team → resolving team, ${num(D.totals.incidents)} incidents <i class="info" data-tip="Grey: the first team resolved it. Amber: the ticket was handed on. Hover for counts; click a band for its tickets.">i</i></h3></div>
   <div class="legend"><span><i style="background:#BFC1AE"></i>resolved by first team</span><span><i style="background:#D89A63"></i>handed on</span></div></div>
   <div id="sankey" style="margin-top:12px"></div></div><div id="flowlist" style="margin-top:14px"></div>`;
 AFTER.map = () => {
@@ -401,13 +407,13 @@ AFTER.map = () => {
   const lab = (x, yy, n, tot, anchor) => `<text x="${x}" y="${yy + 4}" text-anchor="${anchor}" font-size="12" font-family="IBM Plex Mono, monospace">${n}</text><text x="${x}" y="${yy + 17}" text-anchor="${anchor}" font-size="10.5" fill="#8A8C7C" font-family="IBM Plex Mono, monospace">${num(tot)}</text>`;
   L.forEach(n => { const h = hN(sumL[n]); s += `<rect x="${x0}" y="${yL[n]}" width="${nw}" height="${h}" fill="#3A3D2D" rx="3"/>` + lab(x0 - 10, yL[n] + h / 2 - 5, n, sumL[n], 'end'); });
   R.forEach(n => { const h = hN(sumR[n]); s += `<rect x="${x1}" y="${yR[n]}" width="${nw}" height="${h}" fill="#3A3D2D" rx="3"/>` + lab(x1 + nw + 10, yR[n] + h / 2 - 5, n, sumR[n], 'start'); });
-  $('#sankey').innerHTML = s + '</svg>' + `<div class="sub" style="margin-top:6px">Not drawn: ${num(hidden)} tickets that started and ended among the other ${D.totals.teams_any - 9} teams. Counts are tickets; widths are to scale.</div>`; tips();
+  $('#sankey').innerHTML = s + '</svg>' + `<div class="sub" style="margin-top:6px">Hidden: ${num(hidden)} tickets among smaller teams</div>`; tips();
   document.querySelectorAll('.lk').forEach(p => { p.onmouseenter = () => document.querySelectorAll('.lk').forEach(q => q.style.opacity = q === p ? .95 : .12);
     p.onmouseleave = () => document.querySelectorAll('.lk').forEach(q => q.style.opacity = .55); p.onclick = () => flowList(p.dataset.a, p.dataset.b, +p.dataset.n); });
 };
 function flowList(a, b, n) {
   const match = t => (F2(t.first, D.flow.firsts) === a) && (F2(t.resolved, D.flow.ends) === b), rows = D.inbox.filter(match).slice(0, 12);
-  $('#flowlist').innerHTML = `<div class="card"><h3>${a} → ${b}</h3><div class="sub">${num(n)} incidents in all; the latest from the inbox below. Click one to open it.</div>
+  $('#flowlist').innerHTML = `<div class="card"><h3>${a} → ${b} <i class="info" data-tip="${num(n)} incidents in all; the latest from the inbox below. Click one to open it.">i</i></h3>
     <table style="margin-top:8px"><tr><th>Ticket</th><th>Opened</th><th>Item</th><th>Service</th><th>ProcessLens</th></tr>${rows.map(t => { const L = LEAF[t.leaf];
       return `<tr class="row" onclick="openTicket('${t.id}')"><td class="mono">${t.id}</td><td class="mono">${t.opened}</td><td>${esc(t.ci_subtype)}</td><td class="mono">${t.service}</td><td>${L.top.some(x => x[0] === t.gold) ? '<span class="pill ok">right team in 3</span>' : '<span class="pill bad">missed</span>'}</td></tr>` }).join('') || '<tr><td colspan="5" class="empty">None in the last two weeks.</td></tr>'}</table></div>`;
   $('#flowlist').scrollIntoView({ behavior: 'smooth' });
@@ -425,12 +431,13 @@ VIEWS.automation = () => {
   <div class="grid g4" style="margin-top:14px">${[['Routed with no person', pct(o.cov, 1), `${num(o.auto)} of ${num(o.n)} later tickets`], ['Of those, right', o.acc == null ? '–' : pct(o.acc, 1), `${o.wrong} sent to the wrong team`],
     ['Sent to a dispatcher', num(o.sug), 'with three suggestions'], ['Right team among the three', pct(o.sug3, 1), 'of tickets a person still routes']]
     .map(([a, b, c]) => `<div class="card kpi"><div class="lbl">${a}</div><div class="v">${b}</div><div class="d">${c}</div></div>`).join('')}</div>
-  <div class="grid" style="grid-template-columns:1.4fr 1fr;margin-top:14px"><div class="card"><h3>The trade-off</h3><div class="sub">Each point: route alone every ticket at or above a confidence; how often those are right</div><div id="curve"></div></div>
-    <div class="card"><h3>What it is worth</h3><div class="sub">Volume and handoff rates from the data; the rest are your assumptions</div>
+  <div class="grid" style="grid-template-columns:1.4fr 1fr;margin-top:14px"><div class="card"><h3>The trade-off <i class="info" data-tip="Each point: route alone every ticket at or above a confidence; how often those are right">i</i></h3><div id="curve"></div></div>
+    <div class="card"><h3>What it is worth <i class="info" data-tip="Volume and handoff rates from the data; the rest are your assumptions">i</i></h3>
+      <details style="margin-top:8px"><summary class="mono" style="cursor:pointer;font-size:11px;letter-spacing:.08em;color:var(--mute)">YOUR NUMBERS</summary>
       <div class="grid g2" style="margin-top:10px">${[['volume', 'Incidents a month', 100], ['minutes', 'Minutes lost per handoff', 1], ['rate', 'Cost per hour ($)', 5], ['avoid', 'Handoffs suggestions prevent (%)', 5], ['dispatch', 'Dispatcher minutes per ticket', .5], ['fix', 'Minutes to fix a wrong route', 5]]
-        .map(([k, l, st]) => `<label class="sub">${l}<input class="in roi" data-k="${k}" type="number" step="${st}" value="${R[k]}" style="width:100%;margin-top:3px"></label>`).join('')}</div>
+        .map(([k, l, st]) => `<label class="sub">${l}<input class="in roi" data-k="${k}" type="number" step="${st}" value="${R[k]}" style="width:100%;margin-top:3px"></label>`).join('')}</div></details>
       <div style="display:flex;gap:20px;margin-top:14px;align-items:baseline"><div><div class="big">$${num(Math.round(hours * R.rate))}</div><div class="sub">a month, net</div></div><div><div class="serif" style="font-size:24px">${num(Math.round(hours))} h</div><div class="sub">desk time</div></div><div><div class="serif" style="font-size:24px">${num(Math.round(saved))}</div><div class="sub">handoffs avoided</div></div></div></div></div>
-  <div class="card" style="margin-top:14px"><h3>By team, at this setting</h3><div class="sub">Later tickets each team resolved, how many would be routed to it alone, and how often correctly</div>
+  <div class="card" style="margin-top:14px"><h3>By team, at this setting <i class="info" data-tip="Later tickets each team resolved, how many would be routed to it alone, and how often correctly">i</i></h3>
     <table style="margin-top:8px"><tr><th>Team</th><th>Later tickets</th><th>Routed alone</th><th style="width:30%"></th><th>Right</th></tr>${top.map(([t, [n, a, r]]) => `<tr><td class="mono">${t}</td><td>${num(n)}</td><td>${num(a)}</td><td><div class="bar"><i style="width:${n ? a / n * 100 : 0}%"></i></div></td><td>${a ? pct(r / a) : '–'}</td></tr>`).join('')}</table></div>`;
 };
 AFTER.automation = () => {
@@ -456,12 +463,12 @@ VIEWS.changes = () => {
   return `<div class="grid g2">${fl.map(f => { const dt = new Date(day0.getTime() + f.estimated_change_day * 864e5);
     return `<div class="card"><div style="display:flex;gap:8px;align-items:center"><span class="pill bad">${dt.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</span><h3 style="margin:0">${STEP_NAMES[f.action] || f.action} · ${esc(f.cat)} tickets</h3></div>
       <div class="grid" style="grid-template-columns:70px 1fr;gap:8px;margin-top:12px;font-size:13px"><span class="lbl">before</span><span>${esc(f.old_rule)}</span><span class="lbl" style="color:var(--ink)">after</span><span>${esc(f.new_rule)}</span></div>
-      <div class="sub" style="margin-top:10px">Older rules stopped fitting newer tickets. A question for the team: what changed?</div></div>` }).join('')}</div>
-  <div class="card" style="margin-top:14px"><h3>Relearning keeps routing current</h3><div class="sub">Routing accuracy in each test month: rules learned once vs relearned before the month on everything seen so far</div>
+      </div>` }).join('')}</div>
+  <div class="card" style="margin-top:14px"><h3>Relearning keeps routing current <i class="info" data-tip="Routing accuracy in each test month: rules learned once vs relearned before the month on everything seen so far">i</i></h3>
     <div style="display:flex;gap:40px;margin-top:14px;align-items:flex-end">${mo.map(m => `<div><div style="display:flex;gap:8px;align-items:flex-end;height:180px">
       ${[['learned once', m.frozen, '#C9CBB6'], ['relearned', m.relearned, '#3A3D2D']].map(([l, v, c]) => `<div style="text-align:center"><div class="serif" style="font-size:15px">${pct(v, 1)}</div><div style="width:64px;height:${v * 300}px;background:${c};border-radius:8px 8px 0 0;animation:fadein .6s"></div></div>`).join('')}</div>
       <div class="mono muted" style="margin-top:6px;font-size:11.5px">${m.month} · ${num(m.tickets)} tickets</div></div>`).join('')}
-    <div class="sub" style="max-width:340px">Six weeks after training, a model that never relearns is ${mo.length > 1 ? (100 * (mo[1].relearned - mo[1].frozen)).toFixed(1) : '–'} points less accurate than one relearned before the month. ProcessLens relearns monthly and flags the rules that moved.</div></div></div>`;
+    <div><div class="big">+${mo.length > 1 ? (100 * (mo[1].relearned - mo[1].frozen)).toFixed(1) : '–'}</div><div class="sub">points from relearning, six weeks in</div></div></div></div>`;
 };
 
 // ---- integrations
@@ -484,11 +491,11 @@ VIEWS.integrations = () => {
   const rules = approvedRules();
   const body = rules.length ? JSON.stringify(payload(S.sys, rules), null, 2) : '';
   return `<div class="grid" style="grid-template-columns:1fr 1.5fr">
-  <div class="card"><h3>Approved rules</h3><div class="sub">Only rules a person approved in Playbooks are exported.</div>
+  <div class="card"><h3>Approved rules <i class="info" data-tip="Only rules a person approved in Playbooks are exported.">i</i></h3>
     ${rules.length ? rules.map(x => `<div style="padding:9px 0;border-bottom:1px solid #EDEDE4"><span class="pill dk">${x.team}</span> <span class="sub">${x.r.past_agree}/${x.r.past} past · ${x.r.later_right}/${x.r.later} later</span><div style="margin-top:4px">${condHTML(x.L.cond)}</div></div>`).join('')
       : `<div class="empty">No approved rules yet.<br><br><button class="btn y" onclick="go('playbooks')">Review playbooks</button> <button class="btn" onclick="sampleApprove()">Approve the three strongest</button></div>`}</div>
   <div class="card"><div class="tabs">${[['servicenow', 'ServiceNow'], ['zendesk', 'Zendesk'], ['json', 'Webhook JSON']].map(([k, l]) => `<b class="${S.sys === k ? 'on' : ''}" onclick="S.sys='${k}';render()">${l}</b>`).join('')}</div>
-    <div class="sub" style="margin-bottom:8px">${S.sys === 'servicenow' ? 'Assignment rule bodies for the incident table, conditions as encoded queries. Field names on the left of each condition are a default mapping; match them to your instance.' : S.sys === 'zendesk' ? 'Trigger bodies for POST /api/v2/triggers. Ticket fields are mapped to custom fields; set group_id to your group ids.' : 'A neutral format for any tool or webhook, with the evidence behind each rule.'} Nothing is sent from here.</div>
+    <div class="sub" style="margin-bottom:8px">${S.sys === 'servicenow' ? 'Assignment rules · incident table' : S.sys === 'zendesk' ? 'Triggers · POST /api/v2/triggers' : 'Any tool or webhook'} · nothing is sent <i class="info" data-tip="${S.sys === 'servicenow' ? 'Conditions as encoded queries. Field names are a default mapping; match them to your instance.' : S.sys === 'zendesk' ? 'Ticket fields map to custom fields; set group_id to your group ids.' : 'A neutral format with the evidence behind each rule.'}">i</i></div>
     ${rules.length ? `<pre class="code">${esc(body)}</pre><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="navigator.clipboard.writeText(document.querySelector('pre.code').textContent).then(()=>toast('Copied'))">Copy</button>
       <button class="btn" onclick="const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.querySelector('pre.code').textContent],{type:'application/json'}));a.download='processlens_${S.sys}.json';a.click()">Download</button></div>` : '<div class="empty">Approve rules to see the payload.</div>'}</div></div>`;
 };
@@ -505,13 +512,13 @@ VIEWS.benchmark = () => {
   const nm = r => r.method.includes('ours') ? `<b>${esc(r.method)}</b>` : esc(r.method);
   return `<div class="grid g2"><div class="card"><h3>Which team should resolve it? <span class="sub">9,322 later tickets</span></h3>
     ${tbl(M, [['Method', nm], ['Right team', r => pct(r.accuracy, 1)], ['In top 3', r => r.top3_accuracy == null ? '' : pct(r.top3_accuracy, 1)], ['Alone at 95%', r => pct(r.coverage_at_95, 1)], ['Alone at 90%', r => pct(r.coverage_at_90, 1)]])}
-    <div class="sub" style="margin-top:8px">Readable rules match a black box on accuracy; the black box knows better when it is right. The rules are what a person can read and approve.</div></div>
+    </div>
   <div class="card"><h3>Which team gets it first?</h3>${tbl(FM, [['Method', nm], ['Right team', r => pct(r.accuracy, 1)], ['In top 3', r => r.top3_accuracy == null ? '' : pct(r.top3_accuracy, 1)]])}
     <h3 style="margin-top:16px">Handling steps (5 yes/no)</h3>${tbl(H, [['Method', nm], ['Exactly right', r => pct(r.accuracy, 1)]])}</div></div>
-  <div class="card" style="margin-top:14px"><h3>Simulated company, where the true procedure is known</h3><div class="sub">Six processes, an outdated knowledge base, agent mistakes and a policy change on day 150; 1,200 later tickets</div>
+  <div class="card" style="margin-top:14px"><h3>Simulated company, where the true procedure is known <i class="info" data-tip="Six processes, an outdated knowledge base, agent mistakes and a policy change on day 150; 1,200 later tickets">i</i></h3>
     <div class="grid g2" style="margin-top:10px"><div>${bars(Object.values(sim.methods).filter(m => m.exact_match != null).map(m => [m.label.replace('Learned, ', '').replace(' (ours)', ' ✦'), m.exact_match, pct(m.exact_match, 1)]))}</div>
-    <div><div class="grid g2"><div><div class="big">${pct(sim.op.coverage, 1)}</div><div class="sub">automated at ${pct(sim.op.accuracy_automated, 1)} accuracy</div></div><div><div class="big">${sim.kb}</div><div class="sub">steps the knowledge base had wrong or missing</div></div></div>
-    <div class="sub" style="margin-top:12px">The simulation overstates what real tickets allow: ${pct(sim.op.coverage)} automated there, ${pct(M.find(m => m.method.includes('ours'))?.coverage_at_95, 1)} at 95% here. Both are reported; plan with the real one.</div>
+    <div><div class="grid g2"><div><div class="big">${pct(sim.op.coverage, 1)}</div><div class="sub">automated, ${pct(sim.op.accuracy_automated, 1)} right</div></div><div><div class="big">${sim.kb}</div><div class="sub">KB steps wrong or missing</div></div></div>
+    <div class="sub" style="margin-top:12px">Simulated ${pct(sim.op.coverage)} vs real ${pct(M.find(m => m.method.includes('ours'))?.coverage_at_95, 1)} at 95% · plan with the real one</div>
     <div style="margin-top:12px;display:flex;gap:8px"><a class="btn" target="_blank" href="https://github.com/AkilanManivannanak/processlens/blob/main/paper/processlens.pdf">Paper</a><a class="btn" target="_blank" href="https://github.com/AkilanManivannanak/processlens">Code</a></div></div></div></div>`;
 };
 
