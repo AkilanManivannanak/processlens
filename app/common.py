@@ -1,6 +1,7 @@
-"""Builds the ProcessLens product page once per server: real data in, one self-contained page out."""
+"""Builds what the ProcessLens screen needs once per server, and the component that shows it."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -11,14 +12,26 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+import streamlit.components.v1 as components  # noqa: E402
+
 from processlens.desk import Desk, ensure_data  # noqa: E402
 from processlens.product import build  # noqa: E402
 from processlens.realdata import load  # noqa: E402
 
 DATA = Path(os.environ.get("PROCESSLENS_DATA", ROOT / "data" / "bpi2014"))
-CITATION = ("Data: BPI Challenge 2014, Rabobank Group ICT (van Dongen, 2014), 4TU.ResearchData, "
-            "doi:10.4121/uuid:c3e5d162-0cfd-4bb0-bd82-af5268819c35. Downloaded from the source at first start, "
-            "not redistributed.")
+CDIR = ROOT / "app" / "component"
+COMPONENT = components.declare_component("processlens", path=str(CDIR))
+
+
+def secret(name: str) -> str | None:
+    """Streamlit secrets first (Streamlit Cloud), then the environment."""
+    try:
+        import streamlit as st
+        if name in st.secrets:
+            return str(st.secrets[name])
+    except Exception:
+        pass
+    return os.environ.get(name)
 
 
 def _json(name: str) -> dict | None:
@@ -32,7 +45,19 @@ def payload() -> dict:
     return build(d, _json("real_results.json"), _json("results.json"))
 
 
+def data_file() -> str:
+    """Write the screen's data next to the page, named by its content, so a browser never shows stale numbers."""
+    blob = json.dumps(payload(), separators=(",", ":"), default=str)
+    name = f"data-{hashlib.sha1(blob.encode()).hexdigest()[:12]}.json"
+    if not (CDIR / name).exists():
+        for old in CDIR.glob("data-*.json"):
+            old.unlink(missing_ok=True)
+        (CDIR / name).write_text(blob)
+    return name
+
+
 def page(data: dict) -> str:
-    html = (ROOT / "app" / "product.html").read_text()
+    """The same screen as one standalone file with the data inside (used by tests and the browser journey)."""
+    html = (CDIR / "index.html").read_text()
     blob = json.dumps(data, separators=(",", ":"), default=str).replace("</", "<\\/")
-    return html.replace("/*__DATA__*/null", blob)
+    return html.replace("/*__DATA__*/null", blob, 1)

@@ -16,6 +16,27 @@ first start, about 30 seconds).
 An operations product on **46,606 real incidents from Rabobank's IT service desk**, learned from the 37,284 opened before
 18 Feb 2014 and run on the 9,322 that came after:
 
+**Sign in and play a role.** Create an account (or continue as a guest) and pick one of three missions on real tickets:
+
+| Role | Mission |
+|---|---|
+| **Dispatcher** | Route 10 real incoming tickets yourself, then see which team really resolved each and whether ProcessLens had it |
+| **Process owner** | Approve, limit or reject 5 learned rules, then see how the approved ones held on later tickets |
+| **Ops lead** | Pick the accuracy to automate at and see what it costs and saves |
+
+**Team results** counts only what signed-in people actually did: how often people picked the resolving team, how often
+ProcessLens did on the same tickets, which rules people approved, the accuracy targets they chose. Accounts, decisions
+and ratings are stored in Postgres (any `postgresql://` URL, e.g. Neon; SQLite locally if none is set). Passwords are
+hashed (PBKDF2, 200k rounds) and sessions are signed tokens.
+
+```
+# .streamlit/secrets.toml (or Streamlit Cloud > Settings > Secrets)
+DATABASE_URL = "postgresql://user:pass@host/db?sslmode=require"
+PROCESSLENS_SECRET = "a long random string"
+```
+
+The full product behind the missions:
+
 | Module | What you can do |
 |---|---|
 | **Overview** | Weekly volume and handoffs, where handoffs happen, the latest decisions, what still needs a person |
@@ -35,7 +56,7 @@ the study's to the ticket, and that every exported rule holds on the tickets it 
 python scripts/run_benchmark.py      # simulated company: about 5 seconds, no API keys
 python scripts/run_real.py           # real service desk data (download first, see docs/REAL_DATA.md)
 streamlit run app/streamlit_app.py   # the review desk
-pytest -q                            # 19 tests (4 check the product against the real data)
+pytest -q                            # 26 tests (product vs real data, accounts and stats on SQLite and Postgres)
 ```
 
 Tested two ways: on a **simulated company** where the true procedures are known, so every answer can be scored

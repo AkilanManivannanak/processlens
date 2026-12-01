@@ -9,3 +9,5 @@ data/
 paper/*.aux
 paper/*.log
 paper/*.out
+app/component/data-*.json
+processlens_users.db
