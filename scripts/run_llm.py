@@ -1,6 +1,6 @@
 """Optional: compare a large language model with the learner on the same benchmark.
 
-    ANTHROPIC_API_KEY=... python scripts/run_llm.py [--model claude-sonnet-4-5] [--seeds 3]
+    ANTHROPIC_API_KEY=... python scripts/run_llm.py [--model claude-sonnet-5-5] [--seeds 3]
 
 Two settings per category: the model sees the knowledge base only, or the knowledge base plus 80 historical
 tickets. Its conditions run through the same sandboxed rule checker, its citations are checked against the
@@ -26,7 +26,7 @@ from processlens.world import PROCESSES  # noqa: E402
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="claude-sonnet-4-5")
+    ap.add_argument("--model", default="claude-sonnet-5-5")
     ap.add_argument("--seeds", type=int, default=3)
     a = ap.parse_args()
     h, T = history(), test_set()

@@ -96,9 +96,11 @@ Knowledge base only & 66.6\% & 0.927\\
 Most common path, no conditions & 32.8\% & 0.832\\
 Learned, last 120 days only & 92.7\% & 0.989\\
 Learned, all history & 97.8\% & 0.997\\
-Learned, drift-aware (ours) & 97.7\% & 0.997\\\bottomrule
+Learned, drift-aware (ours) & 97.7\% & 0.997\\\midrule
+LLM, knowledge base only & 51.0\% & 0.881\\
+LLM, knowledge base + 80 tickets & 99.4\% & 0.999\\\bottomrule
 \end{tabular}
-\caption{Simulated company, 1,200 new tickets.}\label{tab:sim}
+\caption{Simulated company, 1,200 new tickets. LLM: claude-sonnet-5-5, mean of 3 seeds (98.9--99.7\%).}\label{tab:sim}
 \end{table}
 
 Learning beats the written procedure by 31 points; the recent-window baseline loses because it discards evidence
@@ -108,6 +110,13 @@ refunds, is wrong because few tickets fall in the affected range). At the thresh
 tickets are automated at 99.4\% accuracy (7 errors in 1,139); escalation precision is 34\%. Expected calibration
 error falls from 0.142 to 0.039 after isotonic calibration. Feeding 51 escalated, person-handled tickets back over
 five rounds raises automation from 95.1\% to 97.8\%.
+
+\textbf{An LLM with the same evidence does better.} Given the knowledge base and 80 sampled tickets per process,
+claude-sonnet-5-5 writes rules that all pass the sandboxed checker and reach 99.4\% exact match, 1.7 points above
+the learner; 496 of 508 citations hold on the cited tickets. Given the knowledge base alone it reaches 51.0\%,
+below the knowledge base read literally (66.6\%). The evidence carries the result. The learner remains cheaper
+(4 s of CPU against about 48k tokens per run), gives a per-ticket confidence for automate/escalate, and dates
+drift; combining LLM-proposed rules with those checks is the obvious next step.
 
 \begin{figure}[h]\centering
 \includegraphics[width=.48\linewidth]{automation_curve.png}\hfill
@@ -171,7 +180,7 @@ signal. A natural hybrid lets the black box decide \emph{when} to act and the ru
 tickets, against 40\% for the three most common teams, and require no trust in automation.
 
 \textbf{Limits.} The test period is six weeks. ``Resolving team'' may record an administrative close. The LLM
-baseline is implemented with a sandboxed rule language and citation checks but not yet run. Rules over hundreds of
+was run on the simulated company only. Rules over hundreds of
 configuration items remain long even after simplification.
 
 \section{Reproducibility}

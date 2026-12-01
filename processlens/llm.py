@@ -56,7 +56,22 @@ from above that show the rule. Return JSON only:
 {{"steps": [{{"action": "...", "condition": "...", "citations": ["T00001"], "note": "where this differs from the knowledge base"}}]}}"""
 
 
-def learn_llm(history: list[Ticket], category: str, title: str, client=None, model: str = "claude-sonnet-4-5",
+def reply_text(msg) -> str:
+    """All text blocks of a reply joined (newer models can return thinking or other blocks first)."""
+    return "".join(getattr(b, "text", None) or "" for b in msg.content if getattr(b, "type", "text") == "text")
+
+
+def parse_reply(msg) -> dict:
+    text = reply_text(msg)
+    text = re.sub(r"```(?:json)?", "", text)
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        kinds = [getattr(b, "type", "?") for b in msg.content]
+        raise ValueError(f"no JSON in reply (stop_reason={getattr(msg, 'stop_reason', '?')}, blocks={kinds}): {text[:300]!r}")
+    return json.loads(m.group(0))
+
+
+def learn_llm(history: list[Ticket], category: str, title: str, client=None, model: str = "claude-sonnet-5-5",
               sample: int = 80, seed: int = 0, use_evidence: bool = True) -> dict:
     rng = random.Random(seed)
     rows = [t for t in history if t.category == category]
@@ -68,9 +83,8 @@ def learn_llm(history: list[Ticket], category: str, title: str, client=None, mod
     if client is None:
         import anthropic
         client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-    msg = client.messages.create(model=model, max_tokens=2000, messages=[{"role": "user", "content": prompt}])
-    text = msg.content[0].text
-    data = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+    msg = client.messages.create(model=model, max_tokens=16000, messages=[{"role": "user", "content": prompt}])
+    data = parse_reply(msg)
     shown_ids = {t.id: t for t in shown}
     steps = []
     for s in data.get("steps", []):

@@ -96,6 +96,6 @@ changed at Rabobank, these are leads for a process owner to confirm, not finding
 - "Resolving team" is the team on the last Closed activity, which may be an administrative close.
 - Readable rules over 200 configuration items still produce long conditions; the rule writer shortens them
   ("is not one of A, B (+6 more)"), and the full sets are in `reports/real_results.json`.
-- No LLM baseline on this data yet.
+- No LLM baseline on this data yet (it was run on the simulated company: 99.4% with evidence).
 
 Rules learned from this data: [`reports/real_routing_rules.md`](../reports/real_routing_rules.md).

@@ -1,0 +1,44 @@
+{
+ "llm_with_evidence": {
+  "exact_match": 0.9936,
+  "exact_match_range": [
+   0.9892,
+   0.9967
+  ],
+  "seeds": 3,
+  "model": "claude-sonnet-5-5",
+  "action_f1": 0.999,
+  "by_category": {
+   "access_request": 1.0,
+   "account_lockout": 1.0,
+   "billing_dispute": 1.0,
+   "data_deletion": 1.0,
+   "plan_downgrade": 1.0,
+   "refund": 0.9701
+  },
+  "rules_refused_by_checker": 0,
+  "citations_verified": "496 of 508",
+  "tokens": 143306
+ },
+ "llm_kb_only": {
+  "exact_match": 0.51,
+  "exact_match_range": [
+   0.51,
+   0.51
+  ],
+  "seeds": 1,
+  "model": "claude-sonnet-5-5",
+  "action_f1": 0.8811,
+  "by_category": {
+   "access_request": 0.7451,
+   "account_lockout": 0.794,
+   "billing_dispute": 0.0,
+   "data_deletion": 0.3555,
+   "plan_downgrade": 0.7872,
+   "refund": 0.393
+  },
+  "rules_refused_by_checker": 0,
+  "citations_verified": "0 of 0",
+  "tokens": 9132
+ }
+}

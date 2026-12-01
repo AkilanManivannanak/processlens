@@ -88,7 +88,8 @@ labels are what people did.
 | Learned, last 120 days only | 92.7% | 0.989 |
 | Learned, all history | **97.8%** | 0.997 |
 | Learned, drift-aware (ours, default) | 97.7% | 0.997 |
-| LLM with the knowledge base / with the evidence | not run yet (`scripts/run_llm.py`) | |
+| LLM (claude-sonnet-5-5), knowledge base only | 51.0% | 0.881 |
+| LLM (claude-sonnet-5-5), knowledge base + 80 tickets per process | **99.4%** (98.9 to 99.7, 3 seeds) | 0.999 |
 
 - **Automate or escalate:** 94.9% of tickets handled without a person at **99.4% accuracy** (7 wrong of 1,139 automated).
 - **Knowledge base audit:** 15 steps where practice differs from or is missing from the written procedure, each with the tickets that show it.
@@ -131,7 +132,12 @@ Tree depth is chosen on the last 20% of history (agent labels), never on the tes
 - One change-day estimate is wrong: prorated refunds are dated to day 265 (true 150), because few tickets fall
   in the affected range.
 - Escalation is cautious: only 34% of escalated tickets would actually have been handled wrong.
-- The LLM comparison is built and tested with a stand-in model but has not been run.
+- **A frontier LLM given the same evidence beats the learner** (99.4% vs 97.7%), with every rule it wrote passing the
+  sandboxed checker and 496 of 508 citations verified (12 cited tickets did not show the rule). It costs about 48k tokens
+  per run against 4 seconds of CPU, gives no per-ticket confidence for automate/escalate and does not date drift. Given
+  the knowledge base alone it scores 51.0%, *below* following the knowledge base literally (66.6%): without evidence it
+  adds its own assumptions. The evidence, not the model, is what makes the procedure right. Next step: let the LLM
+  propose rules and keep the learner's confidence and drift checks around them.
 
 Paper: [ProcessLens (PDF, 5 pages)](paper/processlens.pdf)
 

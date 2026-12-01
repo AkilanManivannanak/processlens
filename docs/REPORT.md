@@ -53,10 +53,10 @@ split on that mark. New tickets are read as "after".
 **Calibration.** Isotonic regression fit on the last 20% of history maps raw confidence to probability of being
 exactly right, for display. The automate threshold uses the raw ranking.
 
-**LLM comparison (built, not run).** A model gets the knowledge base, optionally 80 historical tickets, and must
+**LLM comparison.** A model gets the knowledge base, optionally 80 historical tickets, and must
 return conditions in a small expression language. Conditions are parsed with an AST whitelist (comparisons,
 and/or/not, field names, constants; no calls or attributes); rules that fail are dropped and counted. Citations
-are verified against the tickets it was shown. It is scored on the same test set (`scripts/run_llm.py`).
+are verified against the tickets it was shown. It is scored on the same test set (`scripts/run_llm.py`). Result with claude-sonnet-5-5: 99.4% exact match with the evidence (3 seeds, 98.9 to 99.7; 496 of 508 citations verified; no rules refused; about 48k tokens per run), 51.0% with the knowledge base only, against 97.7% for the learner and 66.6% for the knowledge base as written.
 
 ## 4. Results
 
