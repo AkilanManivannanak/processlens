@@ -63,6 +63,19 @@ Tested two ways: on a **simulated company** where the true procedures are known,
 exactly, and on **46,606 real incidents from Rabobank's IT service desk** (BPI Challenge 2014), where the only
 labels are what people did.
 
+## Real testers
+
+Counted only from people who signed in and routed tickets themselves. Results are updated as more people test.
+
+| Tester | Role | Tickets routed | Picked the resolving team | ProcessLens first pick, same tickets | Right team in its top 3 | Said it helped |
+|---|---|---|---|---|---|---|
+| Akila Lourdes (first-time user, Dec 1 2026) | Dispatcher | 11 | 9% (1 of 11) | 45% | 55% | 15 of 15 ratings |
+
+She rated the app 10/10, reported no bugs and nothing confusing, and recorded the session
+(`ProcessLens_test_Akila.mp4`, kept outside the repo). One tester is an anecdote, not a result: the gap between a new
+dispatcher and the learned rules is the number to watch as more people route tickets. Process owner and Ops lead missions
+have not been tested by anyone yet.
+
 ## Real data: Rabobank IT service desk (9,322 later tickets)
 
 | Which team should resolve this ticket? | Right team | In top 3 | Routed automatically at 90% accuracy |

@@ -63,6 +63,30 @@ select.in,input.in{border:1px solid var(--line);background:var(--card);border-ra
 .tl{position:relative;margin:8px 0 0 6px;padding-left:18px;border-left:2px solid var(--line)}
 .tl .e{position:relative;padding:5px 0 7px;animation:fadein .3s ease both;font-size:13px}.tl .e:before{content:'';position:absolute;left:-24px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--olive3)}
 .tl .e.key:before{background:var(--yellow2);border-color:var(--ink)}.tl .e time{font:11px 'IBM Plex Mono',monospace;color:var(--mute);margin-right:8px}
+.tm{display:inline-flex;align-items:center;gap:6px;font:500 11.5px 'IBM Plex Mono',monospace;white-space:nowrap;vertical-align:middle}
+.tm i{width:21px;height:21px;border-radius:7px;display:inline-grid;place-items:center;font:600 9.5px 'IBM Plex Mono',monospace;color:#fff;font-style:normal;flex:none;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15)}
+.stack{display:inline-flex}.stack .tm i{border:2px solid var(--card);margin-left:-6px;width:24px;height:24px}.stack .tm:first-child i{margin-left:0}
+.meter{position:relative;height:5px;width:96px;background:var(--paper2);border-radius:99px;margin-top:6px}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}.meter b{position:absolute;top:-3px;width:2px;height:11px;background:var(--ink);border-radius:2px}
+.kbd{display:inline-block;font:500 10px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;line-height:16px;background:var(--card);color:var(--ink2);min-width:18px;text-align:center}
+.btn .kbd{background:transparent;border-color:rgba(0,0,0,.18)}
+.keys{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink3)}
+tr.row.kb td{background:#FBF6D9}tr.row.kb td:first-child{box-shadow:inset 3px 0 0 var(--yellow2)}
+.actbar{position:sticky;top:-16px;z-index:2;background:var(--card);margin:-16px -20px 14px;padding:12px 20px 12px;border-bottom:1px solid var(--line)}
+.path{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:8px}.path .hop{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;border-radius:10px;background:var(--paper2)}
+.path .hop.end{background:var(--goodbg)}.path .hop small{font:10px 'IBM Plex Mono',monospace;color:var(--ink3)}.path .arr{color:var(--ink3);font-size:12px;display:flex;flex-direction:column;align-items:center}
+.path .arr small{font:9.5px 'IBM Plex Mono',monospace}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}
+.lane{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);transition:background .4s}.lane.hit{animation:hit .7s}
+.lane .c{font:400 26px 'Newsreader',Georgia,serif;line-height:1;margin-top:6px}.lane .q{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;min-height:8px}.lane .q i{width:7px;height:7px;border-radius:2px;background:var(--olive3);animation:fadein .3s}
+.lane.disp{background:#F1F1E7}.lane.disp .q i{background:#B9BAA6}
+@keyframes hit{0%{background:var(--yellow)}100%{background:var(--card)}}
+.pal{position:fixed;inset:0;background:rgba(36,38,28,.35);z-index:60;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;backdrop-filter:blur(2px)}
+.pal.open{display:flex}.pal .box{width:620px;max-width:92vw;background:var(--card);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden;animation:fadein .15s}
+.pal input{width:100%;border:0;outline:0;padding:16px 18px;font-size:16px;border-bottom:1px solid var(--line);background:transparent}
+.pal .r{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;font-size:13.5px}.pal .r.on{background:#FBF6D9}.pal .r small{margin-left:auto;color:var(--ink3);font:10.5px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.pal .grp{padding:8px 18px 2px;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--ink3)}
+.timer{font:500 12px 'IBM Plex Mono',monospace;color:#C9CBB6}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--olive);color:#F3F3EA;border-radius:99px;padding:9px 16px;font-size:13px;z-index:40;animation:fadein .3s}
 .feed .it{display:grid;grid-template-columns:62px 98px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #EDEDE4;animation:fadein .35s ease both;font-size:13px}
 .big{font:400 44px Newsreader,serif;line-height:1}.muted{color:var(--mute)}.right{text-align:right}
@@ -142,7 +166,7 @@ input[type=range]{width:100%;accent-color:var(--olive)}
   </aside>
   <main class="main">
     <div class="top"><div><h1 id="title">Overview</h1><div class="crumb" id="crumb" hidden></div></div>
-      <div class="search"><span class="muted">⌕</span><input id="q" placeholder="Find a ticket, team or item…"></div>
+      <div class="search"><span class="muted">⌕</span><input id="q" placeholder="Filter the inbox…"><span class="kbd" style="cursor:pointer" onclick="openPal()" title="Jump anywhere">⌘K</span></div>
       <button class="btn" id="tgt" title="Automatic routing accuracy target"></button>
     </div>
     <div class="view" id="view"></div>
@@ -150,6 +174,7 @@ input[type=range]{width:100%;accent-color:var(--olive)}
 </div>
 <div class="drawer" id="drawer"><div class="dh" id="dh"></div><div class="db" id="db"></div></div>
 <div class="tip" id="tip"></div>
+<div class="pal" id="pal" onclick="if(event.target===this)closePal()"><div class="box"><input id="palq" placeholder="Jump to a ticket, team, rule or page…" autocomplete="off"><div id="palr" style="max-height:52vh;overflow:auto;padding-bottom:8px"></div></div></div>
 <script type="text/plain" id="main">
 const D = window.__D;
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -160,6 +185,22 @@ const S = { view: 'overview', target: store.get('target', 0.90), filt: { q: '', 
   sel: null, decisions: store.get('decisions', {}), approvals: store.get('approvals', {}), team: null, sys: 'servicenow', flowSel: null,
   roi: store.get('roi', { volume: 6900, minutes: 15, rate: 45, avoid: 25, dispatch: 2, fix: 30 }) };
 const LEAF = D.leaves, TEAMS = D.teams;
+const TCOL = t => { if (!t || /other/i.test(t)) return '#8C8E7C'; let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 997; return `hsl(${h % 360} ${28 + h % 18}% ${36 + h % 12}%)` };
+const tshort = t => /\d/.test(t || '') ? String(+String(t).replace(/\D/g, '')).padStart(2, '0') : 'OT';
+const tb = (t, label = true) => `<span class="tm" title="${esc(t)}"><i style="background:${TCOL(t)}">${tshort(t)}</i>${label ? esc(t) : ''}</span>`;
+const meter = t => `<div class="meter" title="confidence ${t.conf.toFixed(2)} · routes alone at ${OP.th.toFixed(2)}"><i style="width:${Math.min(100, t.conf * 100)}%;background:${isAuto(t) ? 'var(--yellow2)' : 'var(--olive3)'}"></i><b style="left:${Math.min(99, OP.th * 100)}%"></b></div>`;
+const mins = (a, b) => (Date.parse(b.replace(' ', 'T')) - Date.parse(a.replace(' ', 'T'))) / 60000;
+const dur = m => m < 60 ? Math.round(m) + 'm' : m < 1440 ? Math.floor(m / 60) + 'h ' + Math.round(m % 60) + 'm' : Math.floor(m / 1440) + 'd ' + Math.round(m % 1440 / 60) + 'h';
+function journey(t) {
+  const hops = []; for (const e of t.events) if (/Assignment|Reassignment/.test(e[1]) && e[2] && (!hops.length || hops[hops.length - 1][1] !== e[2])) hops.push([e[0], e[2]]);
+  if (!hops.length) hops.push([t.opened, t.first]);
+  if (hops[hops.length - 1][1] !== t.resolved) { const c = t.events.find(e => e[1] === 'Closed'); hops.push([c ? c[0] : t.opened, t.resolved]); }
+  const close = (t.events.find(e => e[1] === 'Closed') || t.events[t.events.length - 1] || [t.opened])[0];
+  const total = mins(t.opened, close), handoffs = hops.length - 1;
+  return `<div class="path">${hops.map((h, i) => (i ? `<span class="arr">→<small>${dur(Math.max(0, mins(hops[i - 1][0], h[0])))}</small></span>` : '') +
+      `<span class="hop ${i === hops.length - 1 ? 'end' : ''}">${tb(h[1])}<small>${h[0].slice(5)}</small></span>`).join('')}</div>
+    <div class="sub" style="margin-top:6px">${handoffs ? handoffs + ' handoff' + (handoffs > 1 ? 's' : '') : 'No handoff'} · closed after ${dur(Math.max(0, total))}</div>`;
+}
 
 // ------------------------------------------------------------------ operating point (same rule as the Python study)
 const ORDER = D.arrays.map((a, i) => i).sort((i, j) => D.arrays[j][0] - D.arrays[i][0]);
@@ -293,12 +334,13 @@ VIEWS.inbox = () => {
     ${rows.slice(S.page * P, S.page * P + P).map(t => { const L = LEAF[t.leaf], a = isAuto(t), d = S.decisions[t.id], right = L.top[0][0] === t.gold;
       return `<tr class="row ${S.sel === t.id ? 'sel' : ''}" onclick="openTicket('${t.id}')"><td class="mono">${t.id}</td><td class="mono muted" style="font-size:12px">${t.opened.slice(5)}</td>
       <td>${esc(t.ci_subtype)}<div class="muted mono" style="font-size:11px">${esc(t.ci_name)}</div></td><td class="mono" style="font-size:12px">${esc(t.service)}</td><td class="mono" style="font-size:12px">${esc(t.km)}</td><td>P${t.priority ?? '–'}</td>
-      <td>${a ? `<span class="pill auto">auto → ${L.top[0][0]}</span>` : `<span class="pill">suggest · ${L.top.map(x => x[0].replace('TEAM0', '')).join(' ')}</span>`}<div class="muted mono" style="font-size:10.5px;margin-top:3px">confidence ${t.conf.toFixed(2)}</div></td>
-      <td>${d ? `<span class="pill ${d.you_right ? 'ok' : 'bad'}">${t.resolved}</span>` : `<span class="muted mono" style="font-size:12px">hidden until routed</span>`}</td></tr>` }).join('') || `<tr><td colspan="8" class="empty">No tickets match.</td></tr>`}
+      <td>${a ? `<span style="display:flex;align-items:center;gap:8px"><span class="pill auto">auto</span>${tb(L.top[0][0])}</span>` : `<span style="display:flex;align-items:center;gap:8px"><span class="stack">${L.top.map(x => tb(x[0], false)).join('')}</span><span class="muted mono" style="font-size:11px">pick 1 of 3</span></span>`}${meter(t)}</td>
+      <td>${d ? `<span style="display:flex;align-items:center;gap:6px">${tb(t.resolved)}<b style="color:${d.you_right ? 'var(--good)' : 'var(--warn)'}">${d.you_right ? '✓' : '✗'}</b></span>` : `<span class="muted mono" style="font-size:12px">◌ hidden</span>`}</td></tr>` }).join('') || `<tr><td colspan="8" class="empty">No tickets match.</td></tr>`}
   </tbody></table></div>
   <div style="display:flex;align-items:center;gap:10px;margin-top:10px"><span class="muted">${num(rows.length)} tickets · page ${S.page + 1} of ${pages}</span>
     <button class="btn sm" ${S.page ? '' : 'disabled'} onclick="S.page--;render()">Previous</button><button class="btn sm" ${S.page < pages - 1 ? '' : 'disabled'} onclick="S.page++;render()">Next</button>
-    ${dec.length ? `<button class="btn sm" style="margin-left:auto" onclick="downloadCSV()">Download your decisions</button>` : ''}</div>`;
+    <span class="keys" style="margin-left:auto"><span><span class="kbd">J</span> <span class="kbd">K</span> move</span><span><span class="kbd">↵</span> open</span><span><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> route</span><span><span class="kbd">N</span> next unrouted</span><span><span class="kbd">⌘K</span> jump</span></span>
+    ${dec.length ? `<button class="btn sm" onclick="downloadCSV()">Download your decisions</button>` : ''}</div>`;
 };
 
 function openTicket(id) {
@@ -309,17 +351,17 @@ function openTicket(id) {
   const F = [['Item', t.ci_subtype], ['Configuration item', t.ci_name], ['Item type', t.ci_type], ['Service', t.service], ['Knowledge article', t.km], ['Impact · urgency · priority', `${t.impact ?? '–'} · ${t.urgency ?? '–'} · ${t.priority ?? '–'}`], ['Opened', t.opened]];
   const steps = [['Read past tickets like this one', num(L.n)], ['Matched a learned rule', `${L.top[0][1]} of ${L.n} → ${L.top[0][0]}`], ['Checked confidence', `${t.conf.toFixed(2)} vs ${OP.th.toFixed(2)}`]];
   const rates = Object.entries(L.rates).filter(([k, v]) => v >= .05).map(([k, v]) => `<span class="chip">${pct(v)} ${STEP_NAMES[k]}</span>`).join('');
-  $('#db').innerHTML = `<div class="fields">${F.map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join('')}</div>
+  $('#db').innerHTML = `<div class="actbar" id="act"></div><div class="fields">${F.map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join('')}</div>
     <div class="run"><div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#C9CBB6">PLAYBOOK RUN</div>
       ${steps.map((s, i) => `<div class="step" style="animation-delay:${.15 + i * .35}s"><span>${s[0]}</span><em>${esc(s[1])} ✓</em></div>`).join('')}
       <div class="verdict" style="animation-delay:${.15 + steps.length * .35}s;background:${a ? 'var(--yellow)' : '#E4E4D8'}">${a ? `Route to <b>${L.top[0][0]}</b> automatically` : 'Not sure enough to route alone. <b>A dispatcher picks from three teams.</b>'}</div></div>
     <div class="lbl" style="margin-top:16px">Who resolved the ${num(L.n)} past tickets under this rule</div>
-    ${bars(L.top.map(([tm, n], i) => [tm, n / L.n, pct(n / L.n), i ? 'var(--olive3)' : 'var(--olive)']))}
+    ${L.top.map(([tm, n], i) => `<div style="display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;margin:7px 0">${tb(tm)}<div class="bar"><i style="width:${n / L.n * 100}%;background:${TCOL(tm)}"></i></div><span class="serif right" style="font-size:16px">${pct(n / L.n)}</span></div>`).join('')}
     <div class="lbl" style="margin-top:12px">Rule</div><div style="margin-top:4px">${condHTML(L.cond)}</div>
     <div style="margin-top:8px">${rates}</div>
     <div class="lbl" style="margin-top:14px">Evidence · past tickets resolved by ${L.top[0][0]} under this rule</div>
-    <table style="margin-top:4px;font-size:12.5px"><tr><th>Ticket</th><th>Opened</th><th>First team</th><th>Resolved by</th></tr>${L.ev.map(e => `<tr><td class="mono">${e.id}</td><td class="mono">${e.opened}</td><td class="mono">${e.first}</td><td class="mono">${e.resolved}</td></tr>`).join('')}</table>
-    <div id="act" style="margin-top:16px"></div>`;
+    <table style="margin-top:4px;font-size:12.5px"><tr><th>Ticket</th><th>Opened</th><th>First team</th><th>Resolved by</th></tr>${L.ev.map(e => `<tr><td class="mono">${e.id}</td><td class="mono">${e.opened}</td><td>${tb(e.first)}</td><td>${tb(e.resolved)}</td></tr>`).join('')}</table>
+    <div id="log" style="margin-top:16px"></div>`;
   renderAct(t); $('#drawer').classList.add('open');
 }
 function condHTML(cond) {
@@ -330,21 +372,32 @@ function condHTML(cond) {
 function renderAct(t) {
   if (!$('#act')) return;
   const L = LEAF[t.leaf], d = S.decisions[t.id], a = isAuto(t);
-  if (!d) { $('#act').innerHTML = `<div class="lbl">${a ? 'ProcessLens would route this alone. Check it:' : 'Route it'}</div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${L.top.map(([tm, n], i) => `<button class="btn ${i ? '' : 'y'}" onclick="decide('${t.id}','${tm}')">${tm} · ${pct(n / L.n)}</button>`).join('')}
-      <select class="in" onchange="if(this.value)decide('${t.id}',this.value)"><option value="">Another team…</option>${TEAMS.filter(x => !L.top.some(y => y[0] === x)).map(x => `<option>${x}</option>`).join('')}</select></div>
-      <div class="sub" style="margin-top:6px">Outcome hidden until you decide</div>`; return; }
+  if (!d) {
+    $('#act').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div class="lbl">${a ? 'ProcessLens would route this alone · check it' : 'Route it'}</div><span class="sub">outcome hidden until you decide</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${L.top.map(([tm, n], i) => `<button class="btn ${i ? '' : 'y'}" style="text-transform:none" onclick="decide('${t.id}','${tm}')"><span class="kbd">${i + 1}</span>${tb(tm)}<span class="muted">${pct(n / L.n)}</span></button>`).join('')}
+      <select class="in" onchange="if(this.value)decide('${t.id}',this.value)"><option value="">Another team…</option>${TEAMS.filter(x => !L.top.some(y => y[0] === x)).map(x => `<option>${x}</option>`).join('')}</select></div>`;
+    $('#log').innerHTML = ''; return;
+  }
+  $('#act').innerHTML = `<div style="display:flex;align-items:center;gap:12px"><div class="huge" style="font-size:34px;color:${d.you_right ? 'var(--good)' : 'var(--warn)'}">${d.you_right ? '✓' : '✗'}</div>
+      <div style="flex:1"><div class="serif" style="font-size:18px;display:flex;align-items:center;gap:8px">Resolved by ${tb(t.resolved)}</div>
+      <div class="sub">you picked ${d.you}${t.gold === 'Other teams' ? ` (${t.resolved} is grouped under Other teams)` : ''} · ProcessLens ${d.sys_right ? 'had it first' : d.in3 ? 'had it in its top three' : 'missed it'}</div></div>
+      <button class="btn y" onclick="nextTicket()"><span class="kbd">N</span>Next ticket</button></div>`;
   const ev = t.events, key = new Set(['Assignment', 'Reassignment', 'Closed', 'External Vendor Assignment', 'Reopen']);
-  $('#act').innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill ${d.you_right ? 'ok' : 'bad'}">you: ${d.you}</span><span class="pill ${d.sys_right ? 'ok' : 'bad'}">ProcessLens: ${L.top[0][0]}</span>
-      <span class="pill ${d.in3 ? 'ok' : 'bad'}">${d.in3 ? 'right team in top three' : 'not in top three'}</span>${t.first !== t.resolved ? `<span class="pill bad">real desk: ${t.first} → ${t.resolved}</span>` : `<span class="pill ok">real desk: first team resolved it</span>`}</div>
+  $('#log').innerHTML = `<div class="lbl">What really happened</div>${journey(t)}
     <div class="lbl" style="margin-top:14px">The real activity log</div>
-    <div class="tl">${ev.map((e, i) => `<div class="e ${key.has(e[1]) ? 'key' : ''}" style="animation-delay:${i * .06}s"><time>${e[0].slice(5)}</time><b style="font-weight:500">${esc(e[1])}</b> <span class="chip" style="font-size:11px">${esc(e[2])}</span></div>`).join('')}
+    <div class="tl">${ev.map((e, i) => `<div class="e ${key.has(e[1]) ? 'key' : ''}" style="animation-delay:${i * .06}s"><time>${e[0].slice(5)}</time><b style="font-weight:500">${esc(e[1])}</b> ${e[2] ? tb(e[2]) : ''}</div>`).join('')}
       ${ev.length >= 40 ? '<div class="e muted">…</div>' : ''}</div>`;
+}
+function nextTicket() {
+  const rows = filtered(), i = rows.findIndex(x => x.id === S.sel), nx = rows.slice(i + 1).find(x => !S.decisions[x.id]) || rows.find(x => !S.decisions[x.id]);
+  if (!nx) { toast('Every ticket here is routed'); return; }
+  const pos = rows.indexOf(nx), P = 25; if (Math.floor(pos / P) !== S.page && S.view === 'inbox') { S.page = Math.floor(pos / P); $('#view').innerHTML = VIEWS.inbox(); }
+  openTicket(nx.id); const r = [...document.querySelectorAll('tr.row')].find(r => r.querySelector('td')?.textContent === nx.id); if (r) { kbSel(r); r.scrollIntoView({ block: 'nearest' }); }
 }
 var decide = function decide_(id, team) {
   const t = D.inbox.find(x => x.id === id), L = LEAF[t.leaf];
   S.decisions[id] = { id, you: team, gold: t.gold, resolved: t.resolved, first: t.first, you_right: team === t.gold, sys_right: L.top[0][0] === t.gold, in3: L.top.some(x => x[0] === t.gold), auto: isAuto(t) };
-  save(); renderAct(t); if (S.view === 'inbox') { const sc = $('#view').scrollTop; $('#view').innerHTML = VIEWS.inbox(); $('#view').scrollTop = sc; } chrome();
+  save(); renderAct(t); if (S.view === 'inbox') { const sc = $('#view').scrollTop; $('#view').innerHTML = VIEWS.inbox(); $('#view').scrollTop = sc; document.querySelectorAll('tr.row').forEach(r => r.classList.toggle('sel', r.querySelector('td')?.textContent === id)); } chrome();
   toast(team === t.gold ? `Right: ${t.resolved} resolved it` : `${t.resolved} resolved it`);
 }
 function closeDrawer() { $('#drawer').classList.remove('open'); S.sel = null; document.querySelectorAll('tr.sel').forEach(r => r.classList.remove('sel')); }
@@ -356,42 +409,60 @@ function downloadCSV() {
 // ---- replay
 let RP = null;
 const DAYS = [...new Set(D.inbox.map(t => t.opened.slice(0, 10)))].filter(d => D.inbox.filter(t => t.opened.startsWith(d)).length > 60);
-VIEWS.replay = () => `<div class="grid" style="grid-template-columns:320px 1fr">
-  <div class="card"><h3>Replay a real day <i class="info" data-tip="Tickets arrive in the order and at the time they were opened. Each is routed by the current playbooks, then compared with what the desk did.">i</i></h3>
-    <div class="lbl" style="margin-top:14px">Day</div><select class="in" id="rday" style="width:100%;margin-top:4px">${DAYS.map(d => `<option>${d}</option>`).join('')}</select>
-    <div class="lbl" style="margin-top:12px">Speed</div><div class="seg" id="rspeed" style="margin-top:4px">${[[5, '5 min/s'], [15, '15 min/s'], [45, '45 min/s']].map(([v, l], i) => `<b data-v="${v}" class="${i === 1 ? 'on' : ''}">${l}</b>`).join('')}</div>
-    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn y" id="rgo">Start</button><button class="btn" id="rstop">Stop</button></div>
-    <div class="big mono" id="rclock" style="font-size:34px;margin-top:18px">--:--</div>
-    <div class="grid g2" style="margin-top:12px" id="rstats"></div></div>
-  <div class="card" style="padding:0"><div style="padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between"><h3>Arriving</h3><span class="legend"><span><i style="background:var(--yellow2)"></i>routed alone</span><span><i style="background:#D5D6C6"></i>to dispatcher</span></span></div>
-    <div class="feed" id="rfeed" style="max-height:calc(100vh - 170px);overflow:auto"><div class="empty">Pick a day and press Start.</div></div></div></div>`;
+VIEWS.replay = () => `<div class="grid" style="grid-template-columns:300px 1fr">
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>A real day</h3><span class="pill" id="rlive">ready</span></div>
+    <select class="in" id="rday" style="width:100%;margin-top:10px">${DAYS.map(d => `<option ${RP && RP.day === d ? 'selected' : ''}>${d}</option>`).join('')}</select>
+    <div class="big mono" id="rclock" style="font-size:44px;margin-top:14px;letter-spacing:-.02em">--:--</div>
+    <div class="seg" id="rspeed" style="margin-top:8px">${[[5, '1×'], [15, '3×'], [45, '9×']].map(([v, l]) => `<b data-v="${v}" class="${(RP ? RP.speed : 15) === v ? 'on' : ''}">${l}</b>`).join('')}</div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn y" id="rgo">Restart</button><button class="btn" id="rstop">Pause</button></div>
+    <div class="grid g2" style="margin-top:16px" id="rstats"></div></div>
+  <div style="display:grid;gap:14px;align-content:start">
+    <div class="card" style="padding:0"><div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center"><h3>Where tickets go</h3><span class="legend"><span><i style="background:var(--olive3)"></i>routed alone</span><span><i style="background:#B9BAA6"></i>waiting for a dispatcher</span></span></div>
+      <div class="board" id="rboard"></div></div>
+    <div class="card" style="padding:0"><div style="padding:12px 16px;border-bottom:1px solid var(--line)"><h3>Arriving</h3></div>
+      <div class="feed" id="rfeed" style="max-height:calc(100vh - 470px);min-height:200px;overflow:auto"></div></div></div></div>`;
 AFTER.replay = () => {
   document.querySelectorAll('#rspeed b').forEach(b => b.onclick = () => { document.querySelectorAll('#rspeed b').forEach(x => x.classList.remove('on')); b.classList.add('on'); if (RP) RP.speed = +b.dataset.v });
-  $('#rgo').onclick = startReplay; $('#rstop').onclick = stopReplay; replayStats();
+  $('#rgo').onclick = startReplay; $('#rday').onchange = startReplay;
+  $('#rstop').onclick = () => { if (RP && RP.timer) { stopReplay(); $('#rstop').textContent = 'Resume'; $('#rlive').textContent = 'paused'; $('#rlive').className = 'pill'; } else if (RP) { tick(); $('#rstop').textContent = 'Pause'; } };
+  startReplay();
 };
 function replayStats(s = { arr: 0, auto: 0, autoOk: 0, sug: 0, in3: 0, saved: 0 }) {
   if (!$('#rstats')) return;
-  $('#rstats').innerHTML = [['arrived', s.arr], ['routed alone', s.auto], ['…and right', s.auto ? pct(s.autoOk / s.auto) : '–'], ['to dispatcher', s.sug], ['right team in 3', s.sug ? pct(s.in3 / s.sug) : '–'], ['handoffs avoided', s.saved]]
+  $('#rstats').innerHTML = [['arrived', s.arr], ['routed alone', s.auto], ['…and right', s.auto ? pct(s.autoOk / s.auto) : '–'], ['to a dispatcher', s.sug], ['right team in 3', s.sug ? pct(s.in3 / s.sug) : '–'], ['handoffs avoided', s.saved]]
     .map(([k, v]) => `<div><div class="serif" style="font-size:26px">${v}</div><div class="sub">${k}</div></div>`).join('');
 }
 function startReplay() {
   stopReplay(); const day = $('#rday').value, list = D.inbox.filter(t => t.opened.startsWith(day)).sort((a, b) => a.opened < b.opened ? -1 : 1);
-  const sp = +document.querySelector('#rspeed b.on').dataset.v; $('#rfeed').innerHTML = '';
+  const sp = +(document.querySelector('#rspeed b.on') || { dataset: { v: 15 } }).dataset.v; $('#rfeed').innerHTML = '';
   const first = list.length ? +list[0].opened.slice(11, 13) * 60 + +list[0].opened.slice(14, 16) : 360;
-  RP = { list, i: 0, min: Math.max(0, first - 5), speed: sp, s: { arr: 0, auto: 0, autoOk: 0, sug: 0, in3: 0, saved: 0 } };
+  const load = {}; list.filter(isAuto).forEach(t => { const tm = LEAF[t.leaf].top[0][0]; load[tm] = (load[tm] || 0) + 1 });
+  const lanes = Object.entries(load).sort((a, b) => b[1] - a[1]).slice(0, 7).map(x => x[0]);
+  $('#rboard').innerHTML = `<div class="lane disp" data-t="__disp"><div class="lbl" style="display:flex;align-items:center;gap:6px">Dispatcher queue</div><div class="c">0</div><div class="q"></div></div>` +
+    lanes.map(tm => `<div class="lane" data-t="${tm}">${tb(tm)}<div class="c">0</div><div class="q"></div></div>`).join('') + (lanes.length < 7 ? '' : '');
+  RP = { day, list, lanes, i: 0, min: Math.max(0, first - 5), speed: sp, s: { arr: 0, auto: 0, autoOk: 0, sug: 0, in3: 0, saved: 0 } };
+  replayStats(RP.s); tick(); if ($('#rstop')) $('#rstop').textContent = 'Pause';
+}
+function tick() {
+  if (!RP) return; if (RP.timer) clearInterval(RP.timer);
+  $('#rlive').textContent = '● live'; $('#rlive').className = 'pill bad';
   RP.timer = setInterval(() => {
+    if (!$('#rclock')) return stopReplay();
     RP.min += RP.speed * 0.25; const hh = String(Math.floor(RP.min / 60) % 24).padStart(2, '0'), mm = String(Math.floor(RP.min % 60)).padStart(2, '0'); $('#rclock').textContent = hh + ':' + mm;
     while (RP.i < RP.list.length) { const t = RP.list[RP.i], tm = +t.opened.slice(11, 13) * 60 + +t.opened.slice(14, 16); if (tm > RP.min) break; arrive(t); RP.i++; }
-    if (RP.i >= RP.list.length || RP.min > 23.9 * 60) { stopReplay(); toast('Day replayed'); }
+    if (RP.i >= RP.list.length || RP.min > 23.9 * 60) { stopReplay(); $('#rlive').textContent = 'day done'; $('#rlive').className = 'pill ok'; toast(`${RP.s.arr} tickets · ${RP.s.auto} routed alone`); }
   }, 250);
 }
 function arrive(t) {
   const L = LEAF[t.leaf], a = isAuto(t), ok = L.top[0][0] === t.gold, in3 = L.top.some(x => x[0] === t.gold), s = RP.s; s.arr++;
   if (a) { s.auto++; s.autoOk += ok; if (ok && t.first !== t.resolved) s.saved++; } else { s.sug++; s.in3 += in3; }
+  const key = a ? L.top[0][0] : '__disp', lane = document.querySelector(`#rboard .lane[data-t="${key}"]`);
+  if (lane) { const c = lane.querySelector('.c'); c.textContent = +c.textContent + 1; const q = lane.querySelector('.q'); if (q.children.length < 60) q.insertAdjacentHTML('beforeend', `<i title="${t.id}" style="${a && !ok ? 'background:var(--warn)' : ''}"></i>`);
+    lane.classList.remove('hit'); void lane.offsetWidth; lane.classList.add('hit'); }
   const el = document.createElement('div'); el.className = 'it';
   el.innerHTML = `<span class="mono muted">${t.opened.slice(11)}</span><span class="mono">${t.id}</span><span>${esc(t.ci_subtype)} <span class="muted">· ${esc(t.service)}</span></span>
-    ${a ? `<span class="pill ${ok ? 'auto' : 'bad'}">${ok ? 'routed → ' : 'wrong → '}${L.top[0][0]}</span>` : `<span class="pill ${in3 ? 'ok' : ''}">dispatcher · ${in3 ? 'right team in 3' : 'not in 3'}</span>`}`;
-  el.style.cursor = 'pointer'; el.onclick = () => openTicket(t.id); $('#rfeed').prepend(el); replayStats(s);
+    ${a ? `<span style="display:flex;align-items:center;gap:6px"><span class="pill ${ok ? 'auto' : 'bad'}">${ok ? 'routed' : 'wrong'}</span>${tb(L.top[0][0])}</span>` : `<span style="display:flex;align-items:center;gap:6px"><span class="stack">${L.top.map(x => tb(x[0], false)).join('')}</span><span class="pill ${in3 ? 'ok' : ''}">${in3 ? 'right team in 3' : 'not in 3'}</span></span>`}`;
+  el.style.cursor = 'pointer'; el.onclick = () => openTicket(t.id); $('#rfeed').prepend(el); while ($('#rfeed').children.length > 120) $('#rfeed').lastChild.remove(); replayStats(s);
 }
 function stopReplay() { if (RP && RP.timer) clearInterval(RP.timer); if (RP) RP.timer = null; }
 
@@ -563,7 +634,68 @@ VIEWS.benchmark = () => {
 
 // ------------------------------------------------------------------ tooltips
 function tips() { const tp = $('#tip'); document.querySelectorAll('[data-tip]').forEach(el => { el.onmousemove = e => { tp.style.display = 'block'; tp.textContent = el.dataset.tip; tp.style.left = e.clientX + 14 + 'px'; tp.style.top = e.clientY + 12 + 'px'; }; el.onmouseleave = () => tp.style.display = 'none'; }); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+function kbSel(r) { document.querySelectorAll('tr.row.kb').forEach(x => x.classList.remove('kb')); if (r) r.classList.add('kb'); }
+function kbMove(dir) {
+  const rows = [...document.querySelectorAll('tr.row')]; if (!rows.length) return;
+  let i = rows.findIndex(r => r.classList.contains('kb')); i = i < 0 ? 0 : Math.max(0, Math.min(rows.length - 1, i + dir));
+  kbSel(rows[i]); rows[i].scrollIntoView({ block: 'nearest' });
+  if ($('#drawer').classList.contains('open')) openTicket(rows[i].querySelector('td').textContent);
+}
+// ---- command palette
+let PAL = { items: [], i: 0 };
+function palItems(q) {
+  q = q.trim().toLowerCase(); const out = [];
+  const views = Object.entries(TITLES).filter(([k]) => VIEWS[k]).map(([k, [t]]) => ({ g: 'Pages', label: t, hint: 'page', run: () => { closeDrawer(); stopReplay(); go(k) } }));
+  out.push(...views.filter(v => !q || v.label.toLowerCase().includes(q)));
+  if (q) {
+    out.push(...D.playbooks.filter(p => p.team.toLowerCase().includes(q) || tshort(p.team) === q.replace(/\D/g, '').padStart(2, '0')).slice(0, 6)
+      .map(p => ({ g: 'Teams', label: `${tb(p.team)} <span class="muted">· ${p.rules.length} rules</span>`, hint: 'playbook', run: () => { closeDrawer(); go('playbooks', { team: p.team }) } })));
+    out.push(...D.inbox.filter(t => t.id.toLowerCase().includes(q) || (t.ci_name || '').toLowerCase().includes(q) || (t.ci_subtype || '').toLowerCase().includes(q)).slice(0, 8)
+      .map(t => ({ g: 'Tickets', label: `<span class="mono">${t.id}</span> ${esc(t.ci_subtype)} <span class="muted">· ${esc(t.ci_name)}</span>`, hint: t.opened.slice(5), run: () => { if (S.view !== 'inbox') go('inbox'); openTicket(t.id) } })));
+    if (q.length > 1) out.push({ g: 'Search', label: `Filter the inbox for “${esc(q)}”`, hint: 'filter', run: () => { $('#q').value = q; S.filt.q = q; S.page = 0; go('inbox') } });
+  }
+  return out;
+}
+function drawPal() {
+  let g = ''; $('#palr').innerHTML = PAL.items.map((it, i) => (it.g !== g ? `<div class="grp">${(g = it.g).toUpperCase()}</div>` : '') +
+    `<div class="r ${i === PAL.i ? 'on' : ''}" onmouseenter="PAL.i=${i};drawPal()" onclick="PAL.items[${i}].run();closePal()">${it.label}<small>${it.hint}</small></div>`).join('') || '<div class="empty">Nothing matches</div>';
+  $('#palr .r.on')?.scrollIntoView({ block: 'nearest' });
+}
+function openPal() { $('#pal').classList.add('open'); $('#palq').value = ''; PAL = { items: palItems(''), i: 0 }; drawPal(); $('#palq').focus(); }
+function closePal() { $('#pal').classList.remove('open'); }
+$('#palq').oninput = e => { PAL.items = palItems(e.target.value); PAL.i = 0; drawPal(); };
+$('#palq').onkeydown = e => {
+  if (e.key === 'ArrowDown') { PAL.i = Math.min(PAL.items.length - 1, PAL.i + 1); drawPal(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { PAL.i = Math.max(0, PAL.i - 1); drawPal(); e.preventDefault(); }
+  else if (e.key === 'Enter' && PAL.items[PAL.i]) { PAL.items[PAL.i].run(); closePal(); }
+  else if (e.key === 'Escape') closePal();
+};
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#pal').classList.contains('open') ? closePal() : openPal(); return; }
+  if ($('#pal').classList.contains('open')) return;
+  const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName || '');
+  if (e.key === 'Escape') { if (typing) document.activeElement.blur(); closeDrawer(); return; }
+  if (typing || e.metaKey || e.ctrlKey || e.altKey || !$('#appwrap') || getComputedStyle($('#appwrap')).display === 'none') return;
+  const k = e.key.toLowerCase(), open = $('#drawer').classList.contains('open');
+  if (k === '/') { e.preventDefault(); $('#q').focus(); return; }
+  if (S.view === 'mission' && S.m && S.m.kind === 'dispatch') {
+    const id = S.m.list[S.m.i]; if (!id) return; const t = D.inbox.find(x => x.id === id), L = LEAF[t.leaf];
+    if (!S.decisions[id] && ['1', '2', '3'].includes(k) && L.top[+k - 1]) { pickMission(id, L.top[+k - 1][0]); return; }
+    if (S.decisions[id] && (k === 'enter' || k === 'n' || k === 'arrowright')) { S.m.i++; render(); return; }
+    return;
+  }
+  if (open && S.sel) {
+    const t = D.inbox.find(x => x.id === S.sel), L = LEAF[t.leaf];
+    if (!S.decisions[t.id] && ['1', '2', '3'].includes(k) && L.top[+k - 1]) { decide(t.id, L.top[+k - 1][0]); return; }
+    if (k === 'n') { nextTicket(); return; }
+  }
+  if (S.view === 'inbox') {
+    if (k === 'j' || k === 'arrowdown') { e.preventDefault(); kbMove(1); }
+    else if (k === 'k' || k === 'arrowup') { e.preventDefault(); kbMove(-1); }
+    else if (k === 'enter') { const r = document.querySelector('tr.row.kb') || document.querySelector('tr.row'); if (r) { kbSel(r); openTicket(r.querySelector('td').textContent); } }
+    else if (k === 'n' && !open) { nextTicket(); }
+  }
+});
 window.addEventListener('resize', () => (AFTER[S.view] || (() => {}))());
 // ================================================================== people, sessions and the link to Python
 const ROLE_NAMES = { dispatcher: 'Dispatcher', owner: 'Process owner', ops: 'Ops lead' };
@@ -670,9 +802,9 @@ function missionDispatch() {
   const chips = [t.cat, t.service, 'KB ' + t.km, 'P' + (t.priority ?? '–'), t.opened.slice(5)].map(c => `<span class="chip" style="background:#4A4D3A;color:#E9EADF">${esc(c)}</span>`).join('');
   const steps = [['Read past tickets like this one', num(L.n)], ['Matched a learned rule', `${L.top[0][1]} of ${L.n} → ${L.top[0][0]}`], ['Checked confidence', `${t.conf.toFixed(2)} vs ${OP.th.toFixed(2)}`]];
   const cards = L.top.map(([tm, c], k) => { const cls = d ? (tm === t.gold ? 'right' : d.you === tm ? 'wrong' : '') : k === 0 ? 'best' : '';
-    return `<button class="tc ${cls}" ${d ? 'disabled' : ''} onclick="decide('${t.id}','${tm}');S.m.shown=null;render()"><div class="n">${tm}</div><div class="bar" style="margin:8px 0 6px"><i style="width:${c / L.n * 100}%"></i></div><div class="sub">${pct(c / L.n)} of similar tickets${k === 0 ? ' · top pick' : ''}</div></button>` }).join('');
+    return `<button class="tc ${cls}" ${d ? 'disabled' : ''} onclick="pickMission('${t.id}','${tm}')"><div class="n" style="display:flex;justify-content:space-between;align-items:center">${tb(tm)}${d ? '' : `<span class="kbd">${k + 1}</span>`}</div><div class="bar" style="margin:8px 0 6px"><i style="width:${c / L.n * 100}%;background:${TCOL(tm)}"></i></div><div class="sub">${pct(c / L.n)} of similar tickets${k === 0 ? ' · top pick' : ''}</div></button>` }).join('');
   return `<div style="max-width:980px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">${dots}<span class="mono muted">ticket ${m.i + 1} of ${n}</span></div>
-    <div class="run" style="padding:22px 22px 18px;border-radius:18px"><div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#C9CBB6">INCOMING · ${t.id}</div>
+    <div class="run" style="padding:22px 22px 18px;border-radius:18px"><div style="display:flex;justify-content:space-between"><div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#C9CBB6">INCOMING · ${t.id}</div>${d ? '' : '<span class="timer" id="mtimer">0.0s</span>'}</div>
       <div class="serif" style="font-size:30px;color:#F3F3EA;margin:4px 0 10px">${esc(t.ci_subtype)} <span style="color:#A9AB97">· ${esc(t.ci_name)}</span></div><div>${chips}</div>
       ${d ? '' : steps.map((st_, k) => `<div class="step" style="animation-delay:${.15 + k * .3}s"><span>${st_[0]}</span><em>${esc(st_[1])} ✓</em></div>`).join('')}
       ${a && !d ? `<div class="verdict" style="animation-delay:1.1s;background:var(--yellow)">Confident enough to route alone. Agree?</div>` : ''}</div>
@@ -680,11 +812,13 @@ function missionDispatch() {
     <div class="grid g3">${cards}</div>
     ${d ? `<div class="card reveal" style="margin-top:14px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center">
         <div class="huge" style="color:${d.you_right ? 'var(--good)' : 'var(--warn)'}">${d.you_right ? '✓' : '✗'}</div>
-        <div><div class="serif" style="font-size:22px">Resolved by ${t.resolved}</div><div class="sub">${t.first !== t.resolved ? `The desk sent it to ${t.first} first, then handed it on.` : 'The first team resolved it.'} ProcessLens ${d.sys_right ? 'had it first' : d.in3 ? 'had it in its top three' : 'missed it'}.</div>
+        <div><div class="serif" style="font-size:22px;display:flex;align-items:center;gap:8px">Resolved by ${tb(t.resolved)}</div><div class="sub">${t.gold === 'Other teams' ? `${t.resolved} is one of the smaller teams grouped as “Other teams”, so that pick counts as right. ` : ''}ProcessLens ${d.sys_right ? 'had it first' : d.in3 ? 'had it in its top three' : 'missed it'}.</div>${journey(t)}
           <div style="margin-top:8px;display:flex;gap:6px;align-items:center"><span class="sub">ProcessLens helped?</span><button class="btn sm" onclick="track('rating',{ticket:'${t.id}',value:1});toast('Thanks')">Yes</button><button class="btn sm" onclick="track('rating',{ticket:'${t.id}',value:0});toast('Thanks')">No</button></div></div>
-        <button class="btn y" onclick="S.m.i++;render()">${m.i + 1 < n ? 'Next ticket' : 'See your score'}</button></div>`
-      : `<div style="margin-top:10px"><select class="in" onchange="if(this.value){decide('${t.id}',this.value);S.m.shown=null;render()}"><option value="">Another team…</option>${TEAMS.filter(x => !L.top.some(y => y[0] === x)).map(x => `<option>${x}</option>`).join('')}</select></div>`}</div>`;
+        <button class="btn y" onclick="S.m.i++;render()"><span class="kbd">↵</span>${m.i + 1 < n ? 'Next ticket' : 'See your score'}</button></div>`
+      : `<div style="margin-top:10px;display:flex;align-items:center;gap:14px"><select class="in" onchange="if(this.value)pickMission('${t.id}',this.value)"><option value="">Another team…</option>${TEAMS.filter(x => !L.top.some(y => y[0] === x)).map(x => `<option>${x}</option>`).join('')}</select><span class="keys"><span><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> pick</span></span></div>`}</div>`;
 }
+function pickMission(id, tm) { decide(id, tm); S.m.shown = null; render(); }
+setInterval(() => { const el = document.getElementById('mtimer'); if (el && S.m && S.m.t0) el.textContent = ((Date.now() - S.m.t0) / 1000).toFixed(1) + 's'; }, 100);
 function missionReview() {
   const m = S.m, n = m.list.length;
   const dots = `<div class="dots">${m.list.map((x, k) => `<i class="${S.approvals[x.leaf] ? (S.approvals[x.leaf].status === 'rejected' ? 'no' : 'ok') : k === m.i ? 'cur' : ''}"></i>`).join('')}</div>`;
