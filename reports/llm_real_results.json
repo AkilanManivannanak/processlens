@@ -1,0 +1,2380 @@
+{
+ "model": "claude-sonnet-5-5",
+ "runs": 3,
+ "tickets": 9322,
+ "training_tickets_resolved_by_cut": 36166,
+ "window_validation": {
+  "all": 0.4003,
+  "12": 0.476,
+  "6": 0.675,
+  "4": 0.6676
+ },
+ "window_weeks": 6,
+ "summary": [
+  {
+   "method": "Readable rules, all history",
+   "accuracy": 0.4163,
+   "top3_accuracy": 0.7573,
+   "coverage_at_95": 0.0579,
+   "coverage_at_90": 0.1175,
+   "coverage_at_80": 0.2652
+  },
+  {
+   "method": "Gradient boosting, all history",
+   "accuracy": 0.441,
+   "coverage_at_95": 0.153,
+   "coverage_at_90": 0.2491,
+   "coverage_at_80": 0.3521
+  },
+  {
+   "method": "Readable rules, last 6 weeks (drift-aware)",
+   "accuracy": 0.6286,
+   "top3_accuracy": 0.8736,
+   "coverage_at_95": 0.0753,
+   "coverage_at_90": 0.1373,
+   "coverage_at_80": 0.4847
+  },
+  {
+   "method": "Gradient boosting, last 6 weeks",
+   "accuracy": 0.662,
+   "coverage_at_95": 0.1609,
+   "coverage_at_90": 0.2895,
+   "coverage_at_80": 0.5905
+  },
+  {
+   "method": "Evidence table as rules (no LLM)",
+   "accuracy": 0.5968,
+   "coverage_at_95": 0.1631,
+   "coverage_at_90": 0.2136,
+   "coverage_at_80": 0.524
+  },
+  {
+   "method": "Learner + table rules (no LLM)",
+   "accuracy": 0.6304,
+   "coverage_at_95": 0.1937,
+   "coverage_at_90": 0.1937,
+   "coverage_at_80": 0.5533
+  },
+  {
+   "method": "Claude alone (its own confidence)",
+   "accuracy": {
+    "mean": 0.6169,
+    "min": 0.616,
+    "max": 0.6181
+   },
+   "coverage_at_95": {
+    "mean": 0.1227,
+    "min": 0.1165,
+    "max": 0.1338
+   },
+   "coverage_at_90": {
+    "mean": 0.2172,
+    "min": 0.2138,
+    "max": 0.2209
+   },
+   "coverage_at_80": {
+    "mean": 0.5096,
+    "min": 0.4965,
+    "max": 0.5174
+   }
+  },
+  {
+   "method": "Claude, checked by ProcessLens",
+   "accuracy": {
+    "mean": 0.6067,
+    "min": 0.6032,
+    "max": 0.6092
+   },
+   "coverage_at_95": {
+    "mean": 0.137,
+    "min": 0.118,
+    "max": 0.1514
+   },
+   "coverage_at_90": {
+    "mean": 0.2119,
+    "min": 0.1751,
+    "max": 0.2404
+   },
+   "coverage_at_80": {
+    "mean": 0.4256,
+    "min": 0.42,
+    "max": 0.4365
+   }
+  },
+  {
+   "method": "Learner + Claude, checked (combined)",
+   "accuracy": {
+    "mean": 0.6255,
+    "min": 0.6162,
+    "max": 0.6315
+   },
+   "coverage_at_95": {
+    "mean": 0.143,
+    "min": 0.1299,
+    "max": 0.1507
+   },
+   "coverage_at_90": {
+    "mean": 0.187,
+    "min": 0.179,
+    "max": 0.1953
+   },
+   "coverage_at_80": {
+    "mean": 0.5023,
+    "min": 0.4833,
+    "max": 0.5309
+   }
+  }
+ ],
+ "runs_detail": [
+  {
+   "rules_written": 79,
+   "rules_refused": 0,
+   "usage": {
+    "input_tokens": 6612,
+    "output_tokens": 3844
+   },
+   "drifting_rules": 11,
+   "tickets_matched": 0.9775,
+   "claude_alone": {
+    "method": "Claude alone (its own confidence)",
+    "accuracy": 0.616,
+    "coverage_at_95": 0.1338,
+    "coverage_at_90": 0.2168,
+    "coverage_at_80": 0.4965
+   },
+   "claude_checked": {
+    "method": "Claude, checked by ProcessLens",
+    "accuracy": 0.6078,
+    "coverage_at_95": 0.1514,
+    "coverage_at_90": 0.2404,
+    "coverage_at_80": 0.42
+   },
+   "combined": {
+    "method": "Learner + Claude, checked (combined)",
+    "accuracy": 0.6315,
+    "coverage_at_95": 0.1299,
+    "coverage_at_90": 0.1953,
+    "coverage_at_80": 0.5309
+   },
+   "rules": [
+    {
+     "when": "km == 'KM0002043'",
+     "team": "TEAM0039",
+     "sure": 0.82,
+     "why": "238/289 resolved by TEAM0039",
+     "n": 289,
+     "agree": 238,
+     "checked": 0.7754162660635219,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0002285'",
+     "team": "TEAM0187",
+     "sure": 0.97,
+     "why": "143/147",
+     "n": 147,
+     "agree": 143,
+     "checked": 0.9321278426537846,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001736'",
+     "team": "TEAM0039",
+     "sure": 0.85,
+     "why": "98/115",
+     "n": 115,
+     "agree": 98,
+     "checked": 0.7759689154016226,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001106'",
+     "team": "TEAM0016",
+     "sure": 0.96,
+     "why": "271/282",
+     "n": 282,
+     "agree": 271,
+     "checked": 0.9315126669763919,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001825'",
+     "team": "TEAM0102",
+     "sure": 0.64,
+     "why": "95/149",
+     "n": 149,
+     "agree": 95,
+     "checked": 0.6179328224079476,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0001114'",
+     "team": "TEAM0018",
+     "sure": 0.99,
+     "why": "all 189",
+     "n": 189,
+     "agree": 189,
+     "checked": 0.9800789871065165,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0002245'",
+     "team": "TEAM0018",
+     "sure": 0.98,
+     "why": "114/116",
+     "n": 116,
+     "agree": 114,
+     "checked": 0.9393078755773211,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001113'",
+     "team": "TEAM0018",
+     "sure": 0.95,
+     "why": "all 28",
+     "n": 28,
+     "agree": 28,
+     "checked": 0.8793527963418923,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001444'",
+     "team": "TEAM0008",
+     "sure": 0.61,
+     "why": "100/164",
+     "n": 168,
+     "agree": 101,
+     "checked": 0.5256816353897363,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001447'",
+     "team": "TEAM0086",
+     "sure": 0.83,
+     "why": "96/116",
+     "n": 117,
+     "agree": 97,
+     "checked": 0.7506669301682546,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001446'",
+     "team": "TEAM0086",
+     "sure": 0.65,
+     "why": "31/48",
+     "n": 48,
+     "agree": 31,
+     "checked": 0.5043879645406409,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000315'",
+     "team": "TEAM0086",
+     "sure": 0.45,
+     "why": "tie with TEAM0008; recent TEAM0086",
+     "n": 40,
+     "agree": 18,
+     "checked": 0.30705075280944705,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000316'",
+     "team": "TEAM0086",
+     "sure": 0.72,
+     "why": "21/29",
+     "n": 34,
+     "agree": 24,
+     "checked": 0.5383077411853625,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000656'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "all OTHER",
+     "n": 163,
+     "agree": 163,
+     "checked": 0.9769745674939582,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000226'",
+     "team": "TEAM0190",
+     "sure": 0.93,
+     "why": "151/161",
+     "n": 161,
+     "agree": 151,
+     "checked": 0.889450649802094,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000225'",
+     "team": "TEAM0190",
+     "sure": 0.95,
+     "why": "71/74",
+     "n": 75,
+     "agree": 71,
+     "checked": 0.8707382679518444,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001350'",
+     "team": "TEAM0190",
+     "sure": 0.97,
+     "why": "58/59",
+     "n": 59,
+     "agree": 58,
+     "checked": 0.910040625376147,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000480'",
+     "team": "OTHER",
+     "sure": 0.8,
+     "why": "103/127",
+     "n": 128,
+     "agree": 103,
+     "checked": 0.7275577251368666,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000274'",
+     "team": "TEAM0008",
+     "sure": 0.88,
+     "why": "99/112",
+     "n": 112,
+     "agree": 99,
+     "checked": 0.886482908609522,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0000938'",
+     "team": "TEAM0008",
+     "sure": 0.84,
+     "why": "94/112",
+     "n": 112,
+     "agree": 94,
+     "checked": 0.3731271947957688,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0000075'",
+     "team": "TEAM0176",
+     "sure": 0.93,
+     "why": "98/105",
+     "n": 106,
+     "agree": 99,
+     "checked": 0.8699234721248921,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000940' and ci_subtype == 'Database'",
+     "team": "OTHER",
+     "sure": 0.87,
+     "why": "48/55",
+     "n": 55,
+     "agree": 48,
+     "checked": 0.7598272515317739,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000940'",
+     "team": "TEAM0205",
+     "sure": 0.9,
+     "why": "KM0000940 mostly TEAM0205",
+     "n": 239,
+     "agree": 173,
+     "checked": 0.47289839936415395,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0001363'",
+     "team": "TEAM0191",
+     "sure": 0.43,
+     "why": "32/75; recent TEAM0191",
+     "n": 75,
+     "agree": 32,
+     "checked": 0.32100563365956936,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001569'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "all OTHER",
+     "n": 66,
+     "agree": 66,
+     "checked": 0.9449955327483907,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001060'",
+     "team": "TEAM0181",
+     "sure": 0.87,
+     "why": "56/64",
+     "n": 64,
+     "agree": 56,
+     "checked": 0.7722521366978408,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001131'",
+     "team": "TEAM0181",
+     "sure": 0.65,
+     "why": "21/32",
+     "n": 33,
+     "agree": 22,
+     "checked": 0.49607581799949974,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001031' or km == 'KM0001032'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "all OTHER",
+     "n": 101,
+     "agree": 101,
+     "checked": 0.9633580563440465,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0002125'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "all 58",
+     "n": 58,
+     "agree": 58,
+     "checked": 0.9378800031047062,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001622'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "all 53",
+     "n": 53,
+     "agree": 53,
+     "checked": 0.9324156955469233,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000592'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "all 42",
+     "n": 42,
+     "agree": 42,
+     "checked": 0.916198387490838,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0002059'",
+     "team": "OTHER",
+     "sure": 0.67,
+     "why": "29/43",
+     "n": 43,
+     "agree": 29,
+     "checked": 0.5251593250655096,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000052'",
+     "team": "TEAM0205",
+     "sure": 0.9,
+     "why": "38/42",
+     "n": 42,
+     "agree": 38,
+     "checked": 0.7793460477494668,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000836'",
+     "team": "TEAM0063",
+     "sure": 0.4,
+     "why": "recent TEAM0063",
+     "n": 43,
+     "agree": 16,
+     "checked": 0.2437613889377433,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000846'",
+     "team": "TEAM0063",
+     "sure": 0.79,
+     "why": "31/39",
+     "n": 39,
+     "agree": 31,
+     "checked": 0.6446572703687137,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001026'",
+     "team": "TEAM0181",
+     "sure": 0.84,
+     "why": "31/37",
+     "n": 39,
+     "agree": 32,
+     "checked": 0.6733164837555724,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001655'",
+     "team": "TEAM0192",
+     "sure": 0.8,
+     "why": "46/57",
+     "n": 57,
+     "agree": 46,
+     "checked": 0.6865906266298637,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001968'",
+     "team": "TEAM0008",
+     "sure": 0.67,
+     "why": "18/27",
+     "n": 43,
+     "agree": 29,
+     "checked": 0.5251593250655096,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001141'",
+     "team": "TEAM0134",
+     "sure": 0.99,
+     "why": "all 24",
+     "n": 47,
+     "agree": 47,
+     "checked": 0.9244398288016114,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0002029'",
+     "team": "OTHER",
+     "sure": 0.58,
+     "why": "22/38",
+     "n": 38,
+     "agree": 22,
+     "checked": 0.4219207061312732,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001346'",
+     "team": "TEAM0187",
+     "sure": 0.49,
+     "why": "24/49",
+     "n": 50,
+     "agree": 24,
+     "checked": 0.347969123955057,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001308'",
+     "team": "TEAM0057",
+     "sure": 0.9,
+     "why": "29/32",
+     "n": 32,
+     "agree": 29,
+     "checked": 0.7578150066422117,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000426'",
+     "team": "OTHER",
+     "sure": 0.48,
+     "why": "10/21",
+     "n": 22,
+     "agree": 10,
+     "checked": 0.26920014432004846,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000611' or km == 'KM0000553'",
+     "team": "TEAM0171",
+     "sure": 0.45,
+     "why": "TEAM0171 plurality, recent OTHER",
+     "n": 51,
+     "agree": 32,
+     "checked": 0.4902496270033425,
+     "drift": false
+    },
+    {
+     "when": "km in ['KM0000702','KM0000751','KM0000703','KM0002041','KM0001624','KM0000720','KM0000819','KM0000711','KM0000741','KM0002188']",
+     "team": "TEAM0039",
+     "sure": 0.6,
+     "why": "TEAM0039 plurality for WBS000073 KMs",
+     "n": 719,
+     "agree": 371,
+     "checked": 0.4794774030165322,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000073' and ci_subtype == 'Client Based Application'",
+     "team": "TEAM0187",
+     "sure": 0.42,
+     "why": "plurality",
+     "n": 86,
+     "agree": 39,
+     "checked": 0.18811054636982238,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000073'",
+     "team": "TEAM0039",
+     "sure": 0.42,
+     "why": "largest group plurality",
+     "n": 3610,
+     "agree": 1524,
+     "checked": 0.40613993198401166,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000072'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "remaining mixed OTHER/TEAM0018",
+     "n": 431,
+     "agree": 80,
+     "checked": 0.15174324374626705,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000271'",
+     "team": "TEAM0018",
+     "sure": 0.75,
+     "why": "105/141",
+     "n": 168,
+     "agree": 131,
+     "checked": 0.7112317489443875,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000263'",
+     "team": "TEAM0016",
+     "sure": 0.5,
+     "why": "TEAM0016 plurality",
+     "n": 528,
+     "agree": 306,
+     "checked": 0.31452541962182934,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000094'",
+     "team": "TEAM0192",
+     "sure": 0.8,
+     "why": "mostly TEAM0192",
+     "n": 253,
+     "agree": 204,
+     "checked": 0.7531957971259261,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000095'",
+     "team": "TEAM0192",
+     "sure": 0.75,
+     "why": "remaining mostly TEAM0192",
+     "n": 280,
+     "agree": 39,
+     "checked": 0.10359190845818195,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000089'",
+     "team": "TEAM0181",
+     "sure": 0.4,
+     "why": "mixed 0181/0008",
+     "n": 205,
+     "agree": 68,
+     "checked": 0.2708710434897108,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000223'",
+     "team": "TEAM0057",
+     "sure": 0.52,
+     "why": "70/134",
+     "n": 174,
+     "agree": 102,
+     "checked": 0.5119344547532682,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000318'",
+     "team": "TEAM0063",
+     "sure": 0.62,
+     "why": "78/126",
+     "n": 208,
+     "agree": 125,
+     "checked": 0.5994958195463385,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000219'",
+     "team": "TEAM0192",
+     "sure": 0.75,
+     "why": "81/108",
+     "n": 108,
+     "agree": 81,
+     "checked": 0.6607028958349419,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000152' or service == 'WBS000167'",
+     "team": "TEAM0176",
+     "sure": 0.9,
+     "why": "TEAM0176 dominant",
+     "n": 243,
+     "agree": 228,
+     "checked": 0.900662750944018,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000292'",
+     "team": "OTHER",
+     "sure": 0.4,
+     "why": "OTHER/TEAM0181 split",
+     "n": 204,
+     "agree": 53,
+     "checked": 0.20445927663377414,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000255'",
+     "team": "OTHER",
+     "sure": 0.58,
+     "why": "47/81",
+     "n": 124,
+     "agree": 76,
+     "checked": 0.3142713162776308,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000199' or service == 'WBS000023' or service == 'WBS000013'",
+     "team": "TEAM0205",
+     "sure": 0.88,
+     "why": "TEAM0205 dominant",
+     "n": 242,
+     "agree": 190,
+     "checked": 0.7291313665270595,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000099'",
+     "team": "TEAM0205",
+     "sure": 0.55,
+     "why": "recent TEAM0205",
+     "n": 193,
+     "agree": 59,
+     "checked": 0.2450194785351442,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000172' or service == 'WBS000015' or service == 'WBS000043' or service == 'WBS000110'",
+     "team": "OTHER",
+     "sure": 0.95,
+     "why": "all OTHER",
+     "n": 195,
+     "agree": 190,
+     "checked": 0.9413895896329244,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000128'",
+     "team": "OTHER",
+     "sure": 0.85,
+     "why": "mostly OTHER",
+     "n": 115,
+     "agree": 100,
+     "checked": 0.7959008950874155,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000091' and ci_subtype == 'Desktop Application'",
+     "team": "TEAM0181",
+     "sure": 0.9,
+     "why": "29/32",
+     "n": 32,
+     "agree": 29,
+     "checked": 0.7578150066422117,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000091'",
+     "team": "TEAM0086",
+     "sure": 0.45,
+     "why": "plurality",
+     "n": 525,
+     "agree": 248,
+     "checked": 0.43003109701478653,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000092' or service == 'WBS000096'",
+     "team": "TEAM0181",
+     "sure": 0.7,
+     "why": "mostly TEAM0181",
+     "n": 130,
+     "agree": 93,
+     "checked": 0.6325061282847676,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000307'",
+     "team": "TEAM0052",
+     "sure": 0.45,
+     "why": "mixed",
+     "n": 86,
+     "agree": 16,
+     "checked": 0.11789008183471807,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000296'",
+     "team": "OTHER",
+     "sure": 0.7,
+     "why": "mostly OTHER",
+     "n": 131,
+     "agree": 116,
+     "checked": 0.5924270453692919,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000125'",
+     "team": "TEAM0191",
+     "sure": 0.64,
+     "why": "36/56",
+     "n": 59,
+     "agree": 36,
+     "checked": 0.48266109561867127,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000088' or service == 'WBS000162'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "OTHER plurality",
+     "n": 148,
+     "agree": 66,
+     "checked": 0.4219207061312732,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000146'",
+     "team": "TEAM0008",
+     "sure": 0.7,
+     "why": "mostly TEAM0008",
+     "n": 171,
+     "agree": 130,
+     "checked": 0.6909732510146614,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000016'",
+     "team": "TEAM0008",
+     "sure": 0.84,
+     "why": "mostly TEAM0008",
+     "n": 121,
+     "agree": 96,
+     "checked": 0.36142013281525043,
+     "drift": true
+    },
+    {
+     "when": "ci_subtype == 'DataCenterEquipment'",
+     "team": "TEAM0134",
+     "sure": 0.4,
+     "why": "recent TEAM0134",
+     "n": 116,
+     "agree": 45,
+     "checked": 0.3042067212212056,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Controller'",
+     "team": "TEAM0134",
+     "sure": 0.9,
+     "why": "TEAM0134",
+     "n": 24,
+     "agree": 24,
+     "checked": 0.8620194241710247,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Windows Server'",
+     "team": "OTHER",
+     "sure": 0.88,
+     "why": "30/34",
+     "n": 40,
+     "agree": 30,
+     "checked": 0.5980574093302989,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'no subtype'",
+     "team": "TEAM0190",
+     "sure": 0.77,
+     "why": "24/31",
+     "n": 31,
+     "agree": 24,
+     "checked": 0.6018723994130262,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Server Based Application'",
+     "team": "OTHER",
+     "sure": 0.75,
+     "why": "rare-service group mostly OTHER",
+     "n": 4300,
+     "agree": 1525,
+     "checked": 0.340487229839972,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Web Based Application'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "rare-service group mostly OTHER",
+     "n": 3738,
+     "agree": 570,
+     "checked": 0.14132049776317446,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Desktop Application'",
+     "team": "OTHER",
+     "sure": 0.55,
+     "why": "rare-service group mostly OTHER",
+     "n": 787,
+     "agree": 251,
+     "checked": 0.28731732607403154,
+     "drift": false
+    }
+   ]
+  },
+  {
+   "rules_written": 67,
+   "rules_refused": 0,
+   "usage": {
+    "input_tokens": 6612,
+    "output_tokens": 3400
+   },
+   "drifting_rules": 14,
+   "tickets_matched": 0.9695,
+   "claude_alone": {
+    "method": "Claude alone (its own confidence)",
+    "accuracy": 0.6181,
+    "coverage_at_95": 0.1179,
+    "coverage_at_90": 0.2138,
+    "coverage_at_80": 0.5148
+   },
+   "claude_checked": {
+    "method": "Claude, checked by ProcessLens",
+    "accuracy": 0.6092,
+    "coverage_at_95": 0.118,
+    "coverage_at_90": 0.1751,
+    "coverage_at_80": 0.4365
+   },
+   "combined": {
+    "method": "Learner + Claude, checked (combined)",
+    "accuracy": 0.6162,
+    "coverage_at_95": 0.1507,
+    "coverage_at_90": 0.1868,
+    "coverage_at_80": 0.4833
+   },
+   "rules": [
+    {
+     "when": "km == 'KM0002043'",
+     "team": "TEAM0039",
+     "sure": 0.8,
+     "why": "238 of 289",
+     "n": 289,
+     "agree": 238,
+     "checked": 0.7754162660635219,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0002285'",
+     "team": "TEAM0187",
+     "sure": 0.95,
+     "why": "143 of 147",
+     "n": 147,
+     "agree": 143,
+     "checked": 0.9321278426537846,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001736'",
+     "team": "TEAM0039",
+     "sure": 0.85,
+     "why": "98 of 115",
+     "n": 115,
+     "agree": 98,
+     "checked": 0.7759689154016226,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000741'",
+     "team": "TEAM0039",
+     "sure": 0.4,
+     "why": "recent TEAM0039",
+     "n": 107,
+     "agree": 39,
+     "checked": 0.4332831575571177,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0000702'",
+     "team": "TEAM0039",
+     "sure": 0.57,
+     "why": "42 of 74",
+     "n": 75,
+     "agree": 42,
+     "checked": 0.298426891258915,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0000751'",
+     "team": "TEAM0039",
+     "sure": 0.7,
+     "why": "47 of 66",
+     "n": 66,
+     "agree": 47,
+     "checked": 0.5936252235584776,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000711'",
+     "team": "TEAM0039",
+     "sure": 0.3,
+     "why": "recent TEAM0039",
+     "n": 64,
+     "agree": 18,
+     "checked": 0.18593226105484584,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000720'",
+     "team": "TEAM0039",
+     "sure": 0.57,
+     "why": "35 of 61",
+     "n": 61,
+     "agree": 35,
+     "checked": 0.44895006843512514,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000703'",
+     "team": "TEAM0039",
+     "sure": 0.7,
+     "why": "43 of 61",
+     "n": 61,
+     "agree": 43,
+     "checked": 0.5811036064161055,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0002041'",
+     "team": "TEAM0039",
+     "sure": 0.8,
+     "why": "47 of 58",
+     "n": 58,
+     "agree": 47,
+     "checked": 0.6914738161458368,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001624'",
+     "team": "TEAM0039",
+     "sure": 0.76,
+     "why": "42 of 55",
+     "n": 55,
+     "agree": 42,
+     "checked": 0.6365138127856039,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000819'",
+     "team": "TEAM0039",
+     "sure": 0.55,
+     "why": "22 of 41",
+     "n": 41,
+     "agree": 22,
+     "checked": 0.46220229009632996,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0001363'",
+     "team": "TEAM0191",
+     "sure": 0.43,
+     "why": "32 of 75",
+     "n": 75,
+     "agree": 32,
+     "checked": 0.32100563365956936,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0002188'",
+     "team": "TEAM0039",
+     "sure": 0.3,
+     "why": "recent TEAM0039",
+     "n": 131,
+     "agree": 36,
+     "checked": 0.3619910864569657,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0001346'",
+     "team": "TEAM0187",
+     "sure": 0.5,
+     "why": "24 of 49",
+     "n": 50,
+     "agree": 24,
+     "checked": 0.347969123955057,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001106'",
+     "team": "TEAM0016",
+     "sure": 0.95,
+     "why": "271 of 282",
+     "n": 282,
+     "agree": 271,
+     "checked": 0.9315126669763919,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001825'",
+     "team": "TEAM0102",
+     "sure": 0.64,
+     "why": "95 of 149",
+     "n": 149,
+     "agree": 95,
+     "checked": 0.6179328224079476,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0000592'",
+     "team": "OTHER",
+     "sure": 0.95,
+     "why": "all OTHER",
+     "n": 42,
+     "agree": 42,
+     "checked": 0.916198387490838,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000263'",
+     "team": "TEAM0016",
+     "sure": 0.5,
+     "why": "TEAM0016 recent",
+     "n": 528,
+     "agree": 306,
+     "checked": 0.31452541962182934,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0001114' or km == 'KM0001113' or km == 'KM0002245'",
+     "team": "TEAM0018",
+     "sure": 0.97,
+     "why": "TEAM0018 KM",
+     "n": 333,
+     "agree": 331,
+     "checked": 0.978368792195079,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000072' and km == 'other'",
+     "team": "OTHER",
+     "sure": 0.75,
+     "why": "78 of 98",
+     "n": 98,
+     "agree": 78,
+     "checked": 0.7320359570190598,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000072'",
+     "team": "TEAM0018",
+     "sure": 0.8,
+     "why": "mostly TEAM0018",
+     "n": 431,
+     "agree": 346,
+     "checked": 0.7626146743056722,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000271'",
+     "team": "TEAM0018",
+     "sure": 0.75,
+     "why": "105 of 141",
+     "n": 168,
+     "agree": 131,
+     "checked": 0.7112317489443875,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001444'",
+     "team": "TEAM0008",
+     "sure": 0.6,
+     "why": "100 of 164",
+     "n": 168,
+     "agree": 101,
+     "checked": 0.5256816353897363,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001447' or km == 'KM0001446' or km == 'KM0000316'",
+     "team": "TEAM0086",
+     "sure": 0.75,
+     "why": "TEAM0086 KMs",
+     "n": 199,
+     "agree": 152,
+     "checked": 0.7001580489687874,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000315'",
+     "team": "TEAM0086",
+     "sure": 0.45,
+     "why": "recent TEAM0086",
+     "n": 40,
+     "agree": 18,
+     "checked": 0.30705075280944705,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000656'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "all OTHER",
+     "n": 163,
+     "agree": 163,
+     "checked": 0.9769745674939582,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000226' or km == 'KM0000225' or km == 'KM0001350'",
+     "team": "TEAM0190",
+     "sure": 0.93,
+     "why": "TEAM0190 KMs",
+     "n": 295,
+     "agree": 280,
+     "checked": 0.9178102860407067,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000095' and km == 'other'",
+     "team": "TEAM0192",
+     "sure": 0.8,
+     "why": "36 of 45",
+     "n": 45,
+     "agree": 36,
+     "checked": 0.6617674868607056,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000094'",
+     "team": "TEAM0192",
+     "sure": 0.8,
+     "why": "TEAM0192",
+     "n": 253,
+     "agree": 204,
+     "checked": 0.7531957971259261,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000219'",
+     "team": "TEAM0192",
+     "sure": 0.75,
+     "why": "81 of 108",
+     "n": 108,
+     "agree": 81,
+     "checked": 0.6607028958349419,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000480'",
+     "team": "OTHER",
+     "sure": 0.8,
+     "why": "103 of 127",
+     "n": 128,
+     "agree": 103,
+     "checked": 0.7275577251368666,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000099'",
+     "team": "TEAM0205",
+     "sure": 0.6,
+     "why": "TEAM0205 for other km",
+     "n": 193,
+     "agree": 59,
+     "checked": 0.2450194785351442,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000318'",
+     "team": "TEAM0063",
+     "sure": 0.6,
+     "why": "TEAM0063 recent",
+     "n": 208,
+     "agree": 125,
+     "checked": 0.5994958195463385,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0000274' or service == 'WBS000146'",
+     "team": "TEAM0008",
+     "sure": 0.75,
+     "why": "banking device",
+     "n": 171,
+     "agree": 130,
+     "checked": 0.6909732510146614,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000938'",
+     "team": "TEAM0008",
+     "sure": 0.84,
+     "why": "94 of 112",
+     "n": 112,
+     "agree": 94,
+     "checked": 0.3731271947957688,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000152' or service == 'WBS000167'",
+     "team": "TEAM0176",
+     "sure": 0.92,
+     "why": "TEAM0176",
+     "n": 243,
+     "agree": 228,
+     "checked": 0.900662750944018,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000940' and ci_subtype in ['Database']",
+     "team": "OTHER",
+     "sure": 0.87,
+     "why": "48 of 55",
+     "n": 55,
+     "agree": 48,
+     "checked": 0.7598272515317739,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000940' or km == 'KM0000052'",
+     "team": "TEAM0205",
+     "sure": 0.9,
+     "why": "TEAM0205 KM",
+     "n": 281,
+     "agree": 211,
+     "checked": 0.5394508158914832,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000172' or service == 'WBS000015' or km == 'KM0001569'",
+     "team": "OTHER",
+     "sure": 0.95,
+     "why": "all OTHER",
+     "n": 168,
+     "agree": 166,
+     "checked": 0.9576380186368249,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001060' or km == 'KM0001131' or km == 'KM0001026'",
+     "team": "TEAM0181",
+     "sure": 0.75,
+     "why": "TEAM0181 KM",
+     "n": 136,
+     "agree": 110,
+     "checked": 0.7346148360254436,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000292'",
+     "team": "OTHER",
+     "sure": 0.4,
+     "why": "citrix mixed",
+     "n": 204,
+     "agree": 53,
+     "checked": 0.20445927663377414,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000092' or service == 'WBS000096'",
+     "team": "TEAM0181",
+     "sure": 0.65,
+     "why": "TEAM0181",
+     "n": 130,
+     "agree": 93,
+     "checked": 0.6325061282847676,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000089' and ci_subtype == 'System Software'",
+     "team": "TEAM0181",
+     "sure": 0.64,
+     "why": "21 of 33",
+     "n": 34,
+     "agree": 21,
+     "checked": 0.45040719999382667,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000089'",
+     "team": "TEAM0008",
+     "sure": 0.4,
+     "why": "recent TEAM0008",
+     "n": 205,
+     "agree": 63,
+     "checked": 0.24818508911672993,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000091' and ci_subtype == 'Desktop Application'",
+     "team": "TEAM0181",
+     "sure": 0.9,
+     "why": "29 of 32",
+     "n": 32,
+     "agree": 29,
+     "checked": 0.7578150066422117,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000091'",
+     "team": "TEAM0086",
+     "sure": 0.5,
+     "why": "TEAM0086",
+     "n": 525,
+     "agree": 248,
+     "checked": 0.43003109701478653,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000223'",
+     "team": "TEAM0057",
+     "sure": 0.55,
+     "why": "TEAM0057",
+     "n": 174,
+     "agree": 102,
+     "checked": 0.5119344547532682,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000296' and km in ['KM0001031','KM0001032']",
+     "team": "OTHER",
+     "sure": 0.98,
+     "why": "all OTHER",
+     "n": 101,
+     "agree": 101,
+     "checked": 0.9633580563440465,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000296'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "split",
+     "n": 131,
+     "agree": 116,
+     "checked": 0.5924270453692919,
+     "drift": true
+    },
+    {
+     "when": "km == 'KM0002125' or km == 'KM0001622' or service == 'WBS000043'",
+     "team": "OTHER",
+     "sure": 0.98,
+     "why": "all OTHER",
+     "n": 154,
+     "agree": 154,
+     "checked": 0.9756616760093662,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'SAN'",
+     "team": "OTHER",
+     "sure": 0.75,
+     "why": "mostly OTHER",
+     "n": 138,
+     "agree": 105,
+     "checked": 0.6832512521549521,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000255'",
+     "team": "OTHER",
+     "sure": 0.6,
+     "why": "OTHER",
+     "n": 124,
+     "agree": 76,
+     "checked": 0.3142713162776308,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000307'",
+     "team": "TEAM0052",
+     "sure": 0.5,
+     "why": "recent TEAM0052",
+     "n": 86,
+     "agree": 16,
+     "checked": 0.11789008183471807,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000125'",
+     "team": "TEAM0191",
+     "sure": 0.64,
+     "why": "36 of 56",
+     "n": 59,
+     "agree": 36,
+     "checked": 0.48266109561867127,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000088' or service == 'WBS000162'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "OTHER recent",
+     "n": 148,
+     "agree": 66,
+     "checked": 0.4219207061312732,
+     "drift": true
+    },
+    {
+     "when": "ci_subtype == 'Controller' or ci_subtype == 'DataCenterEquipment'",
+     "team": "TEAM0134",
+     "sure": 0.5,
+     "why": "TEAM0134 recent",
+     "n": 140,
+     "agree": 69,
+     "checked": 0.7280377463234292,
+     "drift": true
+    },
+    {
+     "when": "ci_subtype == 'Windows Server'",
+     "team": "OTHER",
+     "sure": 0.88,
+     "why": "30 of 34",
+     "n": 40,
+     "agree": 30,
+     "checked": 0.5980574093302989,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Exchange'",
+     "team": "TEAM0192",
+     "sure": 0.7,
+     "why": "26 of 37",
+     "n": 37,
+     "agree": 26,
+     "checked": 0.5421656082795642,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000110'",
+     "team": "OTHER",
+     "sure": 0.95,
+     "why": "OTHER",
+     "n": 50,
+     "agree": 47,
+     "checked": 0.8378265662912299,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'no subtype'",
+     "team": "TEAM0190",
+     "sure": 0.77,
+     "why": "24 of 31",
+     "n": 31,
+     "agree": 24,
+     "checked": 0.6018723994130262,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Client Based Application'",
+     "team": "TEAM0187",
+     "sure": 0.45,
+     "why": "TEAM0187",
+     "n": 99,
+     "agree": 39,
+     "checked": 0.3033806904872684,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000073'",
+     "team": "TEAM0039",
+     "sure": 0.4,
+     "why": "TEAM0039 largest",
+     "n": 3610,
+     "agree": 1524,
+     "checked": 0.40613993198401166,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Web Based Application' and service == 'other'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "117 of 225",
+     "n": 291,
+     "agree": 183,
+     "checked": 0.5720163833532005,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Server Based Application' and service == 'other'",
+     "team": "OTHER",
+     "sure": 0.75,
+     "why": "600 of 757",
+     "n": 796,
+     "agree": 617,
+     "checked": 0.7448399459856235,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Desktop Application' and service == 'other'",
+     "team": "OTHER",
+     "sure": 0.75,
+     "why": "107 of 135",
+     "n": 188,
+     "agree": 143,
+     "checked": 0.6948127908434929,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000014'",
+     "team": "OTHER",
+     "sure": 0.45,
+     "why": "OTHER",
+     "n": 28,
+     "agree": 14,
+     "checked": 0.32632846832446344,
+     "drift": false
+    }
+   ]
+  },
+  {
+   "rules_written": 69,
+   "rules_refused": 0,
+   "usage": {
+    "input_tokens": 6612,
+    "output_tokens": 5501
+   },
+   "drifting_rules": 9,
+   "tickets_matched": 0.9733,
+   "claude_alone": {
+    "method": "Claude alone (its own confidence)",
+    "accuracy": 0.6166,
+    "coverage_at_95": 0.1165,
+    "coverage_at_90": 0.2209,
+    "coverage_at_80": 0.5174
+   },
+   "claude_checked": {
+    "method": "Claude, checked by ProcessLens",
+    "accuracy": 0.6032,
+    "coverage_at_95": 0.1415,
+    "coverage_at_90": 0.2203,
+    "coverage_at_80": 0.4203
+   },
+   "combined": {
+    "method": "Learner + Claude, checked (combined)",
+    "accuracy": 0.6289,
+    "coverage_at_95": 0.1485,
+    "coverage_at_90": 0.179,
+    "coverage_at_80": 0.4926
+   },
+   "rules": [
+    {
+     "when": "ci_subtype == 'Database' and km == 'KM0000940'",
+     "team": "OTHER",
+     "sure": 0.87,
+     "why": "database KM0000940 mostly other",
+     "n": 55,
+     "agree": 48,
+     "checked": 0.7598272515317739,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0000940'",
+     "team": "TEAM0205",
+     "sure": 0.85,
+     "why": "KM0000940 goes to TEAM0205",
+     "n": 239,
+     "agree": 173,
+     "checked": 0.47289839936415395,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000073' and km == 'KM0002285'",
+     "team": "TEAM0187",
+     "sure": 0.95,
+     "why": "KM-specific",
+     "n": 147,
+     "agree": 143,
+     "checked": 0.9321278426537846,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000073' and km == 'KM0002043'",
+     "team": "TEAM0039",
+     "sure": 0.82,
+     "why": "KM-specific",
+     "n": 289,
+     "agree": 238,
+     "checked": 0.7754162660635219,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000073' and km in ['KM0001736','KM0000751','KM0002041','KM0001624','KM0000703','KM0000702','KM0000720']",
+     "team": "TEAM0039",
+     "sure": 0.7,
+     "why": "WBS000073 KMs mostly TEAM0039",
+     "n": 491,
+     "agree": 354,
+     "checked": 0.6797060976710432,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000073' and km in ['KM0000711','KM0000819','KM0000741','KM0002188']",
+     "team": "TEAM0039",
+     "sure": 0.4,
+     "why": "mixed, recent TEAM0039",
+     "n": 343,
+     "agree": 115,
+     "checked": 0.4566758053599164,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000073' and km == 'KM0001363'",
+     "team": "TEAM0191",
+     "sure": 0.43,
+     "why": "recent TEAM0191",
+     "n": 75,
+     "agree": 32,
+     "checked": 0.32100563365956936,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000073' and ci_subtype == 'Client Based Application'",
+     "team": "TEAM0187",
+     "sure": 0.45,
+     "why": "client app",
+     "n": 86,
+     "agree": 39,
+     "checked": 0.18811054636982238,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000073'",
+     "team": "TEAM0039",
+     "sure": 0.4,
+     "why": "largest share",
+     "n": 3610,
+     "agree": 1524,
+     "checked": 0.40613993198401166,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000263' and km == 'KM0001106'",
+     "team": "TEAM0016",
+     "sure": 0.95,
+     "why": "KM-specific",
+     "n": 282,
+     "agree": 271,
+     "checked": 0.9315126669763919,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000263' and km == 'KM0001825'",
+     "team": "TEAM0102",
+     "sure": 0.64,
+     "why": "KM-specific",
+     "n": 149,
+     "agree": 95,
+     "checked": 0.6179328224079476,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000263' and km == 'KM0000592'",
+     "team": "OTHER",
+     "sure": 0.9,
+     "why": "KM-specific",
+     "n": 42,
+     "agree": 42,
+     "checked": 0.916198387490838,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000263'",
+     "team": "TEAM0016",
+     "sure": 0.45,
+     "why": "most common",
+     "n": 528,
+     "agree": 306,
+     "checked": 0.31452541962182934,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000072' and km in ['KM0001114','KM0002245','KM0001113']",
+     "team": "TEAM0018",
+     "sure": 0.98,
+     "why": "KM-specific",
+     "n": 333,
+     "agree": 331,
+     "checked": 0.978368792195079,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000072'",
+     "team": "OTHER",
+     "sure": 0.78,
+     "why": "other KMs go to other teams",
+     "n": 431,
+     "agree": 80,
+     "checked": 0.15174324374626705,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Laptop' and km == 'KM0001444'",
+     "team": "TEAM0008",
+     "sure": 0.6,
+     "why": "KM-specific",
+     "n": 164,
+     "agree": 100,
+     "checked": 0.5334019013900264,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Laptop' and km in ['KM0001447','KM0000315']",
+     "team": "TEAM0086",
+     "sure": 0.65,
+     "why": "recent TEAM0086",
+     "n": 147,
+     "agree": 110,
+     "checked": 0.672428734307093,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Laptop'",
+     "team": "TEAM0008",
+     "sure": 0.35,
+     "why": "recent TEAM0008",
+     "n": 374,
+     "agree": 153,
+     "checked": 0.36043059207089495,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype in ['Desktop','Monitor'] and service == 'WBS000091'",
+     "team": "TEAM0086",
+     "sure": 0.68,
+     "why": "hardware",
+     "n": 106,
+     "agree": 63,
+     "checked": 0.4991537444652249,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Desktop Application' and service == 'WBS000091'",
+     "team": "TEAM0181",
+     "sure": 0.9,
+     "why": "desktop app",
+     "n": 32,
+     "agree": 29,
+     "checked": 0.7578150066422117,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000228'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "always other",
+     "n": 173,
+     "agree": 165,
+     "checked": 0.9114153082574423,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000095' and km in ['KM0000226','KM0000225']",
+     "team": "TEAM0190",
+     "sure": 0.94,
+     "why": "KM-specific",
+     "n": 235,
+     "agree": 222,
+     "checked": 0.9076670401836094,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000095'",
+     "team": "TEAM0192",
+     "sure": 0.78,
+     "why": "other KMs",
+     "n": 280,
+     "agree": 39,
+     "checked": 0.10359190845818195,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000094'",
+     "team": "TEAM0192",
+     "sure": 0.8,
+     "why": "service",
+     "n": 253,
+     "agree": 204,
+     "checked": 0.7531957971259261,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000271'",
+     "team": "TEAM0018",
+     "sure": 0.75,
+     "why": "SAP",
+     "n": 168,
+     "agree": 131,
+     "checked": 0.7112317489443875,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000089' and ci_subtype == 'System Software'",
+     "team": "TEAM0181",
+     "sure": 0.64,
+     "why": "system software",
+     "n": 34,
+     "agree": 21,
+     "checked": 0.45040719999382667,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000089' and km == 'KM0001968'",
+     "team": "TEAM0008",
+     "sure": 0.67,
+     "why": "KM-specific",
+     "n": 28,
+     "agree": 19,
+     "checked": 0.4933850455563118,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000089'",
+     "team": "TEAM0008",
+     "sure": 0.35,
+     "why": "recent TEAM0008",
+     "n": 205,
+     "agree": 63,
+     "checked": 0.24818508911672993,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000223'",
+     "team": "TEAM0057",
+     "sure": 0.6,
+     "why": "service",
+     "n": 174,
+     "agree": 102,
+     "checked": 0.5119344547532682,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000099' and km == 'KM0000480'",
+     "team": "OTHER",
+     "sure": 0.81,
+     "why": "KM-specific",
+     "n": 127,
+     "agree": 103,
+     "checked": 0.7341914043012086,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000099'",
+     "team": "TEAM0205",
+     "sure": 0.63,
+     "why": "service",
+     "n": 193,
+     "agree": 59,
+     "checked": 0.2450194785351442,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000318' and km in ['KM0000846']",
+     "team": "TEAM0063",
+     "sure": 0.8,
+     "why": "KM-specific",
+     "n": 39,
+     "agree": 31,
+     "checked": 0.6446572703687137,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000318'",
+     "team": "TEAM0063",
+     "sure": 0.6,
+     "why": "service",
+     "n": 208,
+     "agree": 125,
+     "checked": 0.5994958195463385,
+     "drift": true
+    },
+    {
+     "when": "ci_subtype == 'DataCenterEquipment'",
+     "team": "TEAM0134",
+     "sure": 0.4,
+     "why": "recent TEAM0134",
+     "n": 116,
+     "agree": 45,
+     "checked": 0.3042067212212056,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000146'",
+     "team": "TEAM0008",
+     "sure": 0.78,
+     "why": "banking device",
+     "n": 171,
+     "agree": 130,
+     "checked": 0.6909732510146614,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000016'",
+     "team": "TEAM0008",
+     "sure": 0.84,
+     "why": "service",
+     "n": 121,
+     "agree": 96,
+     "checked": 0.36142013281525043,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000219'",
+     "team": "TEAM0192",
+     "sure": 0.75,
+     "why": "service",
+     "n": 108,
+     "agree": 81,
+     "checked": 0.6607028958349419,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000152'",
+     "team": "TEAM0176",
+     "sure": 0.93,
+     "why": "service",
+     "n": 214,
+     "agree": 204,
+     "checked": 0.9161324473693149,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000167'",
+     "team": "TEAM0176",
+     "sure": 0.83,
+     "why": "service",
+     "n": 29,
+     "agree": 24,
+     "checked": 0.6545119942718489,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000292' and km in ['KM0001060','KM0001131']",
+     "team": "TEAM0181",
+     "sure": 0.75,
+     "why": "KM-specific",
+     "n": 97,
+     "agree": 78,
+     "checked": 0.7142143988267906,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000292'",
+     "team": "OTHER",
+     "sure": 0.4,
+     "why": "mixed Citrix",
+     "n": 204,
+     "agree": 53,
+     "checked": 0.20445927663377414,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000255'",
+     "team": "OTHER",
+     "sure": 0.6,
+     "why": "service",
+     "n": 124,
+     "agree": 76,
+     "checked": 0.3142713162776308,
+     "drift": true
+    },
+    {
+     "when": "service == 'WBS000199'",
+     "team": "TEAM0205",
+     "sure": 0.93,
+     "why": "service",
+     "n": 127,
+     "agree": 106,
+     "checked": 0.7604100313540513,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000172'",
+     "team": "OTHER",
+     "sure": 0.98,
+     "why": "service",
+     "n": 70,
+     "agree": 69,
+     "checked": 0.9234163029607309,
+     "drift": false
+    },
+    {
+     "when": "km == 'KM0001569'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "KM-specific",
+     "n": 66,
+     "agree": 66,
+     "checked": 0.9449955327483907,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000307' and km == 'KM0001350'",
+     "team": "TEAM0190",
+     "sure": 0.98,
+     "why": "KM-specific",
+     "n": 59,
+     "agree": 58,
+     "checked": 0.910040625376147,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000307'",
+     "team": "TEAM0052",
+     "sure": 0.55,
+     "why": "service",
+     "n": 86,
+     "agree": 16,
+     "checked": 0.11789008183471807,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000092'",
+     "team": "TEAM0181",
+     "sure": 0.56,
+     "why": "service",
+     "n": 59,
+     "agree": 33,
+     "checked": 0.43289130270422654,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000296' and km in ['KM0001031','KM0001032']",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "KM-specific",
+     "n": 101,
+     "agree": 101,
+     "checked": 0.9633580563440465,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000296'",
+     "team": "TEAM0205",
+     "sure": 0.5,
+     "why": "recent TEAM0205",
+     "n": 131,
+     "agree": 15,
+     "checked": 0.10607095489408955,
+     "drift": true
+    },
+    {
+     "when": "ci_subtype == 'SAN' and service == 'WBS000128'",
+     "team": "OTHER",
+     "sure": 0.85,
+     "why": "SAN",
+     "n": 115,
+     "agree": 100,
+     "checked": 0.7959008950874155,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000125'",
+     "team": "TEAM0191",
+     "sure": 0.64,
+     "why": "service",
+     "n": 59,
+     "agree": 36,
+     "checked": 0.48266109561867127,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000264'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "service",
+     "n": 53,
+     "agree": 53,
+     "checked": 0.9324156955469233,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000088'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "recent other",
+     "n": 72,
+     "agree": 35,
+     "checked": 0.37432480743008384,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000162'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "recent other",
+     "n": 76,
+     "agree": 31,
+     "checked": 0.3044362924110896,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000043'",
+     "team": "OTHER",
+     "sure": 0.99,
+     "why": "service",
+     "n": 43,
+     "agree": 43,
+     "checked": 0.9179874299767727,
+     "drift": false
+    },
+    {
+     "when": "service in ['WBS000013','WBS000023']",
+     "team": "TEAM0205",
+     "sure": 0.9,
+     "why": "service",
+     "n": 115,
+     "agree": 84,
+     "checked": 0.6428588201013063,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000096'",
+     "team": "TEAM0181",
+     "sure": 0.84,
+     "why": "service",
+     "n": 71,
+     "agree": 60,
+     "checked": 0.7434882267163929,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000102'",
+     "team": "OTHER",
+     "sure": 0.88,
+     "why": "service",
+     "n": 38,
+     "agree": 33,
+     "checked": 0.7267282994850113,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000015'",
+     "team": "OTHER",
+     "sure": 0.96,
+     "why": "service",
+     "n": 32,
+     "agree": 31,
+     "checked": 0.8425539219962727,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000110'",
+     "team": "OTHER",
+     "sure": 0.93,
+     "why": "service",
+     "n": 50,
+     "agree": 47,
+     "checked": 0.8378265662912299,
+     "drift": false
+    },
+    {
+     "when": "service == 'WBS000014'",
+     "team": "OTHER",
+     "sure": 0.48,
+     "why": "service",
+     "n": 28,
+     "agree": 14,
+     "checked": 0.32632846832446344,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Controller'",
+     "team": "TEAM0134",
+     "sure": 0.95,
+     "why": "controller",
+     "n": 24,
+     "agree": 24,
+     "checked": 0.8620194241710247,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'no subtype'",
+     "team": "TEAM0190",
+     "sure": 0.77,
+     "why": "no subtype",
+     "n": 31,
+     "agree": 24,
+     "checked": 0.6018723994130262,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Desktop Application' and km == 'KM0002029'",
+     "team": "OTHER",
+     "sure": 0.58,
+     "why": "KM-specific",
+     "n": 38,
+     "agree": 22,
+     "checked": 0.4219207061312732,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Desktop Application'",
+     "team": "OTHER",
+     "sure": 0.6,
+     "why": "rare service desktop apps",
+     "n": 787,
+     "agree": 251,
+     "checked": 0.28731732607403154,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Server Based Application'",
+     "team": "OTHER",
+     "sure": 0.7,
+     "why": "rare service server apps",
+     "n": 4300,
+     "agree": 1525,
+     "checked": 0.340487229839972,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'Web Based Application'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "rare service web apps",
+     "n": 3738,
+     "agree": 570,
+     "checked": 0.14132049776317446,
+     "drift": false
+    },
+    {
+     "when": "ci_subtype == 'other'",
+     "team": "OTHER",
+     "sure": 0.5,
+     "why": "rare subtype",
+     "n": 37,
+     "agree": 17,
+     "checked": 0.3103832782845773,
+     "drift": false
+    }
+   ]
+  }
+ ],
+ "runtime_s": 137.1
+}

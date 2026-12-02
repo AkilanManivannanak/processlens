@@ -92,6 +92,25 @@ have not been tested by anyone yet.
 - Relearning before the last test month recovers four points that a model trained once had lost.
 - Full study: [docs/REAL_DATA.md](docs/REAL_DATA.md). Written for a COO: [docs/CASE_STUDY.md](docs/CASE_STUDY.md).
 
+**How much history to learn from.** The desk reorganised shortly before the test period (TEAM0039 resolves 15% of
+later tickets but is not among the largest teams before). Learning only from recent tickets, with the window picked
+on a validation split that ends before the test period (all / 12 / 6 / 4 weeks: 40.0 / 47.6 / **67.5** / 66.8%),
+and counting only tickets already resolved when the test period starts:
+
+| Resolving team, 9,322 later tickets | Right team | Routed automatically at 90% | at 80% |
+|---|---|---|---|
+| Readable rules, all history | 41.6% | 11.8% | 26.5% |
+| Gradient boosting, all history | 44.1% | 24.9% | 35.2% |
+| **Readable rules, last 6 weeks** | **62.9%** | 13.7% | **48.5%** |
+| Gradient boosting, last 6 weeks | 66.2% | 28.9% | 59.1% |
+
+The window is worth 21 points of accuracy, more than any model choice. The black box still knows better when it is
+right. The first table counts every training ticket, including about 1,100 that were only closed after the test
+period began; dropping them is the honest version and costs the all-history rules 2.3 points. The app still learns
+from all history; moving it to the validated window is the next update. `python scripts/run_llm_real.py` also
+asks Claude to write routing rules from the same tickets and scores them alone, checked by ProcessLens, and combined
+with the learner.
+
 ## Simulated company (1,200 new tickets, six processes)
 
 | Method | Exactly right | Action F1 |

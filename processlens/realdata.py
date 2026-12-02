@@ -37,6 +37,7 @@ class Incident:
     resolving_team: str = ""        # team on the Closed activity (else the last activity)
     steps: list[str] = field(default_factory=list)
     events: list[tuple[str, str, str]] = field(default_factory=list)   # (yyyymmddHH:MM:SS, activity, team), if kept
+    closed: str = ""                # yyyymmddHH:MM:SS of the last Closed activity (else the last activity)
 
 
 def _rows(path: Path):
@@ -83,8 +84,9 @@ def load(folder: str | Path = "data/bpi2014", events_since: datetime | None = No
                "ci_subtype": r["CI Subtype (aff)"] or "unknown",
                "service": r["Service Component WBS (aff)"] or "unknown", "km": r["KM number"] or "none",
                "impact": _int(r["Impact"]), "urgency": _int(r["Urgency"]), "priority": _int(r["Priority"])}
+        closed_at = max((ts for ts, _, t, _ in seq if t == "Closed"), default=seq[-1][0])
         inc = Incident(iid, opened, (r["Category"] or "unknown").strip(), raw, first, resolving,
-                       [s for s, names in STEPS.items() if types & names])
+                       [s for s, names in STEPS.items() if types & names], closed=closed_at)
         if events_since is not None and opened >= events_since:
             inc.events = [(ts, t, g) for ts, _, t, g in seq]
         out.append(inc)
