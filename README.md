@@ -103,13 +103,24 @@ and counting only tickets already resolved when the test period starts:
 | Gradient boosting, all history | 44.1% | 24.9% | 35.2% |
 | **Readable rules, last 6 weeks** | **62.9%** | 13.7% | **48.5%** |
 | Gradient boosting, last 6 weeks | 66.2% | 28.9% | 59.1% |
+| Evidence table as rules (no LLM) | 59.7% | 21.4% | 52.4% |
+| Claude alone, its own confidence (3 runs) | 61.7% (61.6 to 61.8) | 21.7% | 51.0% (49.7 to 51.7) |
+| Claude, checked by ProcessLens | 60.7% | 21.2% | 42.6% |
+| Learner (6 weeks) + Claude, combined | 62.5% | 18.7% | 50.2% |
 
 The window is worth 21 points of accuracy, more than any model choice. The black box still knows better when it is
 right. The first table counts every training ticket, including about 1,100 that were only closed after the test
 period began; dropping them is the honest version and costs the all-history rules 2.3 points. The app still learns
-from all history; moving it to the validated window is the next update. `python scripts/run_llm_real.py` also
-asks Claude to write routing rules from the same tickets and scores them alone, checked by ProcessLens, and combined
-with the learner.
+from all history; moving it to the validated window is the next update.
+
+**Claude on the real tickets** (claude-sonnet-5-5, `scripts/run_llm_real.py`, 33k tokens for three runs). Shown a
+table of the same six weeks of tickets grouped by item, service and knowledge article, it wrote 67 to 79 routing
+rules, none refused by the sandbox, covering 97% of later tickets. It matches the drift-aware readable rules (61.7%
+vs 62.9%), adds little over the table it was shown, and stays below gradient boosting on the same window. Unlike in
+the simulation, checking its rules against the training tickets did not help: picking the rule with the highest
+measured confidence, and trusting only the last two weeks for drifting rules (9 to 14 per run), lowered automation
+at 80% from 51.0% to 42.6%, and combining it with the learner added nothing. On this desk, *which history you learn
+from* matters far more than *which model* reads it.
 
 ## Simulated company (1,200 new tickets, six processes)
 
@@ -164,7 +175,9 @@ Tree depth is chosen on the last 20% of history (agent labels), never on the tes
 - One change-day estimate is wrong: prorated refunds are dated to day 265 (true 150), because few tickets fall
   in the affected range.
 - Escalation is cautious: only 34% of escalated tickets would actually have been handled wrong.
-- **A frontier LLM given the same evidence beats the learner** (99.4% vs 97.7%), with every rule it wrote passing the
+- **On the real desk it does not**: Claude reaches 61.7% against 62.9% for the drift-aware rules and 66.2% for
+  gradient boosting, and ProcessLens's check of its rules lowered coverage instead of raising it (see above).
+- **In the simulation, a frontier LLM given the same evidence beats the learner** (99.4% vs 97.7%), with every rule it wrote passing the
   sandboxed checker and 496 of 508 citations verified (12 cited tickets did not show the rule). It costs about 48k tokens
   per run against 4 seconds of CPU, gives no per-ticket confidence for automate/escalate and does not date drift. Given
   the knowledge base alone it scores 51.0%, *below* following the knowledge base literally (66.6%): without evidence it

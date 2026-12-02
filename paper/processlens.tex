@@ -166,6 +166,16 @@ no record of what changed at Rabobank, these are leads for a process owner, not 
 once vs relearned before each test month.}
 \end{figure}
 
+\textbf{Which history, and Claude on real tickets.} The desk reorganised shortly before the test period (TEAM0039
+resolves 15\% of later tickets but is not among the largest teams before). Choosing how much history to learn from
+on a two-week validation split before the test (all, 12, 6 or 4 weeks: 40.0, 47.6, 67.5, 66.8\%), and using only
+tickets resolved by the start of the test period, the readable rules rise from 41.6\% to 62.9\% and automation at
+80\% accuracy from 26.5\% to 48.5\% (gradient boosting on the same window: 66.2\%, 59.1\%). Given the same six
+weeks as a grouped evidence table, claude-sonnet-5-5 (three runs, 67--79 rules, none refused) reaches 61.7\% and
+51.0\%, close to the table turned directly into rules (59.7\%, 52.4\%). Checking its rules against the training
+tickets lowered automation at 80\% to 42.6\%, and combining with the learner added nothing. On real tickets the
+choice of history matters more than the choice of model, LLM included.
+
 \section{Discussion}
 \textbf{Simulation overstates automation.} 95\% automation at 99\% accuracy in simulation becomes 5--16\% at 95\% on
 real tickets. Simulated procedures are deterministic functions of the fields; real handling depends on information
@@ -179,8 +189,7 @@ signal. A natural hybrid lets the black box decide \emph{when} to act and the ru
 \textbf{Suggestion is the realistic first step.} Three suggestions contain the resolving team for 72--81\% of
 tickets, against 40\% for the three most common teams, and require no trust in automation.
 
-\textbf{Limits.} The test period is six weeks. ``Resolving team'' may record an administrative close. The LLM
-was run on the simulated company only. Rules over hundreds of
+\textbf{Limits.} The test period is six weeks. ``Resolving team'' may record an administrative close. The LLM saw the real data as a grouped table, in three runs of one model. Rules over hundreds of
 configuration items remain long even after simplification.
 
 \section{Reproducibility}

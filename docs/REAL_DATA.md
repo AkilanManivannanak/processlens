@@ -87,7 +87,15 @@ changed at Rabobank, these are leads for a process owner to confirm, not finding
    72% (rules) to 81% (black box) of tickets, against 40% for the three most common teams. A dispatcher choosing
    from three suggestions is a change a service desk can adopt on day one.
 4. **Relearning has to be routine.** Four points of accuracy were lost within six weeks of training.
-5. **The knowledge articles carry real routing knowledge** (38.5% from the article alone), and learning from the
+5. **Which history to learn from matters most.** The desk reorganised shortly before the test period. Learning
+   from the last six weeks (window picked on a two-week validation split before the test) lifts the readable
+   rules from 41.6% to 62.9% and automation at 80% accuracy from 26.5% to 48.5%; gradient boosting on the same
+   window reaches 66.2% and 59.1%. Only tickets already resolved when the test period starts are used.
+6. **Claude reads the evidence about as well as the rules do, no better.** Given the six weeks as a grouped
+   table, claude-sonnet-5-5 (3 runs) scores 61.7% and routes 51.0% alone at 80% accuracy; the table turned
+   directly into rules scores 59.7% and 52.4%. Checking its rules against training tickets lowered coverage at
+   80% to 42.6%, and combining with the learner added nothing. Full output: `reports/llm_real_results.json`.
+7. **The knowledge articles carry real routing knowledge** (38.5% from the article alone), and learning from the
    other fields adds five points on top.
 
 ## Limits
@@ -96,6 +104,7 @@ changed at Rabobank, these are leads for a process owner to confirm, not finding
 - "Resolving team" is the team on the last Closed activity, which may be an administrative close.
 - Readable rules over 200 configuration items still produce long conditions; the rule writer shortens them
   ("is not one of A, B (+6 more)"), and the full sets are in `reports/real_results.json`.
-- No LLM baseline on this data yet (it was run on the simulated company: 99.4% with evidence).
+- Claude was run on this data with a grouped evidence table, not raw tickets; a different presentation of the
+  evidence could change its result. Three runs, one model.
 
 Rules learned from this data: [`reports/real_routing_rules.md`](../reports/real_routing_rules.md).
