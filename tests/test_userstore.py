@@ -57,3 +57,15 @@ def test_team_numbers_come_only_from_rows(store):
     assert (t["people"], t["accounts"], t["guests"]) == (2, 1, 1)
     assert (t["routed"], t["you_right"], t["sys_right"], t["in_top3"]) == (4, 1, 2, 3)
     assert t["approved"] == 1 and t["targets"] == [0.9] and t["leaders"][0]["name"] == "Lilly"
+
+
+def test_import_from_sqlite_copies_people_not_guests(tmp_path):
+    old = Store(f"sqlite:///{tmp_path/'old.db'}")
+    a = old.create_account("akila@example.com", "Akila", "password123", "dispatcher")
+    old.log(a, {"kind": "route", "ticket": "IM1", "choice": "TEAM0001", "truth": "TEAM0001", "you_right": True})
+    old.log({"id": "guest-1", "name": "guest", "role": "dispatcher"}, {"kind": "route", "ticket": "IM2"})
+    new = Store(f"sqlite:///{tmp_path/'new.db'}")
+    assert new.import_from(old) == 1
+    assert new.import_from(old) == 0                       # only once
+    assert new.sign_in("akila@example.com", "password123")["name"] == "Akila"
+    assert [r["ticket"] for r in new.rows("route")] == ["IM1"]

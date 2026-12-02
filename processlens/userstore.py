@@ -159,6 +159,30 @@ class Store:
         with self.engine.begin() as c:
             return [dict(r) for r in c.execute(q.order_by(events.c.ts)).mappings()]
 
+    def import_from(self, other: "Store") -> int:
+        """Copy signed-up people and what they did from another store (the SQLite file used before Postgres was
+        connected), once. Guest sessions are not copied: they are anonymous and include the builder's own checks.
+        Returns the number of events copied."""
+        with self.engine.begin() as c:
+            if c.execute(select(keys.c.value).where(keys.c.name == "imported_sqlite")).first():
+                return 0
+        with other.engine.begin() as c:
+            accs = [dict(r) for r in c.execute(select(accounts)).mappings()]
+            evs = [dict(r) for r in c.execute(select(events).order_by(events.c.ts)).mappings()]
+        ids = {a["id"] for a in accs}
+        evs = [{k: v for k, v in e.items() if k != "id"} for e in evs if e["who"] in ids]
+        with self.engine.begin() as c:
+            have = {r[0] for r in c.execute(select(accounts.c.email))}
+            new = [a for a in accs if a["email"] not in have]
+            if new:
+                c.execute(insert(accounts), new)
+            keep = {a["id"] for a in new}
+            evs = [e for e in evs if e["who"] in keep]
+            if evs:
+                c.execute(insert(events), evs)
+            c.execute(insert(keys), [{"name": "imported_sqlite", "value": f"{len(new)} accounts, {len(evs)} events"}])
+        return len(evs)
+
     # ------------------------------------------------------------------ what real people did, computed from rows
     def team(self) -> dict:
         ev = self.rows()

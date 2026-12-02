@@ -5,6 +5,7 @@ everything they do is saved (Postgres via DATABASE_URL, else a local SQLite file
 """
 from __future__ import annotations
 
+import os
 import sys
 import time
 import uuid
@@ -36,8 +37,19 @@ iframe {border:0 !important; display:block}
 
 
 @st.cache_resource(show_spinner=False)
+def _store(url: str | None) -> Store:
+    s = Store(url)
+    local = Path(os.environ.get("PROCESSLENS_DB", "processlens_users.db"))
+    if s.kind == "postgres" and local.exists():          # first start on Postgres: bring over people from the SQLite file
+        try:
+            s.import_from(Store(f"sqlite:///{local}"))
+        except Exception as e:                            # never block the app on the one-time copy
+            print("import from sqlite failed:", e)
+    return s
+
+
 def store() -> Store:
-    return Store(secret("DATABASE_URL"))
+    return _store(secret("DATABASE_URL"))                 # keyed by URL, so adding DATABASE_URL takes effect without a reboot
 
 
 @st.cache_resource(show_spinner="Loading 46,606 real incidents and learning the playbooks (first start only, about 30 seconds)...")
