@@ -19,6 +19,7 @@ import uuid
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
+from sqlalchemy.pool import NullPool
 from sqlalchemy import Column, Float, Integer, MetaData, String, Table, Text, create_engine, insert, select, update
 
 meta = MetaData()
@@ -58,7 +59,11 @@ class Store:
         url = url or os.environ.get("DATABASE_URL") or f"sqlite:///{Path(os.environ.get('PROCESSLENS_DB', 'processlens_users.db'))}"
         self.kind = "postgres" if url.startswith(("postgres", "postgresql")) else "sqlite"
         u, args = _engine_url(url)
-        self.engine = create_engine(u, connect_args=args, pool_pre_ping=True)
+        # Hosted Postgres (Neon) suspends after a few idle minutes and drops open connections, so pooled
+        # connections go stale and SQLAlchemy logs a BrokenPipe each time it discards one. Open a fresh
+        # connection per use instead; it costs a few milliseconds and never holds a dead socket.
+        pool = {"poolclass": NullPool} if self.kind == "postgres" else {"pool_pre_ping": True}
+        self.engine = create_engine(u, connect_args=args, **pool)
         meta.create_all(self.engine)
 
     # ------------------------------------------------------------------ accounts
