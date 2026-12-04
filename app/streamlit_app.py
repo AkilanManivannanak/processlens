@@ -26,11 +26,11 @@ for _name, _mod in list(sys.modules.items()):
 from app.common import COMPONENT, data_file, secret  # noqa: E402
 from processlens.userstore import Store  # noqa: E402
 
-st.set_page_config(page_title="ProcessLens", page_icon="◐", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="ProcessLens", page_icon="🧭", layout="wide", initial_sidebar_state="collapsed")
 st.html("""<style>
 header[data-testid="stHeader"], [data-testid="stToolbar"], footer {display:none !important}
 .block-container {padding:0 !important; max-width:100% !important}
-[data-testid="stAppViewContainer"] {background:#F8F8F1}
+[data-testid="stAppViewContainer"] {background:#F4F6FA}
 [data-testid="stVerticalBlock"] {gap:0 !important}
 iframe {border:0 !important; display:block}
 </style>""")

@@ -1,62 +1,62 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ProcessLens</title>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F8F8F1;--paper2:#EFEFE7;--card:#FFFFFB;--ink:#24261C;--ink2:#55574A;--mute:#8A8C7C;--line:#E1E1D6;--olive:#3A3D2D;--olive2:#55583F;
---olive3:#6E7257;--yellow:#FFF29A;--yellow2:#EFDB55;--good:#4F6B3C;--goodbg:#E5ECDA;--warn:#A8622F;--warnbg:#F6E6D6;--blue:#3B5B7A}
+:root{--paper:#F4F6FA;--paper2:#E8ECF3;--card:#FFFFFF;--ink:#0F172A;--ink2:#475569;--mute:#64748B;--line:#E2E8F0;--olive:#13294B;--olive2:#1D4ED8;
+--olive3:#3B82F6;--yellow:#99F6E4;--yellow2:#14B8A6;--good:#15803D;--goodbg:#DCFCE7;--warn:#C2410C;--warnbg:#FFEDD5;--blue:#7C3AED}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
 button{font:inherit;cursor:pointer}input,select{font:inherit}
-.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}.serif{font-family:Newsreader,Georgia,serif}
+.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}.serif{font-family:'Space Grotesk',Inter,sans-serif}
 .app{display:grid;grid-template-columns:236px 1fr;height:100vh}
 /* sidebar */
-.side{background:var(--olive);color:#E9EADF;display:flex;flex-direction:column;padding:16px 12px;gap:6px;overflow:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 12px}.brand b{font-family:Newsreader,serif;font-weight:400;font-size:21px;letter-spacing:-.01em}
-.ws{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;margin:0 2px 10px;font-size:12px;color:#C9CBB8}
-.ws b{display:block;color:#F3F3EA;font-weight:500;font-size:13px}
-.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:#D7D8CA;cursor:pointer;user-select:none;font-size:13.5px}
-.nav:hover{background:rgba(255,255,255,.06)}.nav.on{background:#F3F3EA;color:var(--ink)}
+.side{background:var(--olive);color:#E2E8F0;display:flex;flex-direction:column;padding:16px 12px;gap:6px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 12px}.brand b{font-family:'Space Grotesk',Inter,sans-serif;font-weight:400;font-size:21px;letter-spacing:-.01em}
+.ws{background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px;margin:0 2px 10px;font-size:12px;color:#B4C2D6}
+.ws b{display:block;color:#F1F5F9;font-weight:500;font-size:13px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:#C5CEDC;cursor:pointer;user-select:none;font-size:13.5px}
+.nav:hover{background:rgba(255,255,255,.06)}.nav.on{background:#F1F5F9;color:var(--ink)}
 .nav svg{width:16px;height:16px;flex:none;opacity:.85}.nav .ct{margin-left:auto;font:500 11px 'IBM Plex Mono',monospace;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.1)}
 .nav.on .ct{background:var(--yellow)}
-.sec{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#9EA08C;padding:12px 10px 4px;text-transform:uppercase}
-.sidefoot{font-size:11.5px;color:#A9AB97;padding:10px;border-top:1px solid rgba(255,255,255,.08);line-height:1.6}
+.sec{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8391A7;padding:12px 10px 4px;text-transform:uppercase}
+.sidefoot{font-size:11.5px;color:#94A3B8;padding:10px;border-top:1px solid rgba(255,255,255,.08);line-height:1.6}
 /* main */
 .main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .top{height:58px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid var(--line);background:var(--paper)}
-.top h1{font:400 21px Newsreader,serif;margin:0;letter-spacing:-.01em}.crumb{color:var(--mute);font-size:12.5px}
+.top h1{font:400 21px 'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.01em}.crumb{color:var(--mute);font-size:12.5px}
 .search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;width:280px}
 .search input{border:0;outline:0;background:transparent;width:100%}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font:500 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(36,38,28,.08)}
-.btn.y{background:var(--yellow);border-color:var(--yellow2)}.btn.y:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ink)}
-.btn.d{background:var(--olive);color:#F3F3EA;border-color:var(--olive)}.btn.sm{padding:5px 10px;font-size:10.5px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font:600 13px Inter,system-ui,sans-serif;color:var(--ink);display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.btn.y{background:var(--olive2);border-color:var(--olive2);color:#fff}
+.btn.d{background:var(--olive);color:#F1F5F9;border-color:var(--olive)}.btn.sm{padding:5px 10px;font-size:12px}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .view{flex:1;overflow:auto;padding:20px 24px 40px}
 .grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g5{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.card h3{margin:0 0 2px;font:400 18px Newsreader,serif}.sub{color:var(--mute);font-size:12.5px}
+.card h3{margin:0 0 2px;font:400 18px 'Space Grotesk',Inter,sans-serif}.sub{color:var(--mute);font-size:12.5px}
 .lbl{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:7px}
 .lbl:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7}
-.kpi .v{font:400 32px Newsreader,serif;line-height:1.05;margin:6px 0 2px;letter-spacing:-.01em}.kpi .d{font-size:12px;color:var(--mute)}
+.kpi .v{font:400 32px 'Space Grotesk',Inter,sans-serif;line-height:1.05;margin:6px 0 2px;letter-spacing:-.01em}.kpi .d{font-size:12px;color:var(--mute)}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:99px;font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.05em;background:var(--paper2);color:var(--ink2);white-space:nowrap}
 .pill:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-.pill.auto{background:var(--yellow);color:var(--ink)}.pill.ok{background:var(--goodbg);color:var(--good)}.pill.bad{background:var(--warnbg);color:var(--warn)}.pill.dk{background:var(--olive);color:#F3F3EA}
+.pill.auto{background:var(--yellow);color:var(--ink)}.pill.ok{background:var(--goodbg);color:var(--good)}.pill.bad{background:var(--warnbg);color:var(--warn)}.pill.dk{background:var(--olive);color:#F1F5F9}
 .chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border-radius:7px;background:var(--paper2);font:12px 'IBM Plex Mono',monospace;color:var(--ink)}
-.chip.not{background:#F2EBE3}
+.chip.not{background:#FFF7ED}
 table{width:100%;border-collapse:collapse}th{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap}
-td{padding:9px 10px;border-bottom:1px solid #EDEDE4;vertical-align:middle}tr.row{cursor:pointer}tr.row:hover td{background:#F6F6EE}tr.sel td{background:#F3F1D8}
+td{padding:9px 10px;border-bottom:1px solid #E2E8F0;vertical-align:middle}tr.row{cursor:pointer}tr.row:hover td{background:#EEF1F5}tr.sel td{background:#E6FFFA}
 .bar{height:8px;border-radius:99px;background:var(--paper2);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--olive);transition:width .5s}
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .seg{display:inline-flex;background:var(--paper2);border-radius:99px;padding:3px}.seg b{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;padding:5px 11px;border-radius:99px;cursor:pointer;color:var(--ink2)}
 .seg b.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 select.in,input.in{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 9px}
 /* drawer */
-.drawer{position:fixed;top:0;right:0;width:560px;max-width:96vw;height:100vh;background:var(--card);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(36,38,28,.12);transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:20;display:flex;flex-direction:column}
+.drawer{position:fixed;top:0;right:0;width:560px;max-width:96vw;height:100vh;background:var(--card);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(15,23,42,.12);transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:20;display:flex;flex-direction:column}
 .drawer.open{transform:none}.dh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.db{padding:16px 20px;overflow:auto;flex:1}
 .x{margin-left:auto;border:0;background:var(--paper2);width:30px;height:30px;border-radius:50%}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;margin:6px 0 4px}.fields div span{display:block;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
 .run{margin-top:14px;border-radius:14px;background:var(--olive);padding:14px}
-.step{display:flex;justify-content:space-between;gap:10px;background:#F2F2E9;border-radius:9px;padding:9px 11px;margin-top:7px;opacity:0;transform:translateX(-6px);animation:tick .35s ease forwards;font-size:13px}
+.step{display:flex;justify-content:space-between;gap:10px;background:#E9ECF1;border-radius:9px;padding:9px 11px;margin-top:7px;opacity:0;transform:translateX(-6px);animation:tick .35s ease forwards;font-size:13px}
 .step em{font:normal 11.5px 'IBM Plex Mono',monospace;color:var(--mute)}
 @keyframes tick{to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .verdict{margin-top:9px;border-radius:10px;padding:11px 12px;font-weight:500;opacity:0;animation:tick .4s ease forwards}
@@ -71,64 +71,64 @@ select.in,input.in{border:1px solid var(--line);background:var(--card);border-ra
 .kbd{display:inline-block;font:500 10px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;line-height:16px;background:var(--card);color:var(--ink2);min-width:18px;text-align:center}
 .btn .kbd{background:transparent;border-color:rgba(0,0,0,.18)}
 .keys{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink3)}
-tr.row.kb td{background:#FBF6D9}tr.row.kb td:first-child{box-shadow:inset 3px 0 0 var(--yellow2)}
+tr.row.kb td{background:#ECFDF9}tr.row.kb td:first-child{box-shadow:inset 3px 0 0 var(--yellow2)}
 .actbar{position:sticky;top:-16px;z-index:2;background:var(--card);margin:-16px -20px 14px;padding:12px 20px 12px;border-bottom:1px solid var(--line)}
 .path{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:8px}.path .hop{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;border-radius:10px;background:var(--paper2)}
 .path .hop.end{background:var(--goodbg)}.path .hop small{font:10px 'IBM Plex Mono',monospace;color:var(--ink3)}.path .arr{color:var(--ink3);font-size:12px;display:flex;flex-direction:column;align-items:center}
 .path .arr small{font:9.5px 'IBM Plex Mono',monospace}
 .board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}
 .lane{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);transition:background .4s}.lane.hit{animation:hit .7s}
-.lane .c{font:400 26px 'Newsreader',Georgia,serif;line-height:1;margin-top:6px}.lane .q{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;min-height:8px}.lane .q i{width:7px;height:7px;border-radius:2px;background:var(--olive3);animation:fadein .3s}
-.lane.disp{background:#F1F1E7}.lane.disp .q i{background:#B9BAA6}
+.lane .c{font:400 26px 'Space Grotesk',Inter,sans-serif;line-height:1;margin-top:6px}.lane .q{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;min-height:8px}.lane .q i{width:7px;height:7px;border-radius:2px;background:var(--olive3);animation:fadein .3s}
+.lane.disp{background:#E7EBF0}.lane.disp .q i{background:#A3B0C2}
 @keyframes hit{0%{background:var(--yellow)}100%{background:var(--card)}}
-.pal{position:fixed;inset:0;background:rgba(36,38,28,.35);z-index:60;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;backdrop-filter:blur(2px)}
+.pal{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:60;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;backdrop-filter:blur(2px)}
 .pal.open{display:flex}.pal .box{width:620px;max-width:92vw;background:var(--card);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden;animation:fadein .15s}
 .pal input{width:100%;border:0;outline:0;padding:16px 18px;font-size:16px;border-bottom:1px solid var(--line);background:transparent}
-.pal .r{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;font-size:13.5px}.pal .r.on{background:#FBF6D9}.pal .r small{margin-left:auto;color:var(--ink3);font:10.5px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.pal .r{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;font-size:13.5px}.pal .r.on{background:#ECFDF9}.pal .r small{margin-left:auto;color:var(--ink3);font:10.5px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
 .pal .grp{padding:8px 18px 2px;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--ink3)}
-.timer{font:500 12px 'IBM Plex Mono',monospace;color:#C9CBB6}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--olive);color:#F3F3EA;border-radius:99px;padding:9px 16px;font-size:13px;z-index:40;animation:fadein .3s}
-.feed .it{display:grid;grid-template-columns:62px 98px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #EDEDE4;animation:fadein .35s ease both;font-size:13px}
-.big{font:400 44px Newsreader,serif;line-height:1}.muted{color:var(--mute)}.right{text-align:right}
-.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs b{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.05em;cursor:pointer;background:var(--card)}.tabs b.on{background:var(--olive);color:#F3F3EA;border-color:var(--olive)}
-pre.code{background:#2C2E22;color:#E8E9DA;border-radius:12px;padding:14px;font:12px/1.55 'IBM Plex Mono',monospace;overflow:auto;max-height:440px;margin:0}
-.tip{position:fixed;pointer-events:none;background:var(--olive);color:#F3F3EA;padding:6px 10px;border-radius:8px;font-size:12px;z-index:50;display:none}
+.timer{font:500 12px 'IBM Plex Mono',monospace;color:#BFD3EA}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--olive);color:#F1F5F9;border-radius:99px;padding:9px 16px;font-size:13px;z-index:40;animation:fadein .3s}
+.feed .it{display:grid;grid-template-columns:62px 98px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #E2E8F0;animation:fadein .35s ease both;font-size:13px}
+.big{font:400 44px 'Space Grotesk',Inter,sans-serif;line-height:1}.muted{color:var(--mute)}.right{text-align:right}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs b{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.05em;cursor:pointer;background:var(--card)}.tabs b.on{background:var(--olive);color:#F1F5F9;border-color:var(--olive)}
+pre.code{background:#1E2632;color:#DAE0E8;border-radius:12px;padding:14px;font:12px/1.55 'IBM Plex Mono',monospace;overflow:auto;max-height:440px;margin:0}
+.tip{position:fixed;pointer-events:none;background:var(--olive);color:#F1F5F9;padding:6px 10px;border-radius:8px;font-size:12px;z-index:50;display:none}
 .empty{padding:40px;text-align:center;color:var(--mute)}
-.team-list{max-height:calc(100vh - 140px);overflow:auto}.team-list .t{padding:9px 10px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.team-list .t:hover{background:var(--paper2)}.team-list .t.on{background:var(--olive);color:#F3F3EA}
-.rule{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#FFFFFB;animation:fadein .3s ease both}
+.team-list{max-height:calc(100vh - 140px);overflow:auto}.team-list .t{padding:9px 10px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.team-list .t:hover{background:var(--paper2)}.team-list .t.on{background:var(--olive);color:#F1F5F9}
+.rule{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#FFFFFF;animation:fadein .3s ease both}
 .rule .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 input[type=range]{width:100%;accent-color:var(--olive)}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.info{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--paper2);color:var(--mute);font:italic 600 10.5px Newsreader,serif;vertical-align:2px;margin-left:6px;cursor:help}
-.info:hover{background:var(--olive);color:#F3F3EA}
+.info{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--paper2);color:var(--mute);font:600 10.5px 'Space Grotesk',Inter,sans-serif;vertical-align:2px;margin-left:6px;cursor:help}
+.info:hover{background:var(--olive);color:#F1F5F9}
 @media (max-width:1120px){.app{grid-template-columns:64px 1fr}.side{padding:14px 8px;align-items:center}.brand b,.ws,.sec,.sidefoot,.nav .nl,.nav .ct{display:none}
  .nav{justify-content:center;padding:10px;width:44px}.brand{padding:4px 0 14px}.grid[style*="grid-template-columns"]{grid-template-columns:1fr !important}.g2,.g3{grid-template-columns:1fr}
  .search{width:190px}.top{padding:0 14px;gap:8px}.view{padding:16px}}
 @media (max-width:760px){.g5,.g4{grid-template-columns:1fr 1fr}.search{display:none}.drawer{width:100vw}.fields{grid-template-columns:1fr 1fr}}
 .screen{position:fixed;inset:0;overflow:auto;background:var(--paper);z-index:30}
-#gate{display:grid;grid-template-columns:1.15fr 1fr}.gate-l{padding:48px 56px;display:flex;flex-direction:column;gap:22px;background:linear-gradient(180deg,#F8F8F1,#F1F1E6)}
+#gate{display:grid;grid-template-columns:1.15fr 1fr}.gate-l{padding:48px 56px;display:flex;flex-direction:column;gap:22px;background:linear-gradient(180deg,#F4F6FA,#E6EAF0)}
 .gate-r{display:grid;place-items:center;padding:24px;background:var(--olive)}.gcard{background:var(--card);border-radius:18px;padding:26px;width:min(400px,92%);box-shadow:0 30px 70px rgba(0,0,0,.25)}
-.hero{font:300 46px/1.08 Newsreader,serif;letter-spacing:-.02em;color:var(--ink)}.hero em{font-style:italic;background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.hero{font:600 44px/1.08 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}.hero em{font-style:normal;color:var(--olive2)}
 .gi{width:100%;margin:6px 0;padding:11px 12px;font-size:14px}.wide{width:100%;justify-content:center;padding:11px}.gerr{color:var(--warn);font-size:13px;min-height:18px;margin-top:6px}
 .gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gstats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
-.gstats b{display:block;font:400 30px Newsreader,serif}.gstats span{font-size:12px;color:var(--mute)}
+.gstats b{display:block;font:400 30px 'Space Grotesk',Inter,sans-serif}.gstats span{font-size:12px;color:var(--mute)}
 .gtix{position:relative;flex:1;min-height:220px}.gt{position:absolute;left:0;right:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:13px;animation:slide 7s linear infinite;opacity:0}
 @keyframes slide{0%{transform:translateY(200px);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(-20px);opacity:0}}
 .rc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:10px;min-height:250px}
-.rc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(36,38,28,.12)}.rc .ic{width:46px;height:46px;border-radius:12px;background:var(--olive);display:grid;place-items:center}
-.rc .t{font:400 26px Newsreader,serif}.rc .d{color:var(--ink2)}.rc .go{margin-top:auto}
-.me{margin-top:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12.5px}.me b{display:block;color:#F3F3EA;font-weight:500}.me a{color:#C9CBB6;cursor:pointer;text-decoration:underline;margin-right:10px;font-size:11.5px}
+.rc:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(15,23,42,.12)}.rc .ic{width:46px;height:46px;border-radius:12px;background:var(--olive);display:grid;place-items:center}
+.rc .t{font:400 26px 'Space Grotesk',Inter,sans-serif}.rc .d{color:var(--ink2)}.rc .go{margin-top:auto}
+.me{margin-top:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12.5px}.me b{display:block;color:#F1F5F9;font-weight:500}.me a{color:#BFD3EA;cursor:pointer;text-decoration:underline;margin-right:10px;font-size:11.5px}
 .dots{display:flex;gap:6px}.dots i{width:22px;height:6px;border-radius:99px;background:var(--paper2)}.dots i.ok{background:var(--good)}.dots i.no{background:var(--warn)}.dots i.cur{background:var(--olive)}
 .tc{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;transition:all .15s;width:100%}
-.tc:hover{border-color:var(--olive);transform:translateY(-2px)}.tc .n{font:500 15px 'IBM Plex Mono',monospace}.tc.best{border-color:var(--yellow2);background:#FFFCE6}
+.tc:hover{border-color:var(--olive);transform:translateY(-2px)}.tc .n{font:500 15px 'IBM Plex Mono',monospace}.tc.best{border-color:var(--yellow2);background:#F0FDFA}
 .tc.right{border-color:var(--good);background:var(--goodbg)}.tc.wrong{border-color:var(--warn);background:var(--warnbg)}.tc[disabled]{cursor:default;transform:none;color:inherit;opacity:1}
-.reveal{animation:fadein .35s ease both}.huge{font:300 64px/1 Newsreader,serif;letter-spacing:-.02em}
+.reveal{animation:fadein .35s ease both}.huge{font:600 60px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}
 @media (max-width:1120px){#gate{grid-template-columns:1fr}.gate-l{padding:28px}.hero{font-size:34px}.me{display:none}}
 </style></head>
 <body>
 <div id="gate" class="screen" style="display:none">
-  <div class="gate-l"><div class="brand"><svg width="30" height="30" viewBox="0 0 26 26"><circle cx="11" cy="11" r="8" fill="none" stroke="#3A3D2D" stroke-width="2.2"/><circle cx="11" cy="11" r="3.2" fill="#EFDB55"/><path d="M17 17l6 6" stroke="#3A3D2D" stroke-width="2.4" stroke-linecap="round"/></svg><b style="color:var(--ink)">ProcessLens</b></div>
-    <div class="hero">Your desk already knows<br>how work <em>should</em> flow.</div>
+  <div class="gate-l"><div class="brand"><svg width="30" height="30" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" rx="7" fill="#13294B"/><path d="M7 18 L13 8 L19 15" fill="none" stroke="#14B8A6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.4" fill="#FFFFFF"/><circle cx="13" cy="8" r="2.4" fill="#FFFFFF"/><circle cx="19" cy="15" r="2.4" fill="#14B8A6"/></svg><b style="color:var(--ink)">ProcessLens</b></div>
+    <div class="hero">Route every ticket to<br>the team that <em>fixes it</em>.</div>
     <div class="gstats" id="gstats"></div>
     <div class="gtix" id="gtix"></div></div>
   <div class="gate-r"><div class="gcard">
@@ -145,7 +145,7 @@ input[type=range]{width:100%;accent-color:var(--olive)}
   <div class="grid g3" id="rcards"></div></div></div>
 <div class="app" id="appwrap" style="display:none">
   <aside class="side">
-    <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="11" cy="11" r="8" fill="none" stroke="#FFF29A" stroke-width="2.2"/><circle cx="11" cy="11" r="3.2" fill="#FFF29A"/><path d="M17 17l6 6" stroke="#E9EADF" stroke-width="2.4" stroke-linecap="round"/></svg><b>ProcessLens</b></div>
+    <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26"><rect x="1" y="1" width="24" height="24" rx="7" fill="#1D4ED8"/><path d="M7 18 L13 8 L19 15" fill="none" stroke="#99F6E4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="18" r="2.4" fill="#FFFFFF"/><circle cx="13" cy="8" r="2.4" fill="#FFFFFF"/><circle cx="19" cy="15" r="2.4" fill="#99F6E4"/></svg><b>ProcessLens</b></div>
     <div class="ws"><b>Rabobank Group ICT</b>IT service desk · public BPI 2014 log</div>
     <div class="nav" data-v="mission">ICON_target Your mission</div>
     <div class="nav" data-v="team">ICON_people Team results <span class="ct" id="ct-team"></span></div>
@@ -185,7 +185,7 @@ const S = { view: 'overview', target: store.get('target', 0.90), filt: { q: '', 
   sel: null, decisions: store.get('decisions', {}), approvals: store.get('approvals', {}), team: null, sys: 'servicenow', flowSel: null,
   roi: store.get('roi', { volume: 6900, minutes: 15, rate: 45, avoid: 25, dispatch: 2, fix: 30 }) };
 const LEAF = D.leaves, TEAMS = D.teams;
-const TCOL = t => { if (!t || /other/i.test(t)) return '#8C8E7C'; let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 997; return `hsl(${h % 360} ${28 + h % 18}% ${36 + h % 12}%)` };
+const TCOL = t => { if (!t || /other/i.test(t)) return '#64748B'; let h = 7; for (const c of t) h = (h * 31 + c.charCodeAt(0)) % 997; return `hsl(${h % 360} ${28 + h % 18}% ${36 + h % 12}%)` };
 const tshort = t => /\d/.test(t || '') ? String(+String(t).replace(/\D/g, '')).padStart(2, '0') : 'OT';
 const tb = (t, label = true) => `<span class="tm" title="${esc(t)}"><i style="background:${TCOL(t)}">${tshort(t)}</i>${label ? esc(t) : ''}</span>`;
 const meter = t => `<div class="meter" title="confidence ${t.conf.toFixed(2)} · routes alone at ${OP.th.toFixed(2)}"><i style="width:${Math.min(100, t.conf * 100)}%;background:${isAuto(t) ? 'var(--yellow2)' : 'var(--olive3)'}"></i><b style="left:${Math.min(99, OP.th * 100)}%"></b></div>`;
@@ -254,7 +254,7 @@ var chrome = function chrome_() {
 function render() { OP = operating(S.target); chrome(); const v = $('#view'); v.scrollTop = 0; v.innerHTML = VIEWS[S.view](); (AFTER[S.view] || (() => {}))(); tips(); }
 
 // ------------------------------------------------------------------ small charts
-function spark(vals, w = 120, h = 34, color = '#3A3D2D') {
+function spark(vals, w = 120, h = 34, color = '#13294B') {
   const mx = Math.max(...vals), mn = Math.min(...vals), xs = (i) => i * (w - 4) / (vals.length - 1) + 2, ys = v => h - 3 - (v - mn) / (mx - mn || 1) * (h - 6);
   return `<svg width="${w}" height="${h}"><path d="${vals.map((v, i) => (i ? 'L' : 'M') + xs(i).toFixed(1) + ' ' + ys(v).toFixed(1)).join(' ')}" fill="none" stroke="${color}" stroke-width="1.6"/></svg>`;
 }
@@ -271,7 +271,7 @@ VIEWS.overview = () => {
   const latest = D.inbox.slice(-7).reverse();
   return `<div class="grid g5">
     ${[['Incidents', num(T.incidents), spark(wk.map(w => w[1])), 'weekly volume'],
-       ['Wrong first team', pct(handoff), spark(wk.map(w => w[2] / w[1]), 120, 34, '#A8622F'), 'first team didn\'t resolve it'],
+       ['Wrong first team', pct(handoff), spark(wk.map(w => w[2] / w[1]), 120, 34, '#C2410C'), 'first team didn\'t resolve it'],
        ['Right team', pct(OP.top1, 1), '', 'first suggestion'],
        ['In top three', pct(OP.top3, 1), '', 'for a dispatcher'],
        ['Routed with no person', pct(OP.cov, 1), '', `at ${pct(S.target)} accuracy`]]
@@ -279,15 +279,15 @@ VIEWS.overview = () => {
   </div>
   <div class="grid" style="grid-template-columns:1.55fr 1fr;margin-top:14px">
     <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><h3>Tickets and handoffs, week by week <i class="info" data-tip="Every incident opened, and those whose first team did not resolve them">i</i></h3></div>
-      <div class="legend"><span><i style="background:#C9CBB6"></i>tickets</span><span><i style="background:#A8622F"></i>started in the wrong team</span></div></div>
+      <div class="legend"><span><i style="background:#BFD3EA"></i>tickets</span><span><i style="background:#C2410C"></i>started in the wrong team</span></div></div>
       <div id="wkchart" style="margin-top:10px"></div></div>
     <div class="card"><h3>Where handoffs happen <i class="info" data-tip="Most common first team → resolving team, when they differ">i</i></h3>
-      ${flows.map(([a, b, n]) => `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #EDEDE4"><span class="chip">${a}</span>→<span class="chip">${b}</span><span class="serif" style="margin-left:auto;font-size:17px">${num(n)}</span></div>`).join('')}
+      ${flows.map(([a, b, n]) => `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #E2E8F0"><span class="chip">${a}</span>→<span class="chip">${b}</span><span class="serif" style="margin-left:auto;font-size:17px">${num(n)}</span></div>`).join('')}
       <button class="btn sm" style="margin-top:12px" onclick="go('map')">Open the process map</button></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card"><div style="display:flex;justify-content:space-between"><div><h3>Latest decisions <i class="info" data-tip="The newest tickets in the inbox, as ProcessLens would handle them">i</i></h3></div><button class="btn sm" onclick="go('inbox')">Inbox</button></div>
-      ${latest.map(t => { const L = LEAF[t.leaf], a = isAuto(t); return `<div class="row" style="display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EDEDE4;cursor:pointer" onclick="openTicket('${t.id}')">
+      ${latest.map(t => { const L = LEAF[t.leaf], a = isAuto(t); return `<div class="row" style="display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #E2E8F0;cursor:pointer" onclick="openTicket('${t.id}')">
         <span class="mono" style="font-size:12px">${t.id}</span><span>${esc(t.ci_subtype)} <span class="muted">· ${esc(t.service)}</span></span>${a ? `<span class="pill auto">auto → ${L.top[0][0]}</span>` : `<span class="pill">suggest ${L.top.length}</span>`}</div>` }).join('')}</div>
     <div class="card"><h3>Playbook health <i class="info" data-tip="What still needs a person's decision">i</i></h3>
       <div class="grid g3" style="margin-top:10px">
@@ -302,11 +302,11 @@ AFTER.overview = () => {
   const wk = D.weeks.filter(w => w[0] >= '2013-10-28' && w[0] <= '2014-03-24'), W = $('#wkchart').clientWidth || 700, H = 230, mx = Math.max(...wk.map(w => w[1]));
   const bw = (W - 40) / wk.length;
   let s = `<svg width="${W}" height="${H}">`;
-  for (let g = 0; g <= 4; g++) { const y = H - 26 - g * (H - 40) / 4; s += `<line x1="34" x2="${W}" y1="${y}" y2="${y}" stroke="#EDEDE4"/><text x="0" y="${y + 4}" class="mono" font-size="10" fill="#8A8C7C">${Math.round(mx * g / 4)}</text>`; }
+  for (let g = 0; g <= 4; g++) { const y = H - 26 - g * (H - 40) / 4; s += `<line x1="34" x2="${W}" y1="${y}" y2="${y}" stroke="#E2E8F0"/><text x="0" y="${y + 4}" class="mono" font-size="10" fill="#64748B">${Math.round(mx * g / 4)}</text>`; }
   wk.forEach((w, i) => { const x = 38 + i * bw, h1 = (w[1] / mx) * (H - 40), h2 = (w[2] / mx) * (H - 40);
-    s += `<rect x="${x}" y="${H - 26 - h1}" width="${bw - 4}" height="${h1}" rx="3" fill="#D5D6C6"><animate attributeName="height" from="0" to="${h1}" dur=".6s"/><animate attributeName="y" from="${H - 26}" to="${H - 26 - h1}" dur=".6s"/></rect>
-      <rect x="${x}" y="${H - 26 - h2}" width="${bw - 4}" height="${h2}" rx="3" fill="#A8622F" opacity=".85"><animate attributeName="height" from="0" to="${h2}" dur=".8s"/><animate attributeName="y" from="${H - 26}" to="${H - 26 - h2}" dur=".8s"/></rect>`;
-    if (i % 4 === 0) s += `<text x="${x}" y="${H - 8}" font-size="10" class="mono" fill="#8A8C7C">${w[0].slice(5)}</text>`;
+    s += `<rect x="${x}" y="${H - 26 - h1}" width="${bw - 4}" height="${h1}" rx="3" fill="#C1CBDA"><animate attributeName="height" from="0" to="${h1}" dur=".6s"/><animate attributeName="y" from="${H - 26}" to="${H - 26 - h1}" dur=".6s"/></rect>
+      <rect x="${x}" y="${H - 26 - h2}" width="${bw - 4}" height="${h2}" rx="3" fill="#C2410C" opacity=".85"><animate attributeName="height" from="0" to="${h2}" dur=".8s"/><animate attributeName="y" from="${H - 26}" to="${H - 26 - h2}" dur=".8s"/></rect>`;
+    if (i % 4 === 0) s += `<text x="${x}" y="${H - 8}" font-size="10" class="mono" fill="#64748B">${w[0].slice(5)}</text>`;
     s += `<rect x="${x}" y="10" width="${bw}" height="${H - 36}" fill="transparent" data-tip="Week of ${w[0]}: ${num(w[1])} tickets, ${num(w[2])} started in the wrong team (${pct(w[2] / w[1])})"/>`; });
   $('#wkchart').innerHTML = s + '</svg>'; tips();
 };
@@ -352,9 +352,9 @@ function openTicket(id) {
   const steps = [['Read past tickets like this one', num(L.n)], ['Matched a learned rule', `${L.top[0][1]} of ${L.n} → ${L.top[0][0]}`], ['Checked confidence', `${t.conf.toFixed(2)} vs ${OP.th.toFixed(2)}`]];
   const rates = Object.entries(L.rates).filter(([k, v]) => v >= .05).map(([k, v]) => `<span class="chip">${pct(v)} ${STEP_NAMES[k]}</span>`).join('');
   $('#db').innerHTML = `<div class="actbar" id="act"></div><div class="fields">${F.map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join('')}</div>
-    <div class="run"><div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#C9CBB6">PLAYBOOK RUN</div>
+    <div class="run"><div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#BFD3EA">PLAYBOOK RUN</div>
       ${steps.map((s, i) => `<div class="step" style="animation-delay:${.15 + i * .35}s"><span>${s[0]}</span><em>${esc(s[1])} ✓</em></div>`).join('')}
-      <div class="verdict" style="animation-delay:${.15 + steps.length * .35}s;background:${a ? 'var(--yellow)' : '#E4E4D8'}">${a ? `Route to <b>${L.top[0][0]}</b> automatically` : 'Not sure enough to route alone. <b>A dispatcher picks from three teams.</b>'}</div></div>
+      <div class="verdict" style="animation-delay:${.15 + steps.length * .35}s;background:${a ? 'var(--yellow)' : '#D5DCE6'}">${a ? `Route to <b>${L.top[0][0]}</b> automatically` : 'Not sure enough to route alone. <b>A dispatcher picks from three teams.</b>'}</div></div>
     <div class="lbl" style="margin-top:16px">Who resolved the ${num(L.n)} past tickets under this rule</div>
     ${L.top.map(([tm, n], i) => `<div style="display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;margin:7px 0">${tb(tm)}<div class="bar"><i style="width:${n / L.n * 100}%;background:${TCOL(tm)}"></i></div><span class="serif right" style="font-size:16px">${pct(n / L.n)}</span></div>`).join('')}
     <div class="lbl" style="margin-top:12px">Rule</div><div style="margin-top:4px">${condHTML(L.cond)}</div>
@@ -417,7 +417,7 @@ VIEWS.replay = () => `<div class="grid" style="grid-template-columns:300px 1fr">
     <div style="display:flex;gap:8px;margin-top:12px"><button class="btn y" id="rgo">Restart</button><button class="btn" id="rstop">Pause</button></div>
     <div class="grid g2" style="margin-top:16px" id="rstats"></div></div>
   <div style="display:grid;gap:14px;align-content:start">
-    <div class="card" style="padding:0"><div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center"><h3>Where tickets go</h3><span class="legend"><span><i style="background:var(--olive3)"></i>routed alone</span><span><i style="background:#B9BAA6"></i>waiting for a dispatcher</span></span></div>
+    <div class="card" style="padding:0"><div style="padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center"><h3>Where tickets go</h3><span class="legend"><span><i style="background:var(--olive3)"></i>routed alone</span><span><i style="background:#A3B0C2"></i>waiting for a dispatcher</span></span></div>
       <div class="board" id="rboard"></div></div>
     <div class="card" style="padding:0"><div style="padding:12px 16px;border-bottom:1px solid var(--line)"><h3>Arriving</h3></div>
       <div class="feed" id="rfeed" style="max-height:calc(100vh - 470px);min-height:200px;overflow:auto"></div></div></div></div>`;
@@ -494,7 +494,7 @@ var approve = function approve_(leaf, team, status) { S.approvals[leaf] = { leaf
 
 // ---- process map (sankey)
 VIEWS.map = () => `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><h3>First team → resolving team, ${num(D.totals.incidents)} incidents <i class="info" data-tip="Grey: the first team resolved it. Amber: the ticket was handed on. Hover for counts; click a band for its tickets.">i</i></h3></div>
-  <div class="legend"><span><i style="background:#BFC1AE"></i>resolved by first team</span><span><i style="background:#D89A63"></i>handed on</span></div></div>
+  <div class="legend"><span><i style="background:#A8B4C6"></i>resolved by first team</span><span><i style="background:#FB923C"></i>handed on</span></div></div>
   <div id="sankey" style="margin-top:12px"></div></div><div id="flowlist" style="margin-top:14px"></div>`;
 AFTER.map = () => {
   const F = D.flow, L = F.firsts, R = F.ends, W = $('#sankey').clientWidth || 900, nw = 14, pad = 10, MIN = 26;
@@ -511,12 +511,12 @@ AFTER.map = () => {
   let s = `<svg width="${W}" height="${H}">`;
   links.sort((a, b) => L.indexOf(a[0]) - L.indexOf(b[0]) || R.indexOf(a[1]) - R.indexOf(b[1])).forEach(([a, b, n], i) => {
     const h = n * scale, ya = oL[a] + h / 2, yb = oR[b] + h / 2; oL[a] += h; oR[b] += h;
-    const same = a === b, c = same ? '#BFC1AE' : '#D89A63';
+    const same = a === b, c = same ? '#A8B4C6' : '#FB923C';
     s += `<path d="M${x0 + nw},${ya} C${(x0 + x1) / 2},${ya} ${(x0 + x1) / 2},${yb} ${x1},${yb}" stroke="${c}" stroke-width="${Math.max(1, h)}" fill="none" opacity=".55" class="lk" data-a="${a}" data-b="${b}" data-n="${n}"
       data-tip="${a} → ${b}: ${num(n)} tickets (${pct(n / sumL[a])} of those starting at ${a})" style="cursor:pointer;transition:opacity .15s"><animate attributeName="stroke-dasharray" from="0,2400" to="2400,0" dur="1.1s" begin="${i * .008}s" fill="freeze"/></path>`; });
-  const lab = (x, yy, n, tot, anchor) => `<text x="${x}" y="${yy + 4}" text-anchor="${anchor}" font-size="12" font-family="IBM Plex Mono, monospace">${n}</text><text x="${x}" y="${yy + 17}" text-anchor="${anchor}" font-size="10.5" fill="#8A8C7C" font-family="IBM Plex Mono, monospace">${num(tot)}</text>`;
-  L.forEach(n => { const h = hN(sumL[n]); s += `<rect x="${x0}" y="${yL[n]}" width="${nw}" height="${h}" fill="#3A3D2D" rx="3"/>` + lab(x0 - 10, yL[n] + h / 2 - 5, n, sumL[n], 'end'); });
-  R.forEach(n => { const h = hN(sumR[n]); s += `<rect x="${x1}" y="${yR[n]}" width="${nw}" height="${h}" fill="#3A3D2D" rx="3"/>` + lab(x1 + nw + 10, yR[n] + h / 2 - 5, n, sumR[n], 'start'); });
+  const lab = (x, yy, n, tot, anchor) => `<text x="${x}" y="${yy + 4}" text-anchor="${anchor}" font-size="12" font-family="IBM Plex Mono, monospace">${n}</text><text x="${x}" y="${yy + 17}" text-anchor="${anchor}" font-size="10.5" fill="#64748B" font-family="IBM Plex Mono, monospace">${num(tot)}</text>`;
+  L.forEach(n => { const h = hN(sumL[n]); s += `<rect x="${x0}" y="${yL[n]}" width="${nw}" height="${h}" fill="#13294B" rx="3"/>` + lab(x0 - 10, yL[n] + h / 2 - 5, n, sumL[n], 'end'); });
+  R.forEach(n => { const h = hN(sumR[n]); s += `<rect x="${x1}" y="${yR[n]}" width="${nw}" height="${h}" fill="#13294B" rx="3"/>` + lab(x1 + nw + 10, yR[n] + h / 2 - 5, n, sumR[n], 'start'); });
   $('#sankey').innerHTML = s + '</svg>' + `<div class="sub" style="margin-top:6px">Hidden: ${num(hidden)} tickets among smaller teams</div>`; tips();
   document.querySelectorAll('.lk').forEach(p => { p.onmouseenter = () => document.querySelectorAll('.lk').forEach(q => q.style.opacity = q === p ? .95 : .12);
     p.onmouseleave = () => document.querySelectorAll('.lk').forEach(q => q.style.opacity = .55); p.onclick = () => flowList(p.dataset.a, p.dataset.b, +p.dataset.n); });
@@ -557,12 +557,12 @@ AFTER.automation = () => {
   const pts = []; let n = 0, ok = 0, k = 0; while (k < ORDER.length) { const v = D.arrays[ORDER[k]][0]; while (k < ORDER.length && D.arrays[ORDER[k]][0] === v) { const a = D.arrays[ORDER[k]]; n++; ok += a[1] === a[2]; k++; } pts.push([n / ORDER.length, ok / n]); }
   const W = $('#curve').clientWidth || 600, H = 260, X = x => 40 + x * (W - 50), Y = y => H - 26 - (y - .4) / .6 * (H - 40);
   let s = `<svg width="${W}" height="${H}">`;
-  [.4, .6, .8, 1].forEach(g => s += `<line x1="40" x2="${W - 10}" y1="${Y(g)}" y2="${Y(g)}" stroke="#EDEDE4"/><text x="4" y="${Y(g) + 4}" font-size="10" fill="#8A8C7C" font-family="IBM Plex Mono, monospace">${pct(g)}</text>`);
-  [0, .25, .5, .75, 1].forEach(g => s += `<text x="${X(g)}" text-anchor="${g === 0 ? 'start' : g === 1 ? 'end' : 'middle'}" y="${H - 6}" font-size="10" fill="#8A8C7C" font-family="IBM Plex Mono, monospace">${pct(g)}</text>`);
-  s += `<path d="M${X(0)},${Y(.4)} ${pts.map(p => `L${X(p[0]).toFixed(1)},${Y(Math.max(.4, p[1])).toFixed(1)}`).join(' ')} L${X(1)},${Y(.4)} Z" fill="#EEEEE3"/>`;
-  s += `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(Math.max(.4, p[1])).toFixed(1)}`).join(' ')}" fill="none" stroke="#3A3D2D" stroke-width="2"/>`;
-  s += `<line x1="40" x2="${W - 10}" y1="${Y(S.target)}" y2="${Y(S.target)}" stroke="#EFDB55" stroke-dasharray="4 4"/>`;
-  if (OP.acc != null) s += `<circle cx="${X(OP.cov)}" cy="${Y(OP.acc)}" r="7" fill="#FFF29A" stroke="#24261C" stroke-width="1.5"/><text x="${X(OP.cov) + 12}" y="${Y(OP.acc) - 8}" font-size="11" font-family="IBM Plex Mono, monospace">${pct(OP.cov, 1)} routed alone</text>`;
+  [.4, .6, .8, 1].forEach(g => s += `<line x1="40" x2="${W - 10}" y1="${Y(g)}" y2="${Y(g)}" stroke="#E2E8F0"/><text x="4" y="${Y(g) + 4}" font-size="10" fill="#64748B" font-family="IBM Plex Mono, monospace">${pct(g)}</text>`);
+  [0, .25, .5, .75, 1].forEach(g => s += `<text x="${X(g)}" text-anchor="${g === 0 ? 'start' : g === 1 ? 'end' : 'middle'}" y="${H - 6}" font-size="10" fill="#64748B" font-family="IBM Plex Mono, monospace">${pct(g)}</text>`);
+  s += `<path d="M${X(0)},${Y(.4)} ${pts.map(p => `L${X(p[0]).toFixed(1)},${Y(Math.max(.4, p[1])).toFixed(1)}`).join(' ')} L${X(1)},${Y(.4)} Z" fill="#E2E7EE"/>`;
+  s += `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(Math.max(.4, p[1])).toFixed(1)}`).join(' ')}" fill="none" stroke="#13294B" stroke-width="2"/>`;
+  s += `<line x1="40" x2="${W - 10}" y1="${Y(S.target)}" y2="${Y(S.target)}" stroke="#14B8A6" stroke-dasharray="4 4"/>`;
+  if (OP.acc != null) s += `<circle cx="${X(OP.cov)}" cy="${Y(OP.acc)}" r="7" fill="#99F6E4" stroke="#0F172A" stroke-width="1.5"/><text x="${X(OP.cov) + 12}" y="${Y(OP.acc) - 8}" font-size="11" font-family="IBM Plex Mono, monospace">${pct(OP.cov, 1)} routed alone</text>`;
   $('#curve').innerHTML = s + '</svg>';
 };
 
@@ -576,7 +576,7 @@ VIEWS.changes = () => {
       </div>` }).join('')}</div>
   <div class="card" style="margin-top:14px"><h3>Relearning keeps routing current <i class="info" data-tip="Routing accuracy in each test month: rules learned once vs relearned before the month on everything seen so far">i</i></h3>
     <div style="display:flex;gap:40px;margin-top:14px;align-items:flex-end">${mo.map(m => `<div><div style="display:flex;gap:8px;align-items:flex-end;height:180px">
-      ${[['learned once', m.frozen, '#C9CBB6'], ['relearned', m.relearned, '#3A3D2D']].map(([l, v, c]) => `<div style="text-align:center"><div class="serif" style="font-size:15px">${pct(v, 1)}</div><div style="width:64px;height:${v * 300}px;background:${c};border-radius:8px 8px 0 0;animation:fadein .6s"></div></div>`).join('')}</div>
+      ${[['learned once', m.frozen, '#BFD3EA'], ['relearned', m.relearned, '#13294B']].map(([l, v, c]) => `<div style="text-align:center"><div class="serif" style="font-size:15px">${pct(v, 1)}</div><div style="width:64px;height:${v * 300}px;background:${c};border-radius:8px 8px 0 0;animation:fadein .6s"></div></div>`).join('')}</div>
       <div class="mono muted" style="margin-top:6px;font-size:11.5px">${m.month} · ${num(m.tickets)} tickets</div></div>`).join('')}
     <div><div class="big">+${mo.length > 1 ? (100 * (mo[1].relearned - mo[1].frozen)).toFixed(1) : '–'}</div><div class="sub">points from relearning, six weeks in</div></div></div></div>`;
 };
@@ -602,7 +602,7 @@ VIEWS.integrations = () => {
   const body = rules.length ? JSON.stringify(payload(S.sys, rules), null, 2) : '';
   return `<div class="grid" style="grid-template-columns:1fr 1.5fr">
   <div class="card"><h3>Approved rules <i class="info" data-tip="Only rules a person approved in Playbooks are exported.">i</i></h3>
-    ${rules.length ? rules.map(x => `<div style="padding:9px 0;border-bottom:1px solid #EDEDE4"><span class="pill dk">${x.team}</span> <span class="sub">${x.r.past_agree}/${x.r.past} past · ${x.r.later_right}/${x.r.later} later</span><div style="margin-top:4px">${condHTML(x.L.cond)}</div></div>`).join('')
+    ${rules.length ? rules.map(x => `<div style="padding:9px 0;border-bottom:1px solid #E2E8F0"><span class="pill dk">${x.team}</span> <span class="sub">${x.r.past_agree}/${x.r.past} past · ${x.r.later_right}/${x.r.later} later</span><div style="margin-top:4px">${condHTML(x.L.cond)}</div></div>`).join('')
       : `<div class="empty">No approved rules yet.<br><br><button class="btn y" onclick="go('playbooks')">Review playbooks</button> <button class="btn" onclick="sampleApprove()">Approve the three strongest</button></div>`}</div>
   <div class="card"><div class="tabs">${[['servicenow', 'ServiceNow'], ['zendesk', 'Zendesk'], ['json', 'Webhook JSON']].map(([k, l]) => `<b class="${S.sys === k ? 'on' : ''}" onclick="S.sys='${k}';render()">${l}</b>`).join('')}</div>
     <div class="sub" style="margin-bottom:8px">${S.sys === 'servicenow' ? 'Assignment rules · incident table' : S.sys === 'zendesk' ? 'Triggers · POST /api/v2/triggers' : 'Any tool or webhook'} · nothing is sent <i class="info" data-tip="${S.sys === 'servicenow' ? 'Conditions as encoded queries. Field names are a default mapping; match them to your instance.' : S.sys === 'zendesk' ? 'Ticket fields map to custom fields; set group_id to your group ids.' : 'A neutral format with the evidence behind each rule.'}">i</i></div>
@@ -742,7 +742,7 @@ function show(which, msg = '') {
   const RC = [['dispatcher', 'Dispatcher', 'Route ten real tickets. See where each one really went.', ICONS.inbox],
               ['owner', 'Process owner', 'Review the rules. Approve what has earned it.', ICONS.book],
               ['ops', 'Ops lead', 'Choose the risk. See coverage and value move.', ICONS.dial]];
-  $('#rcards').innerHTML = RC.map(([k, t, d, ic]) => `<div class="rc" data-r="${k}"><div class="ic"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#FFF29A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></div>
+  $('#rcards').innerHTML = RC.map(([k, t, d, ic]) => `<div class="rc" data-r="${k}"><div class="ic"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#99F6E4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></div>
     <div class="t">${t}</div><div class="d">${d}</div><button class="btn ${k === 'dispatcher' ? 'y' : ''} go">Start</button></div>`).join('');
   document.querySelectorAll('.rc').forEach(c => c.onclick = () => setRole(c.dataset.r));
 })();
@@ -799,13 +799,13 @@ function missionDispatch() {
   }
   const t = D.inbox.find(x => x.id === m.list[m.i]), L = LEAF[t.leaf], d = S.decisions[t.id], a = isAuto(t);
   if (!d && !m.shown) { m.shown = t.id; m.t0 = Date.now(); }
-  const chips = [t.cat, t.service, 'KB ' + t.km, 'P' + (t.priority ?? '–'), t.opened.slice(5)].map(c => `<span class="chip" style="background:#4A4D3A;color:#E9EADF">${esc(c)}</span>`).join('');
+  const chips = [t.cat, t.service, 'KB ' + t.km, 'P' + (t.priority ?? '–'), t.opened.slice(5)].map(c => `<span class="chip" style="background:#324054;color:#E2E8F0">${esc(c)}</span>`).join('');
   const steps = [['Read past tickets like this one', num(L.n)], ['Matched a learned rule', `${L.top[0][1]} of ${L.n} → ${L.top[0][0]}`], ['Checked confidence', `${t.conf.toFixed(2)} vs ${OP.th.toFixed(2)}`]];
   const cards = L.top.map(([tm, c], k) => { const cls = d ? (tm === t.gold ? 'right' : d.you === tm ? 'wrong' : '') : k === 0 ? 'best' : '';
     return `<button class="tc ${cls}" ${d ? 'disabled' : ''} onclick="pickMission('${t.id}','${tm}')"><div class="n" style="display:flex;justify-content:space-between;align-items:center">${tb(tm)}${d ? '' : `<span class="kbd">${k + 1}</span>`}</div><div class="bar" style="margin:8px 0 6px"><i style="width:${c / L.n * 100}%;background:${TCOL(tm)}"></i></div><div class="sub">${pct(c / L.n)} of similar tickets${k === 0 ? ' · top pick' : ''}</div></button>` }).join('');
   return `<div style="max-width:980px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">${dots}<span class="mono muted">ticket ${m.i + 1} of ${n}</span></div>
-    <div class="run" style="padding:22px 22px 18px;border-radius:18px"><div style="display:flex;justify-content:space-between"><div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#C9CBB6">INCOMING · ${t.id}</div>${d ? '' : '<span class="timer" id="mtimer">0.0s</span>'}</div>
-      <div class="serif" style="font-size:30px;color:#F3F3EA;margin:4px 0 10px">${esc(t.ci_subtype)} <span style="color:#A9AB97">· ${esc(t.ci_name)}</span></div><div>${chips}</div>
+    <div class="run" style="padding:22px 22px 18px;border-radius:18px"><div style="display:flex;justify-content:space-between"><div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#BFD3EA">INCOMING · ${t.id}</div>${d ? '' : '<span class="timer" id="mtimer">0.0s</span>'}</div>
+      <div class="serif" style="font-size:30px;color:#F1F5F9;margin:4px 0 10px">${esc(t.ci_subtype)} <span style="color:#94A3B8">· ${esc(t.ci_name)}</span></div><div>${chips}</div>
       ${d ? '' : steps.map((st_, k) => `<div class="step" style="animation-delay:${.15 + k * .3}s"><span>${st_[0]}</span><em>${esc(st_[1])} ✓</em></div>`).join('')}
       ${a && !d ? `<div class="verdict" style="animation-delay:1.1s;background:var(--yellow)">Confident enough to route alone. Agree?</div>` : ''}</div>
     <div class="lbl" style="margin:18px 0 8px">${d ? 'Your call' : 'Where should it go?'}</div>
