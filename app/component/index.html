@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ProcessLens</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#F4F6FA;--paper2:#E8ECF3;--card:#FFFFFF;--ink:#0F172A;--ink2:#475569;--mute:#64748B;--line:#E2E8F0;--olive:#13294B;--olive2:#1D4ED8;
 --olive3:#3B82F6;--yellow:#99F6E4;--yellow2:#14B8A6;--good:#15803D;--goodbg:#DCFCE7;--warn:#C2410C;--warnbg:#FFEDD5;--blue:#7C3AED}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
 button{font:inherit;cursor:pointer}input,select{font:inherit}
-.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace}.serif{font-family:'Space Grotesk',Inter,sans-serif}
+.mono{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}.serif{font-family:'Space Grotesk',Inter,sans-serif}
 .app{display:grid;grid-template-columns:236px 1fr;height:100vh}
 /* sidebar */
 .side{background:var(--olive);color:#E2E8F0;display:flex;flex-direction:column;padding:16px 12px;gap:6px;overflow:auto}
@@ -16,9 +16,9 @@ button{font:inherit;cursor:pointer}input,select{font:inherit}
 .ws b{display:block;color:#F1F5F9;font-weight:500;font-size:13px}
 .nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:#C5CEDC;cursor:pointer;user-select:none;font-size:13.5px}
 .nav:hover{background:rgba(255,255,255,.06)}.nav.on{background:#F1F5F9;color:var(--ink)}
-.nav svg{width:16px;height:16px;flex:none;opacity:.85}.nav .ct{margin-left:auto;font:500 11px 'IBM Plex Mono',monospace;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.1)}
+.nav svg{width:16px;height:16px;flex:none;opacity:.85}.nav .ct{margin-left:auto;font:500 11px Inter,system-ui,sans-serif;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.1)}
 .nav.on .ct{background:var(--yellow)}
-.sec{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#8391A7;padding:12px 10px 4px;text-transform:uppercase}
+.sec{font:500 10.5px Inter,system-ui,sans-serif;letter-spacing:0;color:#8391A7;padding:12px 10px 4px;text-transform:none}
 .sidefoot{font-size:11.5px;color:#94A3B8;padding:10px;border-top:1px solid rgba(255,255,255,.08);line-height:1.6}
 /* main */
 .main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
@@ -35,47 +35,47 @@ button{font:inherit;cursor:pointer}input,select{font:inherit}
 .grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g5{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .card h3{margin:0 0 2px;font:400 18px 'Space Grotesk',Inter,sans-serif}.sub{color:var(--mute);font-size:12.5px}
-.lbl{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:7px}
+.lbl{font:500 10.5px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute);display:flex;align-items:center;gap:7px}
 .lbl:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7}
 .kpi .v{font:400 32px 'Space Grotesk',Inter,sans-serif;line-height:1.05;margin:6px 0 2px;letter-spacing:-.01em}.kpi .d{font-size:12px;color:var(--mute)}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:99px;font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.05em;background:var(--paper2);color:var(--ink2);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:99px;font:500 10.5px Inter,system-ui,sans-serif;letter-spacing:0;background:var(--paper2);color:var(--ink2);white-space:nowrap}
 .pill:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
 .pill.auto{background:var(--yellow);color:var(--ink)}.pill.ok{background:var(--goodbg);color:var(--good)}.pill.bad{background:var(--warnbg);color:var(--warn)}.pill.dk{background:var(--olive);color:#F1F5F9}
-.chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border-radius:7px;background:var(--paper2);font:12px 'IBM Plex Mono',monospace;color:var(--ink)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 8px;border-radius:7px;background:var(--paper2);font:12px Inter,system-ui,sans-serif;color:var(--ink)}
 .chip.not{background:#FFF7ED}
-table{width:100%;border-collapse:collapse}th{font:500 10.5px 'IBM Plex Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap}
+table{width:100%;border-collapse:collapse}th{font:500 10.5px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap}
 td{padding:9px 10px;border-bottom:1px solid #E2E8F0;vertical-align:middle}tr.row{cursor:pointer}tr.row:hover td{background:#EEF1F5}tr.sel td{background:#E6FFFA}
 .bar{height:8px;border-radius:99px;background:var(--paper2);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--olive);transition:width .5s}
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.seg{display:inline-flex;background:var(--paper2);border-radius:99px;padding:3px}.seg b{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;padding:5px 11px;border-radius:99px;cursor:pointer;color:var(--ink2)}
+.seg{display:inline-flex;background:var(--paper2);border-radius:99px;padding:3px}.seg b{font:500 11px Inter,system-ui,sans-serif;letter-spacing:0;padding:5px 11px;border-radius:99px;cursor:pointer;color:var(--ink2)}
 .seg b.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 select.in,input.in{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 9px}
 /* drawer */
 .drawer{position:fixed;top:0;right:0;width:560px;max-width:96vw;height:100vh;background:var(--card);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(15,23,42,.12);transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:20;display:flex;flex-direction:column}
 .drawer.open{transform:none}.dh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.db{padding:16px 20px;overflow:auto;flex:1}
 .x{margin-left:auto;border:0;background:var(--paper2);width:30px;height:30px;border-radius:50%}
-.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;margin:6px 0 4px}.fields div span{display:block;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;margin:6px 0 4px}.fields div span{display:block;font:500 10px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--mute);text-transform:none}
 .run{margin-top:14px;border-radius:14px;background:var(--olive);padding:14px}
 .step{display:flex;justify-content:space-between;gap:10px;background:#E9ECF1;border-radius:9px;padding:9px 11px;margin-top:7px;opacity:0;transform:translateX(-6px);animation:tick .35s ease forwards;font-size:13px}
-.step em{font:normal 11.5px 'IBM Plex Mono',monospace;color:var(--mute)}
+.step em{font:normal 11.5px Inter,system-ui,sans-serif;color:var(--mute)}
 @keyframes tick{to{opacity:1;transform:none}}@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .verdict{margin-top:9px;border-radius:10px;padding:11px 12px;font-weight:500;opacity:0;animation:tick .4s ease forwards}
 .tl{position:relative;margin:8px 0 0 6px;padding-left:18px;border-left:2px solid var(--line)}
 .tl .e{position:relative;padding:5px 0 7px;animation:fadein .3s ease both;font-size:13px}.tl .e:before{content:'';position:absolute;left:-24px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--olive3)}
-.tl .e.key:before{background:var(--yellow2);border-color:var(--ink)}.tl .e time{font:11px 'IBM Plex Mono',monospace;color:var(--mute);margin-right:8px}
-.tm{display:inline-flex;align-items:center;gap:6px;font:500 11.5px 'IBM Plex Mono',monospace;white-space:nowrap;vertical-align:middle}
-.tm i{width:21px;height:21px;border-radius:7px;display:inline-grid;place-items:center;font:600 9.5px 'IBM Plex Mono',monospace;color:#fff;font-style:normal;flex:none;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15)}
+.tl .e.key:before{background:var(--yellow2);border-color:var(--ink)}.tl .e time{font:11px Inter,system-ui,sans-serif;color:var(--mute);margin-right:8px}
+.tm{display:inline-flex;align-items:center;gap:6px;font:500 11.5px Inter,system-ui,sans-serif;white-space:nowrap;vertical-align:middle}
+.tm i{width:21px;height:21px;border-radius:7px;display:inline-grid;place-items:center;font:600 9.5px Inter,system-ui,sans-serif;color:#fff;font-style:normal;flex:none;box-shadow:inset 0 -1px 0 rgba(0,0,0,.15)}
 .stack{display:inline-flex}.stack .tm i{border:2px solid var(--card);margin-left:-6px;width:24px;height:24px}.stack .tm:first-child i{margin-left:0}
 .meter{position:relative;height:5px;width:96px;background:var(--paper2);border-radius:99px;margin-top:6px}
 .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}.meter b{position:absolute;top:-3px;width:2px;height:11px;background:var(--ink);border-radius:2px}
-.kbd{display:inline-block;font:500 10px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;line-height:16px;background:var(--card);color:var(--ink2);min-width:18px;text-align:center}
+.kbd{display:inline-block;font:500 10px Inter,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;line-height:16px;background:var(--card);color:var(--ink2);min-width:18px;text-align:center}
 .btn .kbd{background:transparent;border-color:rgba(0,0,0,.18)}
 .keys{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink3)}
 tr.row.kb td{background:#ECFDF9}tr.row.kb td:first-child{box-shadow:inset 3px 0 0 var(--yellow2)}
 .actbar{position:sticky;top:-16px;z-index:2;background:var(--card);margin:-16px -20px 14px;padding:12px 20px 12px;border-bottom:1px solid var(--line)}
 .path{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:8px}.path .hop{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;border-radius:10px;background:var(--paper2)}
-.path .hop.end{background:var(--goodbg)}.path .hop small{font:10px 'IBM Plex Mono',monospace;color:var(--ink3)}.path .arr{color:var(--ink3);font-size:12px;display:flex;flex-direction:column;align-items:center}
-.path .arr small{font:9.5px 'IBM Plex Mono',monospace}
+.path .hop.end{background:var(--goodbg)}.path .hop small{font:10px Inter,system-ui,sans-serif;color:var(--ink3)}.path .arr{color:var(--ink3);font-size:12px;display:flex;flex-direction:column;align-items:center}
+.path .arr small{font:9.5px Inter,system-ui,sans-serif}
 .board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}
 .lane{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);transition:background .4s}.lane.hit{animation:hit .7s}
 .lane .c{font:400 26px 'Space Grotesk',Inter,sans-serif;line-height:1;margin-top:6px}.lane .q{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;min-height:8px}.lane .q i{width:7px;height:7px;border-radius:2px;background:var(--olive3);animation:fadein .3s}
@@ -84,14 +84,14 @@ tr.row.kb td{background:#ECFDF9}tr.row.kb td:first-child{box-shadow:inset 3px 0 
 .pal{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:60;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;backdrop-filter:blur(2px)}
 .pal.open{display:flex}.pal .box{width:620px;max-width:92vw;background:var(--card);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden;animation:fadein .15s}
 .pal input{width:100%;border:0;outline:0;padding:16px 18px;font-size:16px;border-bottom:1px solid var(--line);background:transparent}
-.pal .r{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;font-size:13.5px}.pal .r.on{background:#ECFDF9}.pal .r small{margin-left:auto;color:var(--ink3);font:10.5px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
-.pal .grp{padding:8px 18px 2px;font:500 10px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:var(--ink3)}
-.timer{font:500 12px 'IBM Plex Mono',monospace;color:#BFD3EA}
+.pal .r{display:flex;align-items:center;gap:10px;padding:9px 18px;cursor:pointer;font-size:13.5px}.pal .r.on{background:#ECFDF9}.pal .r small{margin-left:auto;color:var(--ink3);font:10.5px Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.pal .grp{padding:8px 18px 2px;font:500 10px Inter,system-ui,sans-serif;letter-spacing:0;color:var(--ink3)}
+.timer{font:500 12px Inter,system-ui,sans-serif;color:#BFD3EA}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--olive);color:#F1F5F9;border-radius:99px;padding:9px 16px;font-size:13px;z-index:40;animation:fadein .3s}
 .feed .it{display:grid;grid-template-columns:62px 98px 1fr auto;gap:10px;align-items:center;padding:8px 10px;border-bottom:1px solid #E2E8F0;animation:fadein .35s ease both;font-size:13px}
 .big{font:400 44px 'Space Grotesk',Inter,sans-serif;line-height:1}.muted{color:var(--mute)}.right{text-align:right}
-.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs b{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.05em;cursor:pointer;background:var(--card)}.tabs b.on{background:var(--olive);color:#F1F5F9;border-color:var(--olive)}
-pre.code{background:#1E2632;color:#DAE0E8;border-radius:12px;padding:14px;font:12px/1.55 'IBM Plex Mono',monospace;overflow:auto;max-height:440px;margin:0}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs b{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font:500 11px Inter,system-ui,sans-serif;letter-spacing:0;cursor:pointer;background:var(--card)}.tabs b.on{background:var(--olive);color:#F1F5F9;border-color:var(--olive)}
+pre.code{background:#1E2632;color:#DAE0E8;border-radius:12px;padding:14px;font:12px/1.55 Inter,system-ui,sans-serif;overflow:auto;max-height:440px;margin:0}
 .tip{position:fixed;pointer-events:none;background:var(--olive);color:#F1F5F9;padding:6px 10px;border-radius:8px;font-size:12px;z-index:50;display:none}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 .team-list{max-height:calc(100vh - 140px);overflow:auto}.team-list .t{padding:9px 10px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.team-list .t:hover{background:var(--paper2)}.team-list .t.on{background:var(--olive);color:#F1F5F9}
@@ -120,7 +120,7 @@ input[type=range]{width:100%;accent-color:var(--olive)}
 .me{margin-top:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12.5px}.me b{display:block;color:#F1F5F9;font-weight:500}.me a{color:#BFD3EA;cursor:pointer;text-decoration:underline;margin-right:10px;font-size:11.5px}
 .dots{display:flex;gap:6px}.dots i{width:22px;height:6px;border-radius:99px;background:var(--paper2)}.dots i.ok{background:var(--good)}.dots i.no{background:var(--warn)}.dots i.cur{background:var(--olive)}
 .tc{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;transition:all .15s;width:100%}
-.tc:hover{border-color:var(--olive);transform:translateY(-2px)}.tc .n{font:500 15px 'IBM Plex Mono',monospace}.tc.best{border-color:var(--yellow2);background:#F0FDFA}
+.tc:hover{border-color:var(--olive);transform:translateY(-2px)}.tc .n{font:500 15px Inter,system-ui,sans-serif}.tc.best{border-color:var(--yellow2);background:#F0FDFA}
 .tc.right{border-color:var(--good);background:var(--goodbg)}.tc.wrong{border-color:var(--warn);background:var(--warnbg)}.tc[disabled]{cursor:default;transform:none;color:inherit;opacity:1}
 .reveal{animation:fadein .35s ease both}.huge{font:600 60px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}
 @media (max-width:1120px){#gate{grid-template-columns:1fr}.gate-l{padding:28px}.hero{font-size:34px}.me{display:none}}
@@ -346,13 +346,13 @@ VIEWS.inbox = () => {
 function openTicket(id) {
   const t = D.inbox.find(x => x.id === id); if (!t) return; S.sel = id; const L = LEAF[t.leaf], a = isAuto(t), d = S.decisions[id];
   document.querySelectorAll('tr.row').forEach(r => r.classList.toggle('sel', r.querySelector('td')?.textContent === id));
-  $('#dh').innerHTML = `<div><div class="mono muted" style="font-size:11px;letter-spacing:.1em">SERVICE DESK TICKET · ${t.cat.toUpperCase()}</div><div class="serif" style="font-size:22px">${t.id}</div></div>
+  $('#dh').innerHTML = `<div><div class="mono muted" style="font-size:11px;letter-spacing:0">SERVICE DESK TICKET · ${t.cat.toUpperCase()}</div><div class="serif" style="font-size:22px">${t.id}</div></div>
     ${a ? '<span class="pill auto">auto-route</span>' : '<span class="pill">needs dispatcher</span>'}<button class="x" onclick="closeDrawer()">✕</button>`;
   const F = [['Item', t.ci_subtype], ['Configuration item', t.ci_name], ['Item type', t.ci_type], ['Service', t.service], ['Knowledge article', t.km], ['Impact · urgency · priority', `${t.impact ?? '–'} · ${t.urgency ?? '–'} · ${t.priority ?? '–'}`], ['Opened', t.opened]];
   const steps = [['Read past tickets like this one', num(L.n)], ['Matched a learned rule', `${L.top[0][1]} of ${L.n} → ${L.top[0][0]}`], ['Checked confidence', `${t.conf.toFixed(2)} vs ${OP.th.toFixed(2)}`]];
   const rates = Object.entries(L.rates).filter(([k, v]) => v >= .05).map(([k, v]) => `<span class="chip">${pct(v)} ${STEP_NAMES[k]}</span>`).join('');
   $('#db').innerHTML = `<div class="actbar" id="act"></div><div class="fields">${F.map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join('')}</div>
-    <div class="run"><div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#BFD3EA">PLAYBOOK RUN</div>
+    <div class="run"><div class="mono" style="font-size:10.5px;letter-spacing:0;color:#BFD3EA">PLAYBOOK RUN</div>
       ${steps.map((s, i) => `<div class="step" style="animation-delay:${.15 + i * .35}s"><span>${s[0]}</span><em>${esc(s[1])} ✓</em></div>`).join('')}
       <div class="verdict" style="animation-delay:${.15 + steps.length * .35}s;background:${a ? 'var(--yellow)' : '#D5DCE6'}">${a ? `Route to <b>${L.top[0][0]}</b> automatically` : 'Not sure enough to route alone. <b>A dispatcher picks from three teams.</b>'}</div></div>
     <div class="lbl" style="margin-top:16px">Who resolved the ${num(L.n)} past tickets under this rule</div>
@@ -514,7 +514,7 @@ AFTER.map = () => {
     const same = a === b, c = same ? '#A8B4C6' : '#FB923C';
     s += `<path d="M${x0 + nw},${ya} C${(x0 + x1) / 2},${ya} ${(x0 + x1) / 2},${yb} ${x1},${yb}" stroke="${c}" stroke-width="${Math.max(1, h)}" fill="none" opacity=".55" class="lk" data-a="${a}" data-b="${b}" data-n="${n}"
       data-tip="${a} → ${b}: ${num(n)} tickets (${pct(n / sumL[a])} of those starting at ${a})" style="cursor:pointer;transition:opacity .15s"><animate attributeName="stroke-dasharray" from="0,2400" to="2400,0" dur="1.1s" begin="${i * .008}s" fill="freeze"/></path>`; });
-  const lab = (x, yy, n, tot, anchor) => `<text x="${x}" y="${yy + 4}" text-anchor="${anchor}" font-size="12" font-family="IBM Plex Mono, monospace">${n}</text><text x="${x}" y="${yy + 17}" text-anchor="${anchor}" font-size="10.5" fill="#64748B" font-family="IBM Plex Mono, monospace">${num(tot)}</text>`;
+  const lab = (x, yy, n, tot, anchor) => `<text x="${x}" y="${yy + 4}" text-anchor="${anchor}" font-size="12" font-family="Inter, sans-serif">${n}</text><text x="${x}" y="${yy + 17}" text-anchor="${anchor}" font-size="10.5" fill="#64748B" font-family="Inter, sans-serif">${num(tot)}</text>`;
   L.forEach(n => { const h = hN(sumL[n]); s += `<rect x="${x0}" y="${yL[n]}" width="${nw}" height="${h}" fill="#13294B" rx="3"/>` + lab(x0 - 10, yL[n] + h / 2 - 5, n, sumL[n], 'end'); });
   R.forEach(n => { const h = hN(sumR[n]); s += `<rect x="${x1}" y="${yR[n]}" width="${nw}" height="${h}" fill="#13294B" rx="3"/>` + lab(x1 + nw + 10, yR[n] + h / 2 - 5, n, sumR[n], 'start'); });
   $('#sankey').innerHTML = s + '</svg>' + `<div class="sub" style="margin-top:6px">Hidden: ${num(hidden)} tickets among smaller teams</div>`; tips();
@@ -543,7 +543,7 @@ VIEWS.automation = () => {
     .map(([a, b, c]) => `<div class="card kpi"><div class="lbl">${a}</div><div class="v">${b}</div><div class="d">${c}</div></div>`).join('')}</div>
   <div class="grid" style="grid-template-columns:1.4fr 1fr;margin-top:14px"><div class="card"><h3>The trade-off <i class="info" data-tip="Each point: route alone every ticket at or above a confidence; how often those are right">i</i></h3><div id="curve"></div></div>
     <div class="card"><h3>What it is worth <i class="info" data-tip="Volume and handoff rates from the data; the rest are your assumptions">i</i></h3>
-      <details style="margin-top:8px"><summary class="mono" style="cursor:pointer;font-size:11px;letter-spacing:.08em;color:var(--mute)">YOUR NUMBERS</summary>
+      <details style="margin-top:8px"><summary class="mono" style="cursor:pointer;font-size:11px;letter-spacing:0;color:var(--mute)">YOUR NUMBERS</summary>
       <div class="grid g2" style="margin-top:10px">${[['volume', 'Incidents a month', 100], ['minutes', 'Minutes lost per handoff', 1], ['rate', 'Cost per hour ($)', 5], ['avoid', 'Handoffs suggestions prevent (%)', 5], ['dispatch', 'Dispatcher minutes per ticket', .5], ['fix', 'Minutes to fix a wrong route', 5]]
         .map(([k, l, st]) => `<label class="sub">${l}<input class="in roi" data-k="${k}" type="number" step="${st}" value="${R[k]}" style="width:100%;margin-top:3px"></label>`).join('')}</div></details>
       <div style="display:flex;gap:20px;margin-top:14px;align-items:baseline"><div><div class="big">$${num(Math.round(hours * R.rate))}</div><div class="sub">a month, net</div></div><div><div class="serif" style="font-size:24px">${num(Math.round(hours))} h</div><div class="sub">desk time</div></div><div><div class="serif" style="font-size:24px">${num(Math.round(saved))}</div><div class="sub">handoffs avoided</div></div></div></div></div>
@@ -557,12 +557,12 @@ AFTER.automation = () => {
   const pts = []; let n = 0, ok = 0, k = 0; while (k < ORDER.length) { const v = D.arrays[ORDER[k]][0]; while (k < ORDER.length && D.arrays[ORDER[k]][0] === v) { const a = D.arrays[ORDER[k]]; n++; ok += a[1] === a[2]; k++; } pts.push([n / ORDER.length, ok / n]); }
   const W = $('#curve').clientWidth || 600, H = 260, X = x => 40 + x * (W - 50), Y = y => H - 26 - (y - .4) / .6 * (H - 40);
   let s = `<svg width="${W}" height="${H}">`;
-  [.4, .6, .8, 1].forEach(g => s += `<line x1="40" x2="${W - 10}" y1="${Y(g)}" y2="${Y(g)}" stroke="#E2E8F0"/><text x="4" y="${Y(g) + 4}" font-size="10" fill="#64748B" font-family="IBM Plex Mono, monospace">${pct(g)}</text>`);
-  [0, .25, .5, .75, 1].forEach(g => s += `<text x="${X(g)}" text-anchor="${g === 0 ? 'start' : g === 1 ? 'end' : 'middle'}" y="${H - 6}" font-size="10" fill="#64748B" font-family="IBM Plex Mono, monospace">${pct(g)}</text>`);
+  [.4, .6, .8, 1].forEach(g => s += `<line x1="40" x2="${W - 10}" y1="${Y(g)}" y2="${Y(g)}" stroke="#E2E8F0"/><text x="4" y="${Y(g) + 4}" font-size="10" fill="#64748B" font-family="Inter, sans-serif">${pct(g)}</text>`);
+  [0, .25, .5, .75, 1].forEach(g => s += `<text x="${X(g)}" text-anchor="${g === 0 ? 'start' : g === 1 ? 'end' : 'middle'}" y="${H - 6}" font-size="10" fill="#64748B" font-family="Inter, sans-serif">${pct(g)}</text>`);
   s += `<path d="M${X(0)},${Y(.4)} ${pts.map(p => `L${X(p[0]).toFixed(1)},${Y(Math.max(.4, p[1])).toFixed(1)}`).join(' ')} L${X(1)},${Y(.4)} Z" fill="#E2E7EE"/>`;
   s += `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(Math.max(.4, p[1])).toFixed(1)}`).join(' ')}" fill="none" stroke="#13294B" stroke-width="2"/>`;
   s += `<line x1="40" x2="${W - 10}" y1="${Y(S.target)}" y2="${Y(S.target)}" stroke="#14B8A6" stroke-dasharray="4 4"/>`;
-  if (OP.acc != null) s += `<circle cx="${X(OP.cov)}" cy="${Y(OP.acc)}" r="7" fill="#99F6E4" stroke="#0F172A" stroke-width="1.5"/><text x="${X(OP.cov) + 12}" y="${Y(OP.acc) - 8}" font-size="11" font-family="IBM Plex Mono, monospace">${pct(OP.cov, 1)} routed alone</text>`;
+  if (OP.acc != null) s += `<circle cx="${X(OP.cov)}" cy="${Y(OP.acc)}" r="7" fill="#99F6E4" stroke="#0F172A" stroke-width="1.5"/><text x="${X(OP.cov) + 12}" y="${Y(OP.acc) - 8}" font-size="11" font-family="Inter, sans-serif">${pct(OP.cov, 1)} routed alone</text>`;
   $('#curve').innerHTML = s + '</svg>';
 };
 
@@ -804,7 +804,7 @@ function missionDispatch() {
   const cards = L.top.map(([tm, c], k) => { const cls = d ? (tm === t.gold ? 'right' : d.you === tm ? 'wrong' : '') : k === 0 ? 'best' : '';
     return `<button class="tc ${cls}" ${d ? 'disabled' : ''} onclick="pickMission('${t.id}','${tm}')"><div class="n" style="display:flex;justify-content:space-between;align-items:center">${tb(tm)}${d ? '' : `<span class="kbd">${k + 1}</span>`}</div><div class="bar" style="margin:8px 0 6px"><i style="width:${c / L.n * 100}%;background:${TCOL(tm)}"></i></div><div class="sub">${pct(c / L.n)} of similar tickets${k === 0 ? ' · top pick' : ''}</div></button>` }).join('');
   return `<div style="max-width:980px;margin:0 auto"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">${dots}<span class="mono muted">ticket ${m.i + 1} of ${n}</span></div>
-    <div class="run" style="padding:22px 22px 18px;border-radius:18px"><div style="display:flex;justify-content:space-between"><div class="mono" style="font-size:10.5px;letter-spacing:.12em;color:#BFD3EA">INCOMING · ${t.id}</div>${d ? '' : '<span class="timer" id="mtimer">0.0s</span>'}</div>
+    <div class="run" style="padding:22px 22px 18px;border-radius:18px"><div style="display:flex;justify-content:space-between"><div class="mono" style="font-size:10.5px;letter-spacing:0;color:#BFD3EA">INCOMING · ${t.id}</div>${d ? '' : '<span class="timer" id="mtimer">0.0s</span>'}</div>
       <div class="serif" style="font-size:30px;color:#F1F5F9;margin:4px 0 10px">${esc(t.ci_subtype)} <span style="color:#94A3B8">· ${esc(t.ci_name)}</span></div><div>${chips}</div>
       ${d ? '' : steps.map((st_, k) => `<div class="step" style="animation-delay:${.15 + k * .3}s"><span>${st_[0]}</span><em>${esc(st_[1])} ✓</em></div>`).join('')}
       ${a && !d ? `<div class="verdict" style="animation-delay:1.1s;background:var(--yellow)">Confident enough to route alone. Agree?</div>` : ''}</div>
